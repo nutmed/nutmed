@@ -119,7 +119,7 @@ const audience = {
 
 const docentes = {
   icon: "users",
-  title: "Docentes que estão nas maternidades",
+  title: "Docentes atuantes em maternidades",
   text: "Mestres e doutores pela UFRJ, UERJ e Fiocruz que atuam em maternidades, pediatria e amamentação.",
 } satisfies Course["features"][number];
 
@@ -147,7 +147,7 @@ export const posNutricaoMaternoInfantilPresencial: Course = {
     footer: "Presencial 3 em 1 · 360h · Reconhecida pelo MEC",
     image: "/img/og/materno-og.jpg",
   },
-  featuresTitle: "Prática na Clínica Escola e docentes das maternidades",
+  featuresTitle: "Prática na Clínica Escola e docentes atuantes em maternidades",
   cta: { pill: "Pós-graduação presencial", title: "Nutrição", highlight: "Materno-Infantil" },
   hero: {
     eyebrow: "Pós-graduação presencial",
@@ -197,7 +197,7 @@ export const posNutricaoMaternoInfantilEad: Course = {
     image: "/img/og/materno-og.jpg",
   },
   badge: S.BADGE_EAD,
-  featuresTitle: "Flexibilidade com docentes das maternidades",
+  featuresTitle: "Flexibilidade com docentes atuantes em maternidades",
   cta: { pill: "Pós-graduação EAD", title: "Nutrição", highlight: "Materno-Infantil" },
   hero: {
     eyebrow: "Pós-graduação EAD",
