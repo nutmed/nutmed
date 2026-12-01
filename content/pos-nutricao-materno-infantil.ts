@@ -7,6 +7,8 @@ import * as S from "./shared";
 
 const NAME = { title: "Pós em Nutrição", highlight: "Materno-Infantil" };
 
+const LAB_MATERNO = "Aulas práticas de introdução alimentar e terapia alimentar no Laboratório de Técnica Dietética";
+
 const base = {
   theme: "maternal",
   ctaImage: "/img/turma-evento-provisoria.jpg",
@@ -130,7 +132,8 @@ export const posNutricaoMaternoInfantilPresencial: Course = {
   ...base,
   slug: "pos-nutricao-materno-infantil-presencial",
   modality: "presencial",
-  clinic: S.clinicaEscola("gestantes, lactantes, crianças e adolescentes", "Aula prática de aleitamento materno", "pediatria"),
+  labHighlight: LAB_MATERNO,
+  clinic: S.clinicaEscola("gestantes, lactantes, crianças e adolescentes", "Aula prática de aleitamento materno", "pediatria", LAB_MATERNO),
   rdConversionId: "Pós Nutrição Materno Infantil - Presencial",
   seo: {
     title: "Pós Presencial em Nutrição Materno-Infantil | NutMed",

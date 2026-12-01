@@ -15,14 +15,14 @@ export const NUTRIPAPO: Feature = {
 
 export const MATERIAL_PRESENCIAL: Feature = {
   icon: "file",
-  title: "Material de cada aula",
-  text: "Apostila em texto a cada aula, slides de cada aula em PDF e kit pós com brindes personalizados no 1º dia de aula.",
+  title: "Videoaulas e apostila",
+  text: "Videoaulas e apostila em texto a cada aula, slides em PDF e kit pós com brindes personalizados no 1º dia de aula.",
 };
 
 export const MATERIAL_EAD: Feature = {
   icon: "file",
-  title: "Material de cada aula",
-  text: "Apostila em texto a cada aula e slides de cada aula em PDF, para estudar e consultar quando quiser.",
+  title: "Videoaulas e apostila",
+  text: "Videoaulas e apostila em texto a cada aula, além dos slides em PDF, para estudar e consultar quando quiser.",
 };
 
 export const TRES_EM_UM: Feature = {
@@ -98,7 +98,9 @@ const FOTOS_CLINICA: { src: string; alt: string }[] = [
 ].map(([n, alt]) => ({ src: `${CE}${n}.jpg`, alt }));
 
 /** `primeira`: nome da foto que abre o carrossel (ex.: "pediatria" na Materno-Infantil). */
-export function clinicaEscola(pacientes: string, extra?: string, primeira?: string): NonNullable<Course["clinic"]> {
+export const LAB_TD = "Aulas práticas no Laboratório de Técnica Dietética";
+
+export function clinicaEscola(pacientes: string, extra?: string, primeira?: string, lab: string = LAB_TD): NonNullable<Course["clinic"]> {
   const first = FOTOS_CLINICA.find((f) => f.src === `${CE}${primeira}.jpg`);
   return {
     title: "Você atende pacientes reais na Clínica Escola",
@@ -109,7 +111,7 @@ export function clinicaEscola(pacientes: string, extra?: string, primeira?: stri
       "Atendimento supervisionado por docentes",
       "Discussão de cada caso, da avaliação à conduta",
       ...(extra ? [extra] : []),
-      "Aulas práticas no Laboratório de Técnica Dietética",
+      lab,
     ],
     image: `${CE}poster-quadrado.jpg`,
     imageAlt: "Tour pela Clínica Escola da NutMed com o Prof. Gustavo Chicaybam",

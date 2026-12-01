@@ -61,6 +61,8 @@ export type Course = {
   slug: string;
   /** Modalidade desta LP. Cada curso tem uma LP presencial e outra EAD (pedido da NutMed, 12/2026). */
   modality?: Modality;
+  /** Destaque do Laboratório de Técnica Dietética no topo das LPs presenciais (pedido da NutMed, 12/2026). */
+  labHighlight?: string;
   /** Coordenação do curso, mostrada logo depois do hero. */
   coordinator?: Coordinator;
   /**

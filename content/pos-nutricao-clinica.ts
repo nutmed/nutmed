@@ -12,7 +12,6 @@ const base = {
   theme: "clinical",
   ctaImage: "/img/turma-evento-provisoria.jpg",
   tape: S.TAPE,
-  facultyNote: S.FACULTY_NOTE,
   topics: [
     "Terapia enteral e parenteral",
     "Paciente crítico",
@@ -106,7 +105,7 @@ const audience = {
 
 const docentes = {
   icon: "users",
-  title: "Docentes que estão no hospital",
+  title: "Docentes atuantes no hospital",
   text: "Mestres e doutores que atuam em hospitais de referência do Rio, como o INCA e o HUCFF/UFRJ, e levam para a aula os casos que atendem no dia a dia.",
   image: "/img/clinica-docentes-hospital.jpg",
 } satisfies Course["features"][number];
@@ -132,7 +131,7 @@ export const posNutricaoClinicaPresencial: Course = {
     footer: "Presencial 3 em 1 · 460h · Reconhecida pelo MEC",
     image: "/img/og/clinica-og.jpg",
   },
-  featuresTitle: "Prática na Clínica Escola e docentes do hospital",
+  featuresTitle: "Prática na Clínica Escola e docentes atuantes no hospital",
   cta: { pill: "Pós-graduação presencial", title: "Nutrição Clínica", highlight: "Ambulatorial e Hospitalar" },
   hero: {
     eyebrow: "Pós-graduação presencial",
@@ -184,7 +183,7 @@ export const posNutricaoClinicaEad: Course = {
     image: "/img/og/clinica-og.jpg",
   },
   badge: S.BADGE_EAD,
-  featuresTitle: "Flexibilidade com docentes do hospital",
+  featuresTitle: "Flexibilidade com docentes atuantes no hospital",
   cta: { pill: "Pós-graduação EAD", title: "Nutrição Clínica", highlight: "Ambulatorial e Hospitalar" },
   hero: {
     eyebrow: "Pós-graduação EAD",

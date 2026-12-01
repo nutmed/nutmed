@@ -120,7 +120,7 @@ const audience = {
 
 const docentes = {
   icon: "users",
-  title: "Docentes que estão no INCA",
+  title: "Docentes atuantes no INCA",
   text: "Nutricionistas, oncologistas e equipe multiprofissional do INCA e de centros de referência.",
 } satisfies Course["features"][number];
 
@@ -145,7 +145,7 @@ export const posNutricaoOncologiaPresencial: Course = {
     footer: "Presencial 3 em 1 · 360h · Reconhecida pelo MEC",
     image: "/img/og/oncologia-og.jpg",
   },
-  featuresTitle: "Prática na Clínica Escola e docentes do INCA",
+  featuresTitle: "Prática na Clínica Escola e docentes atuantes no INCA",
   cta: { pill: "Pós-graduação presencial", title: "Nutrição", highlight: "em Oncologia" },
   hero: {
     eyebrow: "Pós-graduação presencial",
@@ -197,7 +197,7 @@ export const posNutricaoOncologiaEad: Course = {
     image: "/img/og/oncologia-og.jpg",
   },
   badge: S.BADGE_EAD,
-  featuresTitle: "Flexibilidade com docentes do INCA",
+  featuresTitle: "Flexibilidade com docentes atuantes no INCA",
   cta: { pill: "Pós-graduação EAD", title: "Nutrição", highlight: "em Oncologia" },
   hero: {
     eyebrow: "Pós-graduação EAD",

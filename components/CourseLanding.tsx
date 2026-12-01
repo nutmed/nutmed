@@ -121,6 +121,12 @@ export default function CourseLanding({ course, campaign, showPending = false }:
                   {course.badge !== false && <PracticeBadge badge={course.badge} />}
                 </div>
 
+                {course.modality === "presencial" && (
+                  <p className="hero-lab">
+                    <Icon name="lab" size={20} /> {course.labHighlight ?? "Aulas práticas no Laboratório de Técnica Dietética"}
+                  </p>
+                )}
+
                 <p className="hero-sub">{course.hero.subtitle}</p>
 
                 <ul className="hero-chips">
