@@ -24,8 +24,8 @@ export default function ModalityChooser({ chooser }: { chooser: CourseChooser })
         <section className="hero grain chooser-hero">
           <Botanical theme={theme} className="deco deco--hero-r sway" />
           <div className="container position-relative">
-            <div className="row align-items-center g-4 g-lg-5">
-              <div className="col-lg-7">
+            <div className="row justify-content-center">
+              <div className="col-lg-8 col-xl-7 chooser-hero__inner">
                 <p className="cobrand rise">NutMed</p>
                 <p className="hero-kicker rise">
                   Pós-graduação

@@ -2415,3 +2415,28 @@ a {
 .section-title--light:not(.text-center) .kicker {
   background: linear-gradient(90deg, rgba(255, 255, 255, 0.26) 0%, rgba(255, 255, 255, 0.22) 40%, rgba(255, 255, 255, 0.1) 75%, rgba(255, 255, 255, 0) 100%);
 }
+
+/* Página de escolha (link antigo): topo todo centralizado no computador (pedido da Juliana, 01/12/2026) */
+.chooser-hero__inner {
+  text-align: center;
+}
+.chooser-hero__inner .hero-card-wrap {
+  max-width: 640px;
+  margin-left: auto;
+  margin-right: auto;
+}
+.chooser-hero__inner .glass-card__text {
+  text-align: left;
+}
+.chooser-hero__inner .hero-sub {
+  max-width: 560px;
+  margin-left: auto;
+  margin-right: auto;
+}
+.chooser-hero__inner .hero-card-wrap {
+  margin-top: 26px;
+}
+.chooser-hero {
+  min-height: 0;
+  padding-bottom: 72px;
+}
