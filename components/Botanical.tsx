@@ -9,10 +9,45 @@
 // um coração, rosemary → hélice de DNA.
 // Com theme="woman" (Nutrição em Saúde da Mulher, Emagrecimento e Estética): sprig → símbolo feminino com um broto,
 // leaf → espelho de mão (estética), rosemary → fita métrica (emagrecimento).
+// Com theme="feeding" (Terapia Alimentar): sprig → pratinho infantil com divisórias e carinha sorrindo,
+// leaf → toque de chef (aulas práticas no laboratório), rosemary → colher infantil.
 
-type Props = { className?: string; variant?: "sprig" | "leaf" | "rosemary"; theme?: "herbs" | "clinical" | "sport" | "maternal" | "onco" | "woman" };
+type Props = { className?: string; variant?: "sprig" | "leaf" | "rosemary"; theme?: "herbs" | "clinical" | "sport" | "maternal" | "onco" | "woman" | "feeding" };
 
 export default function Botanical({ className = "", variant = "sprig", theme = "herbs" }: Props) {
+  if (theme === "feeding") {
+    if (variant === "leaf") {
+      return (
+        <svg className={`botanical ${className}`} viewBox="0 0 200 260" fill="none" aria-hidden="true">
+          <path d="M56 150c-26-4-40-26-34-48 6-22 30-32 50-24 6-26 28-40 52-34 20 5 32 22 32 40 22-6 42 8 44 28 2 22-16 38-40 38" />
+          <path d="M60 150v62c0 8 6 12 14 12h76c8 0 14-4 14-12v-62" />
+          <path d="M60 190h104M92 150v30M132 150v30" />
+        </svg>
+      );
+    }
+    if (variant === "rosemary") {
+      return (
+        <svg className={`botanical ${className}`} viewBox="0 0 120 320" fill="none" aria-hidden="true">
+          <ellipse cx="60" cy="58" rx="30" ry="44" />
+          <ellipse cx="60" cy="56" rx="18" ry="30" />
+          <path d="M60 102v34" />
+          <path d="M48 136h24c6 0 10 4 10 10v150c0 8-10 14-22 14s-22-6-22-14V146c0-6 4-10 10-10Z" />
+          <circle cx="60" cy="282" r="6" />
+        </svg>
+      );
+    }
+    return (
+      <svg className={`botanical ${className}`} viewBox="0 0 260 340" fill="none" aria-hidden="true">
+        <circle cx="130" cy="170" r="110" />
+        <circle cx="130" cy="170" r="94" />
+        <path d="M130 76v94M130 170 52 222M130 170l78 52" />
+        <circle cx="96" cy="130" r="5" />
+        <circle cx="164" cy="130" r="5" />
+        <path d="M108 234c12 10 32 10 44 0" />
+        <path d="M130 60V40M130 48c-12-12-28-14-36-8 7 12 24 15 36 8Z" />
+      </svg>
+    );
+  }
   if (theme === "woman") {
     if (variant === "leaf") {
       return (

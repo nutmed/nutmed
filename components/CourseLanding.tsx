@@ -61,8 +61,9 @@ export default function CourseLanding({ course, campaign, showPending = false }:
   const maternal = theme === "maternal";
   const onco = theme === "onco";
   const woman = theme === "woman";
+  const feeding = theme === "feeding";
   const glass = (i: number) =>
-    clinical ? (i % 2 ? "heart" : "cross") : sport ? (i % 2 ? "bolt" : "dumbbell") : maternal ? (i % 2 ? "drop" : "heart") : onco ? (i % 2 ? "heart" : "ribbon") : woman ? (i % 2 ? "flower" : "venus") : "leaf";
+    clinical ? (i % 2 ? "heart" : "cross") : sport ? (i % 2 ? "bolt" : "dumbbell") : maternal ? (i % 2 ? "drop" : "heart") : onco ? (i % 2 ? "heart" : "ribbon") : woman ? (i % 2 ? "flower" : "venus") : feeding ? (i % 2 ? "heart" : "apple") : "leaf";
 
   return (
     <>
@@ -199,7 +200,7 @@ export default function CourseLanding({ course, campaign, showPending = false }:
                   {course.topics!.map((t) => (
                     <span key={t} className="marquee__item">
                       {t}
-                      <Icon name={clinical ? "pulse" : sport ? "bolt" : maternal ? "heart" : onco ? "ribbon" : woman ? "venus" : "leaf"} size={18} />
+                      <Icon name={clinical ? "pulse" : sport ? "bolt" : maternal ? "heart" : onco ? "ribbon" : woman ? "venus" : feeding ? "apple" : "leaf"} size={18} />
                     </span>
                   ))}
                 </span>
