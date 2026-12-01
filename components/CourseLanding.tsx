@@ -5,6 +5,7 @@ import LeadForm from "./LeadForm";
 import Botanical from "./Botanical";
 import Reveal from "./Reveal";
 import GlassLeaf from "./GlassLeaf";
+import PhotoCarousel from "./PhotoCarousel";
 
 // Formato curto de captação: desperta interesse e leva ao formulário.
 // Preço, grade completa, professores e dúvidas ficam com o comercial.
@@ -22,7 +23,7 @@ function SectionTitle({ kicker, title, intro, light, center = true }: { kicker?:
 }
 
 // Selo no modelo do selo de desconto dos posts: estrela recortada fúcsia, texto em volta girando devagar.
-const DEFAULT_BADGE = { ring: "AULAS PRÁTICAS • CLÍNICA-ESCOLA • NUTMED •", strong: "Pacientes", text: "reais", label: "Aulas práticas com pacientes reais" };
+const DEFAULT_BADGE = { ring: "AULAS PRÁTICAS • CLÍNICA ESCOLA • NUTMED •", strong: "Pacientes", text: "reais", label: "Aulas práticas com pacientes reais" };
 
 function PracticeBadge({ badge = DEFAULT_BADGE }: { badge?: typeof DEFAULT_BADGE }) {
   return (
@@ -305,7 +306,7 @@ export default function CourseLanding({ course, campaign, showPending = false }:
                 </div>
                 <div className="col-lg-7">
                   <div data-reveal className="section-title section-title--light">
-                    <span className="kicker">Clínica-escola NutMed</span>
+                    <span className="kicker">Clínica Escola NutMed</span>
                     <h2>{course.clinic.title}</h2>
                     <span className="title-underline" aria-hidden="true" />
                   </div>
@@ -324,12 +325,8 @@ export default function CourseLanding({ course, campaign, showPending = false }:
                 </div>
               </div>
               {course.clinic.gallery && (
-                <div className="clinic-gallery" data-reveal>
-                  {course.clinic.gallery.map((g) => (
-                    <div className="clinic-gallery__item" key={g.src}>
-                      <Image src={g.src} alt={g.alt} fill sizes="(min-width: 992px) 300px, 46vw" />
-                    </div>
-                  ))}
+                <div data-reveal>
+                  <PhotoCarousel photos={course.clinic.gallery} label="Fotos da Clínica Escola NutMed" />
                 </div>
               )}
             </div>

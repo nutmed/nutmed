@@ -64,7 +64,7 @@ export type Course = {
   /** Coordenação do curso, mostrada logo depois do hero. */
   coordinator?: Coordinator;
   /**
-   * Destaque grande da clínica-escola (só LPs presenciais), logo depois de "Para quem é".
+   * Destaque grande da Clínica Escola (só LPs presenciais), logo depois de "Para quem é".
    * Com `video` (MP4 em /public), mostra o vídeo com `image` de capa; sem ele, só a foto.
    */
   clinic?: {
@@ -79,7 +79,7 @@ export type Course = {
     /** Versão em pé (9:16) para o celular, com a sua capa. */
     videoMobile?: string;
     imageMobile?: string;
-    /** Fotos reais da clínica-escola, em mosaico abaixo (4 fica melhor). */
+    /** Fotos reais da Clínica Escola, em mosaico abaixo (4 fica melhor). */
     gallery?: { src: string; alt: string }[];
   };
   /** Frase sobre o restante do corpo docente, abaixo da coordenação. */
@@ -111,7 +111,7 @@ export type Course = {
   /** Campanha com data de fim (ex.: Black NutMed). Depois de endsAt a LP volta sozinha para a versão fixa. */
   campaign?: Campaign;
   /**
-   * Selo giratório ao lado do título do hero. Sem este campo usa o selo "Pacientes reais / clínica-escola".
+   * Selo giratório ao lado do título do hero. Sem este campo usa o selo "Pacientes reais / Clínica Escola".
    * `false` esconde o selo.
    */
   badge?: { ring: string; strong: string; text: string; label: string } | false;

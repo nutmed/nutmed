@@ -130,10 +130,7 @@ export const posNutricaoMaternoInfantilPresencial: Course = {
   ...base,
   slug: "pos-nutricao-materno-infantil-presencial",
   modality: "presencial",
-  clinic: S.clinicaEscola("gestantes, lactantes, crianças e adolescentes", "Aula prática de aleitamento materno", {
-    src: "/img/clinica-escola/pediatria.jpg",
-    alt: "Atendimento infantil na clínica-escola",
-  }),
+  clinic: S.clinicaEscola("gestantes, lactantes, crianças e adolescentes", "Aula prática de aleitamento materno", "pediatria"),
   startLabel: "19 de maio",
   rdConversionId: "Pós Nutrição Materno Infantil - Presencial",
   seo: {
@@ -148,7 +145,7 @@ export const posNutricaoMaternoInfantilPresencial: Course = {
     footer: "Presencial 3 em 1 · 360h · Reconhecida pelo MEC",
     image: "/img/og/materno-og.jpg",
   },
-  featuresTitle: "Prática na clínica-escola e docentes das maternidades",
+  featuresTitle: "Prática na Clínica Escola e docentes das maternidades",
   cta: { pill: "Pós-graduação presencial", title: "Nutrição", highlight: "Materno-Infantil" },
   hero: {
     eyebrow: "Pós-graduação presencial · Turma 2027",
@@ -167,13 +164,13 @@ export const posNutricaoMaternoInfantilPresencial: Course = {
   stats: [{ value: "3 em 1", label: "presencial, ao vivo e gravada" }, { value: "360h", label: "de carga horária" }, stat5, S.STAT_ALUNOS],
   audience: {
     ...audience,
-    bullets: [...audience.bullets, "Atender gestantes, lactantes e crianças na clínica-escola, com supervisão de docente"],
+    bullets: [...audience.bullets, "Atender gestantes, lactantes e crianças na Clínica Escola, com supervisão de docente"],
   },
   hook: {
     icon: "heart",
     kicker: "Gestação · amamentação · infância",
     title: "Os primeiros mil dias e tudo o que vem depois",
-    text: "A pós cobre toda a jornada materno-infantil, com base em evidência e na rotina de quem atende. Na sede da NutMed, com aula prática de aleitamento, Laboratório de Técnica Dietética e atendimento a gestantes, lactantes e crianças na clínica-escola.",
+    text: "A pós cobre toda a jornada materno-infantil, com base em evidência e na rotina de quem atende. Na sede da NutMed, com aula prática de aleitamento, Laboratório de Técnica Dietética e atendimento a gestantes, lactantes e crianças na Clínica Escola.",
     stat: { value: "360h", label: "em encontros quinzenais" },
   },
   features: [docentes, S.TRES_EM_UM, S.NUTRIPAPO, S.MATERIAL_PRESENCIAL],

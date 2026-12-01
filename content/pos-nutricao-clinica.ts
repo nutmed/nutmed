@@ -124,7 +124,7 @@ export const posNutricaoClinicaPresencial: Course = {
   seo: {
     title: "Pós Presencial em Nutrição Clínica Ambulatorial e Hospitalar | NutMed",
     description:
-      "Pós presencial 3 em 1 para nutricionistas no Centro do Rio: 460h, turmas às quartas ou aos sábados, com prática na clínica-escola. Reconhecida pelo MEC.",
+      "Pós presencial 3 em 1 para nutricionistas no Centro do Rio: 460h, turmas às quartas ou aos sábados, com prática na Clínica Escola. Reconhecida pelo MEC.",
   },
   og: {
     kicker: "Pós presencial · Turma 2027",
@@ -133,7 +133,7 @@ export const posNutricaoClinicaPresencial: Course = {
     footer: "Presencial 3 em 1 · 460h · Reconhecida pelo MEC",
     image: "/img/og/clinica-og.jpg",
   },
-  featuresTitle: "Prática na clínica-escola e docentes do hospital",
+  featuresTitle: "Prática na Clínica Escola e docentes do hospital",
   cta: { pill: "Pós-graduação presencial", title: "Nutrição Clínica", highlight: "Ambulatorial e Hospitalar" },
   hero: {
     eyebrow: "Pós-graduação presencial · Turma 2027",
@@ -143,7 +143,7 @@ export const posNutricaoClinicaPresencial: Course = {
       { icon: "clock", label: "Quartas ou sábados quinzenais, 8h30 às 17h30" },
       { icon: "book", label: "460h de carga horária" },
       { icon: "pin", label: "Centro do Rio de Janeiro" },
-      { icon: "clinic", label: "Prática na clínica-escola" },
+      { icon: "clinic", label: "Prática na Clínica Escola" },
     ],
     seals: ["Reconhecida pelo MEC"],
     image: "/img/nutricao-clinica-hospital.jpg",
@@ -155,12 +155,12 @@ export const posNutricaoClinicaPresencial: Course = {
     { value: "20+", label: "temas de terapia nutricional" },
     S.STAT_ALUNOS,
   ],
-  audience: { ...audience, bullets: [...audience.bullets, "Atender pacientes reais na clínica-escola, com supervisão de docente"] },
+  audience: { ...audience, bullets: [...audience.bullets, "Atender pacientes reais na Clínica Escola, com supervisão de docente"] },
   hook: {
     icon: "clinic",
     kicker: "Hospital · ambulatório · consultório",
     title: "Uma pós para todos os cenários da nutrição clínica",
-    text: "Da UTI ao atendimento no consultório, a pós cobre a terapia nutricional nas principais doenças, com a base bioquímica e farmacológica que sustenta cada decisão. Na sede da NutMed, com prática na clínica-escola e no Laboratório de Técnica Dietética.",
+    text: "Da UTI ao atendimento no consultório, a pós cobre a terapia nutricional nas principais doenças, com a base bioquímica e farmacológica que sustenta cada decisão. Na sede da NutMed, com prática na Clínica Escola e no Laboratório de Técnica Dietética.",
     stat: { value: "460h", label: "em 36 encontros quinzenais" },
   },
   features: [docentes, S.TRES_EM_UM, S.NUTRIPAPO, S.MATERIAL_PRESENCIAL],

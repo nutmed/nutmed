@@ -146,7 +146,7 @@ export const posNutricaoOncologiaPresencial: Course = {
     footer: "Presencial 3 em 1 · 360h · Reconhecida pelo MEC",
     image: "/img/og/oncologia-og.jpg",
   },
-  featuresTitle: "Prática na clínica-escola e docentes do INCA",
+  featuresTitle: "Prática na Clínica Escola e docentes do INCA",
   cta: { pill: "Pós-graduação presencial", title: "Nutrição", highlight: "em Oncologia" },
   hero: {
     eyebrow: "Pós-graduação presencial · Turma 2027",
@@ -168,12 +168,12 @@ export const posNutricaoOncologiaPresencial: Course = {
     { value: "INCA", label: "no corpo docente" },
     S.STAT_ALUNOS,
   ],
-  audience: { ...audience, bullets: [...audience.bullets, "Atender pacientes reais na clínica-escola, com supervisão de docente"] },
+  audience: { ...audience, bullets: [...audience.bullets, "Atender pacientes reais na Clínica Escola, com supervisão de docente"] },
   hook: {
     icon: "heart",
     kicker: "Prevenção · tratamento · cuidado",
     title: "A nutrição faz diferença em cada fase do tratamento",
-    text: "A pós cobre toda a jornada do paciente oncológico, com base em evidência e na rotina de quem atende. Na sede da NutMed, com atendimento a pacientes reais na clínica-escola e Laboratório de Técnica Dietética aplicada à oncologia.",
+    text: "A pós cobre toda a jornada do paciente oncológico, com base em evidência e na rotina de quem atende. Na sede da NutMed, com atendimento a pacientes reais na Clínica Escola e Laboratório de Técnica Dietética aplicada à oncologia.",
     stat: { value: "360h", label: "em encontros quinzenais" },
   },
   features: [docentes, S.TRES_EM_UM, S.NUTRIPAPO, S.MATERIAL_PRESENCIAL],

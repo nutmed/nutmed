@@ -168,7 +168,7 @@ export const posNutricaoDePrecisaoPresencial: Course = {
   audience: {
     title: "Para nutricionistas que querem prescrever com segurança",
     intro: audienceIntro,
-    bullets: [...audienceBullets, "Atender pacientes reais na clínica-escola, com supervisão de docente"],
+    bullets: [...audienceBullets, "Atender pacientes reais na Clínica Escola, com supervisão de docente"],
   },
   features: [S.TRES_EM_UM, S.NUTRIPAPO, S.MATERIAL_PRESENCIAL, S.MEC],
   featuresGrid: true,

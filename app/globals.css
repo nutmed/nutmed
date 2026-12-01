@@ -2322,3 +2322,87 @@ a {
     display: flex;
   }
 }
+
+/* Carrossel de fotos da Clínica Escola (substitui o mosaico) */
+.photo-carousel {
+  position: relative;
+  margin-top: 40px;
+}
+.photo-carousel__track {
+  display: flex;
+  gap: 14px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-behavior: smooth;
+  scrollbar-width: none;
+  padding-bottom: 4px;
+}
+.photo-carousel__track::-webkit-scrollbar {
+  display: none;
+}
+.photo-carousel__item {
+  position: relative;
+  flex: 0 0 calc((100% - 3 * 14px) / 4);
+  aspect-ratio: 4 / 5;
+  margin: 0;
+  border-radius: var(--nm-radius-lg);
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  scroll-snap-align: start;
+}
+.photo-carousel__item img {
+  object-fit: cover;
+}
+.photo-carousel__btn {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  border: 0;
+  display: grid;
+  place-items: center;
+  background: #fff;
+  color: var(--nm-primary);
+  box-shadow: var(--nm-shadow-lg);
+  cursor: pointer;
+}
+.photo-carousel__btn:hover {
+  background: var(--nm-accent);
+  color: #fff;
+}
+.photo-carousel__btn--prev {
+  left: -18px;
+}
+.photo-carousel__btn--prev svg {
+  transform: rotate(180deg);
+}
+.photo-carousel__btn--next {
+  right: -18px;
+}
+@media (max-width: 767px) {
+  .photo-carousel {
+    margin: 28px -12px 0;
+  }
+  .photo-carousel__track {
+    padding: 0 12px 4px;
+    scroll-padding: 0 12px;
+  }
+  .photo-carousel__item {
+    flex-basis: 64%;
+  }
+  .photo-carousel__btn {
+    width: 38px;
+    height: 38px;
+  }
+  .photo-carousel__btn--prev {
+    left: 4px;
+  }
+  .photo-carousel__btn--next {
+    right: 4px;
+  }
+}
+.clinic-sec .section-title .kicker {
+  text-transform: none;
+}

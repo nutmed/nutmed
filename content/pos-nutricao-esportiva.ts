@@ -126,16 +126,13 @@ export const posNutricaoEsportivaPresencial: Course = {
   ...base,
   slug: "pos-nutricao-esportiva-presencial",
   modality: "presencial",
-  clinic: S.clinicaEscola("pacientes reais", "Aula prática de avaliação da composição corporal", {
-    src: "/img/clinica-escola/composicao-corporal.jpg",
-    alt: "Aula prática de avaliação da composição corporal",
-  }),
+  clinic: S.clinicaEscola("pacientes reais", "Aula prática de avaliação da composição corporal", "aula-composicao-1"),
   startLabel: "Turma 2027",
   rdConversionId: "Pós Nutrição Esportiva - Presencial",
   seo: {
     title: "Pós Presencial em Nutrição Esportiva | NutMed",
     description:
-      "Pós presencial 3 em 1 para nutricionistas no Centro do Rio: 360h, com aulas práticas de composição corporal e clínica-escola. Reconhecida pelo MEC.",
+      "Pós presencial 3 em 1 para nutricionistas no Centro do Rio: 360h, com aulas práticas de composição corporal e Clínica Escola. Reconhecida pelo MEC.",
   },
   og: {
     kicker: "Pós presencial · Turma 2027",
@@ -168,13 +165,13 @@ export const posNutricaoEsportivaPresencial: Course = {
   ],
   audience: {
     ...audience,
-    bullets: [...audience.bullets, "Praticar avaliação de composição corporal e atender na clínica-escola, com supervisão de docente"],
+    bullets: [...audience.bullets, "Praticar avaliação de composição corporal e atender na Clínica Escola, com supervisão de docente"],
   },
   hook: {
     icon: "bolt",
     kicker: "Saúde · performance · alto rendimento",
     title: "Do treino de quem está começando ao atleta de competição",
-    text: "A pós une nutrição e ciência do exercício: fisiologia, composição corporal, suplementação e as particularidades de força e endurance. Na sede da NutMed, com aulas práticas, atendimento na clínica-escola e Laboratório de Técnica Dietética.",
+    text: "A pós une nutrição e ciência do exercício: fisiologia, composição corporal, suplementação e as particularidades de força e endurance. Na sede da NutMed, com aulas práticas, atendimento na Clínica Escola e Laboratório de Técnica Dietética.",
     stat: { value: "360h", label: "em encontros quinzenais" },
   },
   features: [docentes, S.TRES_EM_UM, S.NUTRIPAPO, S.MATERIAL_PRESENCIAL],

@@ -75,33 +75,47 @@ export const EAD_CHIPS: Course["hero"]["chips"] = [
 ];
 
 
-// Destaque da clínica-escola nas LPs presenciais (pedido da Juliana, 01/12/2026): vídeo do tour pela clínica
-// (quadrado no desktop, em pé no celular) e fotos reais de atendimentos enviadas pela NutMed.
+// Destaque da Clínica Escola nas LPs presenciais (pedido da Juliana, 01/12/2026): vídeo do tour pela clínica
+// (quadrado no desktop, em pé no celular) e carrossel com fotos reais enviadas pela NutMed.
 const CE = "/img/clinica-escola/";
-export function clinicaEscola(
-  pacientes: string,
-  extra?: string,
-  foto: { src: string; alt: string } = { src: `${CE}avaliacao.jpg`, alt: "Avaliação de paciente na clínica-escola" },
-): NonNullable<Course["clinic"]> {
+const FOTOS_CLINICA: { src: string; alt: string }[] = [
+  ["consulta-1", "Alunas atendendo paciente na Clínica Escola"],
+  ["aula-composicao-1", "Aula prática de avaliação física na sala de espelho"],
+  ["consulta-2", "Atendimento supervisionado na Clínica Escola"],
+  ["aula-avaliacao", "Aula prática com equipamento de avaliação"],
+  ["consulta-3", "Consulta na Clínica Escola da NutMed"],
+  ["turma-1", "Turma da pós presencial na NutMed"],
+  ["avaliacao", "Avaliação de paciente na Clínica Escola"],
+  ["pediatria", "Atendimento infantil na Clínica Escola"],
+  ["consulta-4", "Alunas e docente em atendimento na Clínica Escola"],
+  ["aula-composicao-2", "Aula prática de composição corporal"],
+  ["discussao-caso", "Turma acompanhando a discussão de um caso"],
+  ["consulta-5", "Atendimento em dupla na Clínica Escola"],
+  ["aula-bioimpedancia", "Aula prática de bioimpedância"],
+  ["consulta-6", "Paciente em consulta na Clínica Escola"],
+  ["pediatria-2", "Atividade com criança durante atendimento"],
+  ["turma-2", "Turma reunida depois de uma aula prática"],
+  ["consulta-7", "Consultório da Clínica Escola"],
+].map(([n, alt]) => ({ src: `${CE}${n}.jpg`, alt }));
+
+/** `primeira`: nome da foto que abre o carrossel (ex.: "pediatria" na Materno-Infantil). */
+export function clinicaEscola(pacientes: string, extra?: string, primeira?: string): NonNullable<Course["clinic"]> {
+  const first = FOTOS_CLINICA.find((f) => f.src === `${CE}${primeira}.jpg`);
   return {
-    title: "Você atende pacientes reais na clínica-escola",
-    text: `Na pós presencial, você atende ${pacientes} na Clínica NutMed, no Centro do Rio, com supervisão de docente e discussão de cada caso. É a prática que dá segurança para o consultório desde a pós.`,
+    title: "Você atende pacientes reais na Clínica Escola",
+    text: `A Clínica Escola NutMed é um ambiente de aprendizado exclusivo das pós presenciais. Nela, você atende ${pacientes}, no Centro do Rio, com supervisão de docente e discussão de cada caso. É a prática que dá segurança para o consultório desde a pós.`,
     bullets: [
+      "Exclusiva para quem faz a pós presencial",
       "Atendimento supervisionado por docentes",
       "Discussão de cada caso, da avaliação à conduta",
       ...(extra ? [extra] : []),
       "Aulas práticas no Laboratório de Técnica Dietética",
     ],
     image: `${CE}poster-quadrado.jpg`,
-    imageAlt: "Tour pela clínica-escola da NutMed com o Prof. Gustavo Chicaybam",
+    imageAlt: "Tour pela Clínica Escola da NutMed com o Prof. Gustavo Chicaybam",
     video: "/video/clinica-escola-quadrado.mp4",
     videoMobile: "/video/clinica-escola-vertical.mp4",
     imageMobile: `${CE}poster-vertical.jpg`,
-    gallery: [
-      { src: `${CE}atendimento-1.jpg`, alt: "Alunas atendendo paciente na clínica-escola" },
-      { src: `${CE}atendimento-2.jpg`, alt: "Atendimento supervisionado na clínica-escola" },
-      { src: `${CE}atendimento-3.jpg`, alt: "Consulta na clínica-escola da NutMed" },
-      foto,
-    ],
+    gallery: first ? [first, ...FOTOS_CLINICA.filter((f) => f !== first)] : FOTOS_CLINICA,
   };
 }
