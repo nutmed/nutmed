@@ -15,13 +15,13 @@ export const NUTRIPAPO: Feature = {
 
 export const MATERIAL_PRESENCIAL: Feature = {
   icon: "file",
-  title: "Videoaulas, apostilas e slides",
+  title: "Material de cada aula",
   text: "Videoaulas, apostilas em texto e slides em PDF de cada aula, além do kit pós com brindes personalizados no 1º dia de aula.",
 };
 
 export const MATERIAL_EAD: Feature = {
   icon: "file",
-  title: "Videoaulas, apostilas e slides",
+  title: "Material de cada aula",
   text: "Videoaulas, apostilas em texto e slides em PDF de cada aula, para estudar e consultar quando quiser.",
 };
 
