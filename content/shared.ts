@@ -102,9 +102,10 @@ export function clinicaEscola(pacientes: string, extra?: string, primeira?: stri
   const first = FOTOS_CLINICA.find((f) => f.src === `${CE}${primeira}.jpg`);
   return {
     title: "Você atende pacientes reais na Clínica Escola",
-    text: `A Clínica Escola NutMed é um ambiente de aprendizado exclusivo das pós presenciais. Nela, você atende ${pacientes}, no Centro do Rio, com supervisão de docente e discussão de cada caso. É a prática que dá segurança para o consultório desde a pós.`,
+    text: `A Clínica Escola NutMed é um ambiente de aprendizado exclusivo das pós presenciais e um diferencial da NutMed. Aqui a prática não é um estágio à parte: você atende ${pacientes}, no Centro do Rio, com supervisão de docente e discussão de cada caso, e essa vivência já está incluída na sua pós, sem custo extra. É a prática que dá segurança para o consultório desde a pós.`,
     bullets: [
       "Exclusiva para quem faz a pós presencial",
+      "Incluída na pós, sem custo extra",
       "Atendimento supervisionado por docentes",
       "Discussão de cada caso, da avaliação à conduta",
       ...(extra ? [extra] : []),
