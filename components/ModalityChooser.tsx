@@ -28,7 +28,7 @@ export default function ModalityChooser({ chooser }: { chooser: CourseChooser })
               <div className="col-lg-7">
                 <p className="cobrand rise">NutMed</p>
                 <p className="hero-kicker rise">
-                  Pós-graduação <span>2027</span>
+                  Pós-graduação
                 </p>
                 <div className="hero-card-wrap rise">
                   <div className="glass-card hero-card">

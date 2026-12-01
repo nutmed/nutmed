@@ -134,7 +134,7 @@ export const posNutricaoEsportivaPresencial: Course = {
       "Pós presencial 3 em 1 para nutricionistas no Centro do Rio: 360h, com aulas práticas de composição corporal e Clínica Escola. Reconhecida pelo MEC.",
   },
   og: {
-    kicker: "Pós presencial · Turma 2027",
+    kicker: "Pós-graduação presencial",
     title: NAME.title,
     highlight: NAME.highlight,
     footer: "Presencial 3 em 1 · 360h · Reconhecida pelo MEC",
@@ -143,7 +143,7 @@ export const posNutricaoEsportivaPresencial: Course = {
   featuresTitle: "Ciência do exercício, prática e docentes do esporte",
   cta: { pill: "Pós-graduação presencial", title: "Nutrição", highlight: "Esportiva" },
   hero: {
-    eyebrow: "Pós-graduação presencial · Turma 2027",
+    eyebrow: "Pós-graduação presencial",
     ...NAME,
     subtitle,
     chips: [
@@ -188,7 +188,7 @@ export const posNutricaoEsportivaEad: Course = {
       "Pós EAD para nutricionistas: 490h. Avaliação, prescrição e suplementação no esporte, no seu ritmo. Reconhecida pelo MEC.",
   },
   og: {
-    kicker: "Pós EAD · Turma 2027",
+    kicker: "Pós-graduação EAD",
     title: NAME.title,
     highlight: NAME.highlight,
     footer: "EAD · 490h · Reconhecida pelo MEC",
@@ -198,7 +198,7 @@ export const posNutricaoEsportivaEad: Course = {
   featuresTitle: "Flexibilidade com docentes do esporte",
   cta: { pill: "Pós-graduação EAD", title: "Nutrição", highlight: "Esportiva" },
   hero: {
-    eyebrow: "Pós-graduação EAD · Turma 2027",
+    eyebrow: "Pós-graduação EAD",
     modality: S.MODALITY_EAD,
     ...NAME,
     subtitle: `${subtitle} EAD, no seu ritmo.`,
@@ -238,7 +238,7 @@ export const posNutricaoEsportivaEscolha: CourseChooser = {
     description: "Pós para nutricionistas, presencial 3 em 1 no Rio ou EAD: avaliação, prescrição e suplementação no esporte. Reconhecida pelo MEC.",
   },
   og: {
-    kicker: "Pós-graduação · Turma 2027",
+    kicker: "Pós-graduação · presencial ou EAD",
     title: NAME.title,
     highlight: NAME.highlight,
     footer: "Presencial ou EAD · Reconhecida pelo MEC",

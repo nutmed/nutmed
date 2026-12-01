@@ -96,7 +96,7 @@ export default function CourseLanding({ course, campaign, showPending = false }:
               <div className="col-lg-7">
                 <p className="cobrand rise">NutMed</p>
                 <p className="hero-kicker rise" style={{ animationDelay: ".05s" }}>
-                  Pós-graduação <span>2027</span>
+                  Pós-graduação
                 </p>
                 <p className="hero-modality">
                   {(course.hero.modality?.before ?? "Modalidade") + " "}
@@ -162,7 +162,7 @@ export default function CourseLanding({ course, campaign, showPending = false }:
                 <LeadForm
                   {...formProps}
                   formId="form-hero"
-                  title="Garanta sua vaga na Turma 2027"
+                  title="Garanta sua vaga"
                   subtitle="Deixe seus dados e a equipe NutMed fala com você pelo WhatsApp com a grade completa, os valores e as condições."
                 />
               </div>
@@ -475,7 +475,7 @@ export default function CourseLanding({ course, campaign, showPending = false }:
                           <i>Início:</i> {course.startLabel}
                         </>
                       ) : (
-                        "Turma 2027"
+                        "Reconhecida pelo MEC"
                       )}
                     </span>
                     <strong className="glass-circle__limit">Vagas limitadas!</strong>
@@ -493,7 +493,7 @@ export default function CourseLanding({ course, campaign, showPending = false }:
                   {...formProps}
                   formId="form-final"
                   title="Quero falar com a NutMed"
-                  subtitle={campaign?.formNote ?? "Receba a grade completa, os valores e as condições para a Turma 2027."}
+                  subtitle={campaign?.formNote ?? "Receba a grade completa, os valores e as condições da pós."}
                 />
               </div>
             </div>

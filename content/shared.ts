@@ -64,7 +64,7 @@ export const BADGE_EAD = {
   label: "EAD, no seu ritmo",
 };
 
-export const TAPE = "Inscrições abertas · Turma 2027 · Vagas limitadas";
+export const TAPE = "Inscrições abertas · Vagas limitadas";
 
 // Pós EAD: mesma estrutura em todos os cursos. Sem datas de início nas LPs (pedido da NutMED, 01/12/2026).
 export const EAD_CHIPS: Course["hero"]["chips"] = [

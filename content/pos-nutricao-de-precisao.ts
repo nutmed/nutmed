@@ -136,7 +136,7 @@ export const posNutricaoDePrecisaoPresencial: Course = {
       "Pós presencial 3 em 1 para nutricionistas no Centro do Rio: 460h. Prescreva suplementos e fitoterápicos com segurança. MEC.",
   },
   og: {
-    kicker: "Pós presencial · Turma 2027",
+    kicker: "Pós-graduação presencial",
     title: NAME.title,
     highlight: NAME.highlight,
     footer: "Presencial 3 em 1 · 460h · Reconhecida pelo MEC",
@@ -144,7 +144,7 @@ export const posNutricaoDePrecisaoPresencial: Course = {
   },
   cta: { pill: "Pós-graduação presencial", title: "Nutrição de Precisão", highlight: "Funcional e Fitoterapia" },
   hero: {
-    eyebrow: "Pós-graduação presencial · Turma 2027",
+    eyebrow: "Pós-graduação presencial",
     ...NAME,
     subtitle:
       "Prescreva suplementos, compostos ortomoleculares e fitoterápicos com segurança, de acordo com a individualidade bioquímica de cada paciente.",
@@ -186,7 +186,7 @@ export const posNutricaoDePrecisaoEad: Course = {
       "Pós EAD para nutricionistas: 490h. Prescreva suplementos e fitoterápicos com segurança, no seu ritmo. Reconhecida pelo MEC.",
   },
   og: {
-    kicker: "Pós EAD · Turma 2027",
+    kicker: "Pós-graduação EAD",
     title: NAME.title,
     highlight: NAME.highlight,
     footer: "EAD · 490h · Reconhecida pelo MEC",
@@ -195,7 +195,7 @@ export const posNutricaoDePrecisaoEad: Course = {
   badge: S.BADGE_EAD,
   cta: { pill: "Pós-graduação EAD", title: "Nutrição de Precisão", highlight: "Funcional e Fitoterapia" },
   hero: {
-    eyebrow: "Pós-graduação EAD · Turma 2027",
+    eyebrow: "Pós-graduação EAD",
     modality: S.MODALITY_EAD,
     ...NAME,
     subtitle:
@@ -243,7 +243,7 @@ export const posNutricaoDePrecisaoEscolha: CourseChooser = {
     description: "Pós para nutricionistas, presencial 3 em 1 no Rio ou EAD. Prescreva suplementos e fitoterápicos com segurança. Reconhecida pelo MEC.",
   },
   og: {
-    kicker: "Pós-graduação · Turma 2027",
+    kicker: "Pós-graduação · presencial ou EAD",
     title: NAME.title,
     highlight: NAME.highlight,
     footer: "Presencial ou EAD · Reconhecida pelo MEC",

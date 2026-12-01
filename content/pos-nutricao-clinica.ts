@@ -126,7 +126,7 @@ export const posNutricaoClinicaPresencial: Course = {
       "Pós presencial 3 em 1 para nutricionistas no Centro do Rio: 460h, turmas às quartas ou aos sábados, com prática na Clínica Escola. Reconhecida pelo MEC.",
   },
   og: {
-    kicker: "Pós presencial · Turma 2027",
+    kicker: "Pós-graduação presencial",
     title: NAME.title,
     highlight: NAME.highlight,
     footer: "Presencial 3 em 1 · 460h · Reconhecida pelo MEC",
@@ -135,7 +135,7 @@ export const posNutricaoClinicaPresencial: Course = {
   featuresTitle: "Prática na Clínica Escola e docentes do hospital",
   cta: { pill: "Pós-graduação presencial", title: "Nutrição Clínica", highlight: "Ambulatorial e Hospitalar" },
   hero: {
-    eyebrow: "Pós-graduação presencial · Turma 2027",
+    eyebrow: "Pós-graduação presencial",
     ...NAME,
     subtitle,
     chips: [
@@ -177,7 +177,7 @@ export const posNutricaoClinicaEad: Course = {
       "Pós EAD para nutricionistas: 490h. Terapia nutricional do hospital ao consultório, no seu ritmo. Reconhecida pelo MEC.",
   },
   og: {
-    kicker: "Pós EAD · Turma 2027",
+    kicker: "Pós-graduação EAD",
     title: NAME.title,
     highlight: NAME.highlight,
     footer: "EAD · 490h · Reconhecida pelo MEC",
@@ -187,7 +187,7 @@ export const posNutricaoClinicaEad: Course = {
   featuresTitle: "Flexibilidade com docentes do hospital",
   cta: { pill: "Pós-graduação EAD", title: "Nutrição Clínica", highlight: "Ambulatorial e Hospitalar" },
   hero: {
-    eyebrow: "Pós-graduação EAD · Turma 2027",
+    eyebrow: "Pós-graduação EAD",
     modality: S.MODALITY_EAD,
     ...NAME,
     subtitle: `${subtitle} EAD, no seu ritmo.`,
@@ -227,7 +227,7 @@ export const posNutricaoClinicaEscolha: CourseChooser = {
     description: "Pós para nutricionistas, presencial 3 em 1 no Rio ou EAD, do hospital ao consultório. Reconhecida pelo MEC.",
   },
   og: {
-    kicker: "Pós-graduação · Turma 2027",
+    kicker: "Pós-graduação · presencial ou EAD",
     title: NAME.title,
     highlight: NAME.highlight,
     footer: "Presencial ou EAD · Reconhecida pelo MEC",
