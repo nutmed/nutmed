@@ -2125,3 +2125,88 @@ a {
     padding: 28px 22px 18px;
   }
 }
+
+/* ---------- Página de escolha (endereço antigo do curso: presencial ou EAD) ---------- */
+.chooser-card {
+  display: flex;
+  flex-direction: column;
+}
+.chooser-card .check-list {
+  flex: 1;
+}
+.chooser-btn {
+  align-self: flex-start;
+  margin-top: 8px;
+}
+@media (max-width: 575px) {
+  .chooser-btn {
+    align-self: stretch;
+    justify-content: center;
+  }
+}
+
+/* ---------- Coordenação (logo depois do hero) ---------- */
+.coord-card {
+  display: flex;
+  gap: 32px;
+  align-items: center;
+  background: #fff;
+  border-radius: var(--nm-radius-lg);
+  box-shadow: var(--nm-shadow);
+  padding: 32px 36px;
+  max-width: 920px;
+  margin: 0 auto;
+}
+.coord-photo {
+  position: relative;
+  flex: 0 0 150px;
+  width: 150px;
+  height: 150px;
+  border-radius: 50%;
+  overflow: hidden;
+  box-shadow: 0 0 0 6px var(--nm-bg-tint), 0 0 0 8px var(--nm-secondary);
+}
+.coord-photo img {
+  object-fit: cover;
+}
+.coord-card h3 {
+  font-size: 24px;
+  line-height: 1.25;
+  margin: 6px 0 12px;
+  color: var(--nm-title);
+}
+.coord-card .check-list {
+  margin-bottom: 0;
+}
+.coord-note {
+  max-width: 920px;
+  margin: 18px auto 0;
+  text-align: center;
+  color: var(--nm-muted);
+}
+@media (max-width: 767px) {
+  .coord-card {
+    flex-direction: column;
+    text-align: left;
+    align-items: flex-start;
+    padding: 26px 22px;
+    gap: 18px;
+  }
+  .coord-photo {
+    flex-basis: auto;
+    width: 120px;
+    height: 120px;
+  }
+}
+.sec.sec--tight {
+  padding: 56px 0;
+}
+.coord-card .kicker {
+  display: inline-block;
+  font-family: var(--font-title), sans-serif;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--nm-accent-600);
+}

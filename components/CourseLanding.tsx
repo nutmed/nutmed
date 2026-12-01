@@ -200,6 +200,34 @@ export default function CourseLanding({ course, campaign, showPending = false }:
           </div>
         )}
 
+        {/* COORDENAÇÃO: foto e currículo logo no início (pedido da NutMed, 12/2026) */}
+        {(course.coordinator || course.facultyNote) && (
+          <section className="sec sec--tight paper grain" id="coordenacao">
+            <div className="container position-relative">
+              {course.coordinator && (
+              <div className="coord-card" data-reveal>
+                <div className="coord-photo">
+                  <Image src={course.coordinator.photo} alt={course.coordinator.name} fill sizes="150px" />
+                </div>
+                <div>
+                  <span className="kicker">{course.coordinator.role}</span>
+                  <h3>{course.coordinator.name}</h3>
+                  <ul className="check-list">
+                    {course.coordinator.bio.map((b) => (
+                      <li key={b}>
+                        <Icon name="check" size={20} />
+                        {b}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              </div>
+              )}
+              {course.facultyNote && <p className="coord-note">{course.facultyNote}</p>}
+            </div>
+          </section>
+        )}
+
         {/* PARA QUEM É + GANCHO CFN */}
         <section className="sec paper grain">
           <Botanical theme={theme} variant="rosemary" className="deco deco--paper-l sway sway--slow" />
@@ -381,7 +409,7 @@ export default function CourseLanding({ course, campaign, showPending = false }:
                   </div>
                   <p className="glass-stage__proof">
                     <span aria-hidden="true">★★★★★</span>
-                    Mais de 15 mil nutricionistas
+                    Mais de 20 mil nutricionistas
                     <br />
                     formados desde 2005
                   </p>

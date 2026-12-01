@@ -1,0 +1,16 @@
+import CourseLanding from "@/components/CourseLanding";
+import { activeCampaign } from "@/lib/campaign";
+import { courseJsonLd } from "@/lib/jsonld";
+import type { Course } from "@/content/types";
+
+// Corpo padrão de toda LP: JSON-LD do curso + landing. Cada app/<slug>/page.tsx só escolhe o curso.
+export default function CoursePage({ course }: { course: Course }) {
+  // Notas internas ("A confirmar" etc.) só aparecem com NEXT_PUBLIC_SHOW_PENDING=true.
+  const showPending = process.env.NEXT_PUBLIC_SHOW_PENDING === "true";
+  return (
+    <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(courseJsonLd(course)) }} />
+      <CourseLanding course={course} campaign={activeCampaign(course)} showPending={showPending} />
+    </>
+  );
+}

@@ -2,7 +2,7 @@ import { readFile } from "node:fs/promises";
 import { join } from "node:path";
 import { ImageResponse } from "next/og";
 import sharp from "sharp";
-import type { Course } from "@/content/types";
+import type { Course, CourseChooser } from "@/content/types";
 
 // Imagem de compartilhamento (Open Graph) padrão das LPs: 1200x630, usada no WhatsApp, Instagram, Facebook e LinkedIn.
 // REGRA: a imagem de cada LP sai em /og/<slug>.jpg (app/og/[file]/route.ts) via courseOgImage(course). Ver CLAUDE.md.
@@ -151,4 +151,8 @@ async function compressOg(image: ImageResponse) {
 
 export async function courseOgImage(course: Course) {
   return compressOg(await renderOgImage(ogTextFromCourse(course)));
+}
+
+export async function chooserOgImage(chooser: CourseChooser) {
+  return compressOg(await renderOgImage(chooser.og));
 }

@@ -9,7 +9,7 @@ function resolveSiteUrl(): string {
     env.NEXT_PUBLIC_SITE_URL ||
     (env.VERCEL_PROJECT_PRODUCTION_URL && `https://${env.VERCEL_PROJECT_PRODUCTION_URL}`) ||
     (env.VERCEL_URL && `https://${env.VERCEL_URL}`) ||
-    "https://conteudo.nutmed.com.br";
+    "https://materiais.nutmed.com.br";
   return url.replace(/\/$/, "");
 }
 

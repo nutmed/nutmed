@@ -1,58 +1,26 @@
-import type { Course } from "./types";
+import type { Course, CourseChooser } from "./types";
+import * as S from "./shared";
 
-// Fonte: nutmed.com.br/cursos/pos-graduacao-presencial-nutricao-funcional/ (lido em 23/11/2026).
-// Itens marcados "pending" ou listados em pendingNotes ainda precisam de confirmação da NutMED.
+// Fontes: nutmed.com.br/cursos/pos-graduacao-presencial-nutricao-funcional/ (presencial) e
+// /cursos/pos-graduacao-online-em-nutricao-clinica-ortomolecular-nutricao-funcional-e-fitoterapia/ (EAD).
+// Desde 12/2026 cada modalidade tem a sua LP (pedido da NutMED, para não misturar informações).
 
-export const posNutricaoDePrecisao: Course = {
-  slug: "pos-nutricao-de-precisao",
-  startLabel: "13 de março",
+const NAME = { title: "Pós em Nutrição de Precisão", highlight: "Funcional e Fitoterapia" };
+
+const base = {
   ctaImage: "/img/turma-evento-provisoria.jpg",
-  rdConversionId: "Pós Nutrição de Precisão Funcional e Fitoterapia",
-  seo: {
-    title: "Pós em Nutrição de Precisão Funcional e Fitoterapia | NutMed",
-    description:
-      "Pós-graduação 3 em 1 para nutricionistas: 460h, turma 2027 com início em 13/03. Prescreva suplementos e fitoterápicos com segurança. Reconhecida pelo MEC.",
-  },
-  og: {
-    kicker: "Pós-graduação · Turma 2027",
-    title: "Pós em Nutrição de Precisão",
-    highlight: "Funcional e Fitoterapia",
-    footer: "Modalidade 3 em 1 · 460h · Reconhecida pelo MEC",
-    image: "/img/og/herbs-og.jpg",
-  },
-  tape: "Inscrições abertas · Turma 2027 · Vagas limitadas",
-  // Black NutMed: sai do ar sozinha depois de endsAt (data a confirmar com a NutMed).
-  campaign: {
-    slug: "black-nutmed-2026",
-    endsAt: "2026-11-30T23:59:59-03:00",
-    bar: { text: "Black NutMed: condição especial para a Turma 2027", cta: "Fale com a equipe" },
-    tape: "Black NutMed · Oferta por tempo limitado",
-    ticket: { label: "Descontos especiais", text: "Condição de Black válida até 30/11" },
-    formNote: "Receba a grade completa, os valores e a condição especial da Black NutMed para a Turma 2027.",
-  },
-  cta: { pill: "Pós-graduação presencial", title: "Nutrição de Precisão", highlight: "Funcional e Fitoterapia" },
-  hero: {
-    eyebrow: "Pós-graduação · Turma 2027",
-    title: "Pós em Nutrição de Precisão",
-    highlight: "Funcional e Fitoterapia",
-    subtitle:
-      "Prescreva suplementos, compostos ortomoleculares e fitoterápicos com segurança, de acordo com a individualidade bioquímica de cada paciente.",
-    chips: [
-      { icon: "calendar", label: "Início 13/03/2027" },
-      { icon: "clock", label: "Sábados quinzenais, 8h30 às 17h30" },
-      { icon: "book", label: "460h de carga horária" },
-      { icon: "pin", label: "Centro do Rio de Janeiro" },
+  tape: S.TAPE,
+  coordinator: {
+    name: "Profa. Fernanda Neves Pinto",
+    role: "Coordenadora da pós",
+    bio: [
+      "Nutricionista, mestre em Ciências Médicas pela UFF",
+      "Pós-graduada em Nutrição Clínica Funcional e Fitoterapia Funcional",
+      "Pós-graduada em Nutrição Clínica (UNIRIO), Nutrição Esportiva (UERJ) e Terapia Nutricional Enteral e Parenteral",
     ],
-    seals: ["Reconhecida pelo MEC"],
-    image: "/img/herbs-provisoria.jpg",
-    imageAlt: "Ervas medicinais e chá em tábua de madeira",
+    photo: "/img/coord/fernanda-neves.jpg",
   },
-  stats: [
-    { value: "460h", label: "de carga horária" },
-    { value: "200h+", label: "de fitoterapia" },
-    { value: "23", label: "disciplinas" },
-    { value: "15 mil+", label: "alunos formados desde 2005" },
-  ],
+  facultyNote: S.FACULTY_NOTE,
   topics: [
     "Fitoterapia",
     "Nutrigenética",
@@ -63,17 +31,6 @@ export const posNutricaoDePrecisao: Course = {
     "Ortomolecular",
     "Prática clínica",
   ],
-  audience: {
-    title: "Para nutricionistas que querem prescrever com segurança",
-    intro:
-      "Curso exclusivo para nutricionistas formados que querem ir além do plano alimentar e atender com os quatro enfoques mais procurados no consultório: bem-estar, desempenho no trabalho, esporte e tratamento de doenças.",
-    bullets: [
-      "Prescrever aminoácidos, lipídios, vitaminas, minerais e nutracêuticos dentro das doses do Ministério da Saúde e das regras do CFN",
-      "Interpretar exames laboratoriais e aplicar nutrigenética e nutrigenômica na conduta",
-      "Escolher formas farmacêuticas e formular com manipulação magistral",
-      "Atender pacientes reais na clínica-escola, com supervisão de docente",
-    ],
-  },
   hook: {
     kicker: "Resolução CFN 680/2021",
     title: "Prescreva fitoterápicos sem precisar do título ASBRAN",
@@ -144,7 +101,7 @@ export const posNutricaoDePrecisao: Course = {
       {
         icon: "users",
         title: "Prática e carreira",
-        summary: "Atendimento supervisionado, gastronomia funcional e posicionamento profissional.",
+        summary: "Atendimento supervisionado, gastronomia funcional com aulas práticas no laboratório de técnica dietética e posicionamento profissional.",
         items: [
           "Prática de atendimento na Clínica NutMed",
           "Gastronomia funcional no Laboratório de Técnica Dietética",
@@ -156,6 +113,62 @@ export const posNutricaoDePrecisao: Course = {
       },
     ],
   },
+  pendingNotes: [],
+} satisfies Partial<Course>;
+
+const audienceIntro =
+  "Para nutricionistas formados que querem ir além do plano alimentar e atender com os quatro enfoques mais procurados no consultório: bem-estar, desempenho no trabalho, esporte e tratamento de doenças.";
+const audienceBullets = [
+  "Prescrever aminoácidos, lipídios, vitaminas, minerais e nutracêuticos dentro das doses do Ministério da Saúde e das regras do CFN",
+  "Interpretar exames laboratoriais e aplicar nutrigenética e nutrigenômica na conduta",
+  "Escolher formas farmacêuticas e formular com manipulação magistral",
+];
+
+export const posNutricaoDePrecisaoPresencial: Course = {
+  ...base,
+  slug: "pos-nutricao-de-precisao-presencial",
+  modality: "presencial",
+  startLabel: "13 de março",
+  rdConversionId: "Pós Nutrição de Precisão Funcional e Fitoterapia - Presencial",
+  seo: {
+    title: "Pós Presencial em Nutrição de Precisão Funcional e Fitoterapia | NutMed",
+    description:
+      "Pós presencial 3 em 1 para nutricionistas no Centro do Rio: 460h, início em 13/03/2027. Prescreva suplementos e fitoterápicos com segurança. MEC.",
+  },
+  og: {
+    kicker: "Pós presencial · Turma 2027",
+    title: NAME.title,
+    highlight: NAME.highlight,
+    footer: "Presencial 3 em 1 · 460h · Reconhecida pelo MEC",
+    image: "/img/og/herbs-og.jpg",
+  },
+  cta: { pill: "Pós-graduação presencial", title: "Nutrição de Precisão", highlight: "Funcional e Fitoterapia" },
+  hero: {
+    eyebrow: "Pós-graduação presencial · Turma 2027",
+    ...NAME,
+    subtitle:
+      "Prescreva suplementos, compostos ortomoleculares e fitoterápicos com segurança, de acordo com a individualidade bioquímica de cada paciente.",
+    chips: [
+      { icon: "calendar", label: "Início 13/03/2027" },
+      { icon: "clock", label: "Sábados quinzenais, 8h30 às 17h30" },
+      { icon: "book", label: "460h de carga horária" },
+      { icon: "pin", label: "Centro do Rio de Janeiro" },
+    ],
+    seals: ["Reconhecida pelo MEC"],
+    image: "/img/herbs-provisoria.jpg",
+    imageAlt: "Ervas medicinais e chá em tábua de madeira",
+  },
+  stats: [
+    { value: "3 em 1", label: "presencial, ao vivo e gravada" },
+    { value: "460h", label: "de carga horária" },
+    { value: "200h+", label: "de fitoterapia" },
+    S.STAT_ALUNOS,
+  ],
+  audience: {
+    title: "Para nutricionistas que querem prescrever com segurança",
+    intro: audienceIntro,
+    bullets: [...audienceBullets, "Atender pacientes reais na clínica-escola, com supervisão de docente"],
+  },
   features: [
     {
       icon: "clinic",
@@ -163,26 +176,87 @@ export const posNutricaoDePrecisao: Course = {
       text: "Você atende de verdade, com supervisão de docente e discussão de cada caso. É a prática que dá segurança no consultório.",
       image: "/img/clinica-nutricionista.jpg",
     },
-    {
-      icon: "lab",
-      title: "Laboratório de Técnica Dietética",
-      text: "Gastronomia aplicada à nutrição funcional e à fitoterapia, com a mão na massa.",
-    },
-    {
-      icon: "live",
-      title: "Modalidade 3 em 1",
-      text: "Aula presencial na sede, transmissão ao vivo e gravação disponível durante toda a pós.",
-    },
-    {
-      icon: "badge",
-      title: "Reconhecida pelo MEC",
-      text: "Pós-graduação lato sensu da NutMed, com certificado registrado.",
-    },
+    S.TRES_EM_UM,
+    S.NUTRIPAPO,
+    S.MATERIAL_PRESENCIAL,
   ],
-  modes: [
-    { icon: "users", title: "Presencial" },
-    { icon: "live", title: "Ao vivo" },
-    { icon: "play", title: "Gravada" },
+  modes: S.MODES_PRESENCIAL,
+};
+
+export const posNutricaoDePrecisaoEad: Course = {
+  ...base,
+  slug: "pos-nutricao-de-precisao-ead",
+  modality: "ead",
+  startLabel: "3 de fevereiro",
+  rdConversionId: "Pós Nutrição de Precisão Funcional e Fitoterapia - EAD",
+  seo: {
+    title: "Pós EAD em Nutrição de Precisão Funcional e Fitoterapia | NutMed",
+    description:
+      "Pós 100% online para nutricionistas: 490h, início em 03/02/2027. Prescreva suplementos e fitoterápicos com segurança, no seu ritmo. Reconhecida pelo MEC.",
+  },
+  og: {
+    kicker: "Pós EAD · Turma 2027",
+    title: NAME.title,
+    highlight: NAME.highlight,
+    footer: "100% online · 490h · Reconhecida pelo MEC",
+    image: "/img/og/herbs-og.jpg",
+  },
+  badge: S.BADGE_EAD,
+  cta: { pill: "Pós-graduação EAD", title: "Nutrição de Precisão", highlight: "Funcional e Fitoterapia" },
+  hero: {
+    eyebrow: "Pós-graduação EAD · Turma 2027",
+    modality: S.MODALITY_EAD,
+    ...NAME,
+    subtitle:
+      "Prescreva suplementos, compostos ortomoleculares e fitoterápicos com segurança, de acordo com a individualidade bioquímica de cada paciente. 100% online, no seu ritmo.",
+    chips: [...S.EAD_CHIPS, { icon: "leaf", label: "200h+ de fitoterapia" }],
+    seals: ["Reconhecida pelo MEC"],
+    image: "/img/herbs-provisoria.jpg",
+    imageAlt: "Ervas medicinais e chá em tábua de madeira",
+  },
+  stats: [
+    { value: "100%", label: "online, no seu ritmo" },
+    { value: "490h", label: "de carga horária" },
+    { value: "200h+", label: "de fitoterapia" },
+    S.STAT_ALUNOS,
   ],
-  pendingNotes: [],
+  audience: {
+    title: "Para nutricionistas que querem prescrever com segurança",
+    intro: audienceIntro,
+    bullets: [...audienceBullets, "Estudar de onde estiver, com tira-dúvidas com os docentes pelo chat"],
+  },
+  // No EAD não há atendimento supervisionado nem laboratório: o eixo de carreira fica sem a parte prática.
+  modules: {
+    ...base.modules,
+    groups: base.modules.groups.map((g) =>
+      g.title === "Prática e carreira"
+        ? { ...g, title: "Carreira", summary: "Nutrição comportamental, personal diet e posicionamento profissional.", items: g.items.slice(2) }
+        : g,
+    ),
+  },
+  features: [S.ONLINE_RITMO, S.NUTRIPAPO, S.MATERIAL_EAD, S.MEC],
+  featuresGrid: true,
+  featuresTitle: "Flexibilidade com docentes por perto",
+  modes: S.MODES_EAD,
+};
+
+export const posNutricaoDePrecisaoEscolha: CourseChooser = {
+  slug: "pos-nutricao-de-precisao",
+  title: NAME.title,
+  highlight: NAME.highlight,
+  intro: "Escolha como você quer fazer a sua pós: presencial 3 em 1 no Centro do Rio ou 100% online.",
+  image: "/img/herbs-provisoria.jpg",
+  imageAlt: "Ervas medicinais e chá em tábua de madeira",
+  seo: {
+    title: "Pós em Nutrição de Precisão Funcional e Fitoterapia | NutMed",
+    description: "Pós para nutricionistas, presencial 3 em 1 no Rio ou 100% online. Prescreva suplementos e fitoterápicos com segurança. Reconhecida pelo MEC.",
+  },
+  og: {
+    kicker: "Pós-graduação · Turma 2027",
+    title: NAME.title,
+    highlight: NAME.highlight,
+    footer: "Presencial ou EAD · Reconhecida pelo MEC",
+    image: "/img/og/herbs-og.jpg",
+  },
+  options: [posNutricaoDePrecisaoPresencial, posNutricaoDePrecisaoEad],
 };

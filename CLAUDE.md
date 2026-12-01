@@ -1,6 +1,6 @@
 # NutMed · Landing pages
 
-Next.js 16 (App Router), deploy na Vercel. Cada LP fica em `conteudo.nutmed.com.br/<slug>`. Detalhes no README.
+Next.js 16 (App Router), deploy na Vercel. Cada LP fica em `materiais.nutmed.com.br/<slug>`. Detalhes no README.
 
 ## Regras do projeto
 
@@ -32,4 +32,4 @@ Toda LP usa o favicon oficial do nutmed.com.br (a elipse lilás/violeta com "Nut
 
 - Textos em pt-BR, com linguagem neutra de gênero ("nutricionistas").
 - Nunca commitar `.env`/`.env.local` com chaves reais. Variáveis ficam na Vercel.
-- O endereço do site vem de `lib/site.ts`: `NEXT_PUBLIC_SITE_URL`, depois o domínio da Vercel, depois `https://conteudo.nutmed.com.br`.
+- O endereço do site vem de `lib/site.ts`: `NEXT_PUBLIC_SITE_URL`, depois o domínio da Vercel, depois `https://materiais.nutmed.com.br`.

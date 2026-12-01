@@ -45,8 +45,26 @@ export type Campaign = {
   formNote: string;
 };
 
+export type Coordinator = {
+  name: string;
+  /** Linha curta abaixo do nome, ex.: "Coordenadora da pós". */
+  role: string;
+  /** Currículo em tópicos curtos. */
+  bio: string[];
+  /** Foto quadrada em /public (ex.: /img/coord/jamile-nogueira.jpg). */
+  photo: string;
+};
+
+export type Modality = "presencial" | "ead";
+
 export type Course = {
   slug: string;
+  /** Modalidade desta LP. Cada curso tem uma LP presencial e outra EAD (pedido da NutMed, 12/2026). */
+  modality?: Modality;
+  /** Coordenação do curso, mostrada logo depois do hero. */
+  coordinator?: Coordinator;
+  /** Frase sobre o restante do corpo docente, abaixo da coordenação. */
+  facultyNote?: string;
   /**
    * Tema dos elementos decorativos. "herbs" (padrão): ramos de ervas e folhas de vidro.
    * "clinical": estetoscópio, coração com batimento e soro em traço fino, cruz e coração de vidro.
@@ -113,4 +131,18 @@ export type Course = {
   features: Feature[];
   modes: { icon: IconName; title: string }[];
   pendingNotes: string[];
+};
+
+/** Endereço antigo de um curso (antes da divisão em presencial e EAD): vira uma página de escolha. */
+export type CourseChooser = {
+  slug: string;
+  theme?: Course["theme"];
+  title: string;
+  highlight: string;
+  intro: string;
+  image: string;
+  imageAlt: string;
+  seo: { title: string; description: string };
+  og: { kicker: string; title: string; highlight: string; footer: string; image?: string };
+  options: Course[];
 };

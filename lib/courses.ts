@@ -1,9 +1,33 @@
-import { posNutricaoDePrecisao } from "@/content/pos-nutricao-de-precisao";
-import { posNutricaoClinica } from "@/content/pos-nutricao-clinica";
-import { posNutricaoEsportiva } from "@/content/pos-nutricao-esportiva";
-import { posNutricaoMaternoInfantil } from "@/content/pos-nutricao-materno-infantil";
-import { posNutricaoOncologia } from "@/content/pos-nutricao-oncologia";
+import type { Course, CourseChooser } from "@/content/types";
+import * as precisao from "@/content/pos-nutricao-de-precisao";
+import * as clinica from "@/content/pos-nutricao-clinica";
+import * as esportiva from "@/content/pos-nutricao-esportiva";
+import * as materno from "@/content/pos-nutricao-materno-infantil";
+import * as onco from "@/content/pos-nutricao-oncologia";
 
-// Lista única das LPs. Ao criar uma LP nova, inclua o curso aqui: o sitemap e a imagem de
-// compartilhamento (/og/<slug>.jpg) saem desta lista.
-export const courses = [posNutricaoDePrecisao, posNutricaoClinica, posNutricaoEsportiva, posNutricaoMaternoInfantil, posNutricaoOncologia];
+// Lista única das LPs. Desde 12/2026 cada curso tem uma LP presencial (<slug>-presencial) e outra EAD (<slug>-ead);
+// o endereço antigo (<slug>) virou uma página de escolha. O sitemap e as imagens de compartilhamento
+// (/og/<slug>.jpg) saem destas listas.
+export const courses: Course[] = [
+  precisao.posNutricaoDePrecisaoPresencial,
+  precisao.posNutricaoDePrecisaoEad,
+  clinica.posNutricaoClinicaPresencial,
+  clinica.posNutricaoClinicaEad,
+  esportiva.posNutricaoEsportivaPresencial,
+  esportiva.posNutricaoEsportivaEad,
+  materno.posNutricaoMaternoInfantilPresencial,
+  materno.posNutricaoMaternoInfantilEad,
+  onco.posNutricaoOncologiaPresencial,
+  onco.posNutricaoOncologiaEad,
+];
+
+export const choosers: CourseChooser[] = [
+  precisao.posNutricaoDePrecisaoEscolha,
+  clinica.posNutricaoClinicaEscolha,
+  esportiva.posNutricaoEsportivaEscolha,
+  materno.posNutricaoMaternoInfantilEscolha,
+  onco.posNutricaoOncologiaEscolha,
+];
+
+export const courseBySlug = (slug: string) => courses.find((c) => c.slug === slug);
+export const chooserBySlug = (slug: string) => choosers.find((c) => c.slug === slug);

@@ -11,6 +11,6 @@ export default function OgImage() {
     kicker: "Cursos de Nutrição",
     title: "NutMed",
     highlight: "Pós-graduação para nutricionistas",
-    footer: "Mais de 15 mil nutricionistas formados desde 2005",
+    footer: "Mais de 20 mil nutricionistas formados desde 2005",
   });
 }
