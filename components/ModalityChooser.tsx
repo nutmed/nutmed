@@ -62,7 +62,7 @@ export default function ModalityChooser({ chooser }: { chooser: CourseChooser })
                   <div className="col-md-6 col-lg-5" key={c.slug}>
                     <div className="format-card chooser-card">
                       <span className="hook-kicker">
-                        <Icon name={presencial ? "users" : "globe"} size={18} /> {presencial ? "Presencial 3 em 1" : "EAD · 100% online"}
+                        <Icon name={presencial ? "users" : "globe"} size={18} /> {presencial ? "Presencial 3 em 1" : "EAD"}
                       </span>
                       <h3>{presencial ? "Na sede da NutMed, no Centro do Rio" : "No seu ritmo, de qualquer lugar"}</h3>
                       <p>

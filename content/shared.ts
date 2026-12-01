@@ -33,7 +33,7 @@ export const TRES_EM_UM: Feature = {
 
 export const ONLINE_RITMO: Feature = {
   icon: "play",
-  title: "100% online, no seu ritmo",
+  title: "EAD, no seu ritmo",
   text: "Aulas gravadas na plataforma da NutMed, disponível 24 horas, com tira-dúvidas com os docentes pelo chat.",
 };
 
@@ -50,18 +50,18 @@ export const MODES_PRESENCIAL: Course["modes"] = [
 ];
 
 export const MODES_EAD: Course["modes"] = [
-  { icon: "globe", title: "100% online" },
+  { icon: "globe", title: "EAD" },
   { icon: "chat", title: "Chat com docentes" },
   { icon: "live", title: "Nutripapos" },
 ];
 
-export const MODALITY_EAD = { before: "", strong: "100%", after: "online" };
+export const MODALITY_EAD = { before: "Modalidade", strong: "EAD", after: "" };
 
 export const BADGE_EAD = {
-  ring: "100% ONLINE • NO SEU RITMO • NUTMED •",
+  ring: "PÓS EAD • NO SEU RITMO • NUTMED •",
   strong: "No seu",
   text: "ritmo",
-  label: "100% online, no seu ritmo",
+  label: "EAD, no seu ritmo",
 };
 
 export const TAPE = "Inscrições abertas · Turma 2027 · Vagas limitadas";
@@ -70,7 +70,7 @@ export const TAPE = "Inscrições abertas · Turma 2027 · Vagas limitadas";
 export const EAD_START = "03/02/2027";
 export const EAD_CHIPS: Course["hero"]["chips"] = [
   { icon: "calendar", label: `Início ${EAD_START}` },
-  { icon: "globe", label: "100% online, no seu ritmo" },
+  { icon: "globe", label: "EAD, no seu ritmo" },
   { icon: "book", label: "490h de carga horária" },
 ];
 

@@ -192,13 +192,13 @@ export const posNutricaoDePrecisaoEad: Course = {
   seo: {
     title: "Pós EAD em Nutrição de Precisão Funcional e Fitoterapia | NutMed",
     description:
-      "Pós 100% online para nutricionistas: 490h, início em 03/02/2027. Prescreva suplementos e fitoterápicos com segurança, no seu ritmo. Reconhecida pelo MEC.",
+      "Pós EAD para nutricionistas: 490h, início em 03/02/2027. Prescreva suplementos e fitoterápicos com segurança, no seu ritmo. Reconhecida pelo MEC.",
   },
   og: {
     kicker: "Pós EAD · Turma 2027",
     title: NAME.title,
     highlight: NAME.highlight,
-    footer: "100% online · 490h · Reconhecida pelo MEC",
+    footer: "EAD · 490h · Reconhecida pelo MEC",
     image: "/img/og/herbs-og.jpg",
   },
   badge: S.BADGE_EAD,
@@ -208,14 +208,14 @@ export const posNutricaoDePrecisaoEad: Course = {
     modality: S.MODALITY_EAD,
     ...NAME,
     subtitle:
-      "Prescreva suplementos, compostos ortomoleculares e fitoterápicos com segurança, de acordo com a individualidade bioquímica de cada paciente. 100% online, no seu ritmo.",
+      "Prescreva suplementos, compostos ortomoleculares e fitoterápicos com segurança, de acordo com a individualidade bioquímica de cada paciente. EAD, no seu ritmo.",
     chips: [...S.EAD_CHIPS, { icon: "leaf", label: "200h+ de fitoterapia" }],
     seals: ["Reconhecida pelo MEC"],
     image: "/img/herbs-provisoria.jpg",
     imageAlt: "Ervas medicinais e chá em tábua de madeira",
   },
   stats: [
-    { value: "100%", label: "online, no seu ritmo" },
+    { value: "EAD", label: "no seu ritmo, de onde estiver" },
     { value: "490h", label: "de carga horária" },
     { value: "200h+", label: "de fitoterapia" },
     S.STAT_ALUNOS,
@@ -244,12 +244,12 @@ export const posNutricaoDePrecisaoEscolha: CourseChooser = {
   slug: "pos-nutricao-de-precisao",
   title: NAME.title,
   highlight: NAME.highlight,
-  intro: "Escolha como você quer fazer a sua pós: presencial 3 em 1 no Centro do Rio ou 100% online.",
+  intro: "Escolha como você quer fazer a sua pós: presencial 3 em 1 no Centro do Rio ou EAD.",
   image: "/img/herbs-provisoria.jpg",
   imageAlt: "Ervas medicinais e chá em tábua de madeira",
   seo: {
     title: "Pós em Nutrição de Precisão Funcional e Fitoterapia | NutMed",
-    description: "Pós para nutricionistas, presencial 3 em 1 no Rio ou 100% online. Prescreva suplementos e fitoterápicos com segurança. Reconhecida pelo MEC.",
+    description: "Pós para nutricionistas, presencial 3 em 1 no Rio ou EAD. Prescreva suplementos e fitoterápicos com segurança. Reconhecida pelo MEC.",
   },
   og: {
     kicker: "Pós-graduação · Turma 2027",
