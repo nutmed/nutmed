@@ -2406,3 +2406,12 @@ a {
 .clinic-sec .section-title .kicker {
   text-transform: none;
 }
+
+/* Kicker em título alinhado à esquerda: o texto do selo começa na mesma linha do título
+   (pedido da Juliana, 01/12/2026). A faixa avança para a esquerda o mesmo tanto do padding. */
+.section-title:not(.text-center) .kicker {
+  margin-left: -20px;
+}
+.section-title--light:not(.text-center) .kicker {
+  background: linear-gradient(90deg, rgba(255, 255, 255, 0.26) 0%, rgba(255, 255, 255, 0.22) 40%, rgba(255, 255, 255, 0.1) 75%, rgba(255, 255, 255, 0) 100%);
+}
