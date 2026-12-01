@@ -128,6 +128,7 @@ export const posNutricaoDePrecisaoPresencial: Course = {
   ...base,
   slug: "pos-nutricao-de-precisao-presencial",
   modality: "presencial",
+  clinic: S.clinicaEscola("pacientes reais"),
   startLabel: "13 de março",
   rdConversionId: "Pós Nutrição de Precisão Funcional e Fitoterapia - Presencial",
   seo: {
@@ -169,17 +170,9 @@ export const posNutricaoDePrecisaoPresencial: Course = {
     intro: audienceIntro,
     bullets: [...audienceBullets, "Atender pacientes reais na clínica-escola, com supervisão de docente"],
   },
-  features: [
-    {
-      icon: "clinic",
-      title: "Clínica-escola com pacientes reais",
-      text: "Você atende de verdade, com supervisão de docente e discussão de cada caso. É a prática que dá segurança no consultório.",
-      image: "/img/clinica-nutricionista.jpg",
-    },
-    S.TRES_EM_UM,
-    S.NUTRIPAPO,
-    S.MATERIAL_PRESENCIAL,
-  ],
+  features: [S.TRES_EM_UM, S.NUTRIPAPO, S.MATERIAL_PRESENCIAL, S.MEC],
+  featuresGrid: true,
+  featuresTitle: "Presencial, ao vivo e gravada",
   modes: S.MODES_PRESENCIAL,
 };
 

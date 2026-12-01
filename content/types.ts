@@ -63,6 +63,25 @@ export type Course = {
   modality?: Modality;
   /** Coordenação do curso, mostrada logo depois do hero. */
   coordinator?: Coordinator;
+  /**
+   * Destaque grande da clínica-escola (só LPs presenciais), logo depois de "Para quem é".
+   * Com `video` (MP4 em /public), mostra o vídeo com `image` de capa; sem ele, só a foto.
+   */
+  clinic?: {
+    title: string;
+    text: string;
+    bullets: string[];
+    /** Capa do vídeo (ou foto, se não houver vídeo). */
+    image: string;
+    imageAlt: string;
+    /** Vídeo quadrado (desktop). MP4 em /public/video. */
+    video?: string;
+    /** Versão em pé (9:16) para o celular, com a sua capa. */
+    videoMobile?: string;
+    imageMobile?: string;
+    /** Fotos reais da clínica-escola, em mosaico abaixo (4 fica melhor). */
+    gallery?: { src: string; alt: string }[];
+  };
   /** Frase sobre o restante do corpo docente, abaixo da coordenação. */
   facultyNote?: string;
   /**

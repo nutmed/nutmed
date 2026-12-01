@@ -126,6 +126,10 @@ export const posNutricaoEsportivaPresencial: Course = {
   ...base,
   slug: "pos-nutricao-esportiva-presencial",
   modality: "presencial",
+  clinic: S.clinicaEscola("pacientes reais", "Aula prática de avaliação da composição corporal", {
+    src: "/img/clinica-escola/composicao-corporal.jpg",
+    alt: "Aula prática de avaliação da composição corporal",
+  }),
   startLabel: "Turma 2027",
   rdConversionId: "Pós Nutrição Esportiva - Presencial",
   seo: {

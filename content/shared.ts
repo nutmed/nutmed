@@ -74,3 +74,34 @@ export const EAD_CHIPS: Course["hero"]["chips"] = [
   { icon: "book", label: "490h de carga horária" },
 ];
 
+
+// Destaque da clínica-escola nas LPs presenciais (pedido da Juliana, 01/12/2026): vídeo do tour pela clínica
+// (quadrado no desktop, em pé no celular) e fotos reais de atendimentos enviadas pela NutMed.
+const CE = "/img/clinica-escola/";
+export function clinicaEscola(
+  pacientes: string,
+  extra?: string,
+  foto: { src: string; alt: string } = { src: `${CE}avaliacao.jpg`, alt: "Avaliação de paciente na clínica-escola" },
+): NonNullable<Course["clinic"]> {
+  return {
+    title: "Você atende pacientes reais na clínica-escola",
+    text: `Na pós presencial, você atende ${pacientes} na Clínica NutMed, no Centro do Rio, com supervisão de docente e discussão de cada caso. É a prática que dá segurança para o consultório desde a pós.`,
+    bullets: [
+      "Atendimento supervisionado por docentes",
+      "Discussão de cada caso, da avaliação à conduta",
+      ...(extra ? [extra] : []),
+      "Aulas práticas no Laboratório de Técnica Dietética",
+    ],
+    image: `${CE}poster-quadrado.jpg`,
+    imageAlt: "Tour pela clínica-escola da NutMed com o Prof. Gustavo Chicaybam",
+    video: "/video/clinica-escola-quadrado.mp4",
+    videoMobile: "/video/clinica-escola-vertical.mp4",
+    imageMobile: `${CE}poster-vertical.jpg`,
+    gallery: [
+      { src: `${CE}atendimento-1.jpg`, alt: "Alunas atendendo paciente na clínica-escola" },
+      { src: `${CE}atendimento-2.jpg`, alt: "Atendimento supervisionado na clínica-escola" },
+      { src: `${CE}atendimento-3.jpg`, alt: "Consulta na clínica-escola da NutMed" },
+      foto,
+    ],
+  };
+}

@@ -130,6 +130,10 @@ export const posNutricaoMaternoInfantilPresencial: Course = {
   ...base,
   slug: "pos-nutricao-materno-infantil-presencial",
   modality: "presencial",
+  clinic: S.clinicaEscola("gestantes, lactantes, crianças e adolescentes", "Aula prática de aleitamento materno", {
+    src: "/img/clinica-escola/pediatria.jpg",
+    alt: "Atendimento infantil na clínica-escola",
+  }),
   startLabel: "19 de maio",
   rdConversionId: "Pós Nutrição Materno Infantil - Presencial",
   seo: {

@@ -131,6 +131,7 @@ export const posNutricaoOncologiaPresencial: Course = {
   ...base,
   slug: "pos-nutricao-oncologia-presencial",
   modality: "presencial",
+  clinic: S.clinicaEscola("pacientes reais"),
   startLabel: "27 de abril",
   rdConversionId: "Pós Nutrição em Oncologia - Presencial",
   seo: {

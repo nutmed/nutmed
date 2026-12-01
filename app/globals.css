@@ -2236,3 +2236,89 @@ a {
     border-radius: 12px;
   }
 }
+
+/* ---------- Clínica-escola (LPs presenciais): foto ou vídeo grande ---------- */
+.clinic-media {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  border-radius: var(--nm-radius-lg);
+  overflow: hidden;
+  box-shadow: var(--nm-shadow-lg);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  background: var(--nm-night-2);
+}
+.clinic-media--vertical {
+  aspect-ratio: 9 / 16;
+  max-width: 400px;
+  margin: 0 auto;
+}
+.clinic-media img {
+  object-fit: cover;
+}
+.clinic-media video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.clinic-sec .section-title {
+  margin-bottom: 18px;
+}
+.clinic-text {
+  color: rgba(255, 255, 255, 0.88);
+  font-size: 17px;
+}
+.clinic-list li {
+  color: #fff;
+}
+.clinic-list svg {
+  color: var(--nm-accent);
+}
+/* Vídeo da clínica-escola: quadrado no desktop, em pé no celular; mosaico de fotos reais embaixo */
+.clinic-media {
+  aspect-ratio: 1 / 1;
+}
+.clinic-video--mobile {
+  display: none !important;
+}
+.clinic-gallery {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 14px;
+  margin-top: 40px;
+}
+.clinic-gallery__item {
+  position: relative;
+  aspect-ratio: 4 / 5;
+  border-radius: var(--nm-radius-lg);
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  box-shadow: var(--nm-shadow);
+}
+.clinic-gallery__item img {
+  object-fit: cover;
+}
+@media (max-width: 767px) {
+  .clinic-media {
+    aspect-ratio: 9 / 16;
+    max-width: 380px;
+    margin: 0 auto;
+  }
+  .clinic-video--desktop {
+    display: none !important;
+  }
+  .clinic-video--mobile {
+    display: block !important;
+  }
+  .clinic-gallery {
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-top: 28px;
+  }
+}
+@media (max-width: 767px) {
+  .clinic-list li:nth-child(n + 3),
+  .coord-card .check-list li:nth-child(n + 3) {
+    display: flex;
+  }
+}

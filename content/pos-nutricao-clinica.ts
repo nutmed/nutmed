@@ -118,6 +118,7 @@ export const posNutricaoClinicaPresencial: Course = {
   ...base,
   slug: "pos-nutricao-clinica-presencial",
   modality: "presencial",
+  clinic: S.clinicaEscola("pacientes reais"),
   startLabel: "Turma 2027",
   rdConversionId: "Pós Nutrição Clínica Ambulatorial e Hospitalar - Presencial",
   seo: {

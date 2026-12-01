@@ -266,6 +266,76 @@ export default function CourseLanding({ course, campaign, showPending = false }:
           </div>
         </section>
 
+        {/* CLÍNICA-ESCOLA: destaque grande nas LPs presenciais, com vídeo quando houver */}
+        {course.clinic && (
+          <section className="sec post-bg grain clinic-sec" id="clinica-escola">
+            <div className="container position-relative">
+              <div className="row g-4 g-lg-5 align-items-center">
+                <div className="col-lg-5">
+                  <div className="clinic-media" data-reveal>
+                    {course.clinic.video ? (
+                      <>
+                        <video
+                          className={course.clinic.videoMobile ? "clinic-video--desktop" : undefined}
+                          src={course.clinic.video}
+                          poster={course.clinic.image}
+                          controls
+                          playsInline
+                          preload="none"
+                          aria-label={course.clinic.imageAlt}
+                          data-cta="video-clinica"
+                        />
+                        {course.clinic.videoMobile && (
+                          <video
+                            className="clinic-video--mobile"
+                            src={course.clinic.videoMobile}
+                            poster={course.clinic.imageMobile ?? course.clinic.image}
+                            controls
+                            playsInline
+                            preload="none"
+                            aria-label={course.clinic.imageAlt}
+                            data-cta="video-clinica"
+                          />
+                        )}
+                      </>
+                    ) : (
+                      <Image src={course.clinic.image} alt={course.clinic.imageAlt} fill sizes="(min-width: 992px) 520px, 92vw" />
+                    )}
+                  </div>
+                </div>
+                <div className="col-lg-7">
+                  <div data-reveal className="section-title section-title--light">
+                    <span className="kicker">Clínica-escola NutMed</span>
+                    <h2>{course.clinic.title}</h2>
+                    <span className="title-underline" aria-hidden="true" />
+                  </div>
+                  <p className="clinic-text">{course.clinic.text}</p>
+                  <ul className="check-list clinic-list">
+                    {course.clinic.bullets.map((b) => (
+                      <li key={b}>
+                        <Icon name="check" size={20} />
+                        {b}
+                      </li>
+                    ))}
+                  </ul>
+                  <a href="#contato-final" className="btn-nm btn-nm--accent mt-2" data-cta="clinica-form-final">
+                    Quero saber mais <Icon name="arrow" size={18} />
+                  </a>
+                </div>
+              </div>
+              {course.clinic.gallery && (
+                <div className="clinic-gallery" data-reveal>
+                  {course.clinic.gallery.map((g) => (
+                    <div className="clinic-gallery__item" key={g.src}>
+                      <Image src={g.src} alt={g.alt} fill sizes="(min-width: 992px) 300px, 46vw" />
+                    </div>
+                  ))}
+                </div>
+              )}
+            </div>
+          </section>
+        )}
+
         {/* EIXOS DO CONTEÚDO */}
         <section className="sec sky grain" id="conteudo">
           <GlassLeaf id="gl1" shape={glass(1)} className="gl gl--a float" />
