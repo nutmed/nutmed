@@ -81,6 +81,12 @@ const paths: Record<IconName, React.ReactNode> = {
   ),
   pulse: <path d="M3 12h4l2-5 4 10 2-5h6" />,
   bolt: <path d="M13 2 4 14h7l-1 8 9-12h-7l1-8Z" />,
+  venus: (
+    <>
+      <circle cx="12" cy="9" r="5.5" />
+      <path d="M12 14.5V22M8.5 18.5h7" />
+    </>
+  ),
   ribbon: (
     <>
       <path d="M12 13.6c-2.6-3-4-5.1-4-7A4 4 0 0 1 12 2.8a4 4 0 0 1 4 3.8c0 1.9-1.4 4-4 7Z" />

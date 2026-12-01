@@ -32,7 +32,8 @@ export type IconName =
   | "globe"
   | "pulse"
   | "bolt"
-  | "heart";
+  | "heart"
+  | "venus";
 
 export type Campaign = {
   /** Vira tag no RD Station e parâmetro no dataLayer, ex.: "black-nutmed-2026" */
@@ -91,9 +92,10 @@ export type Course = {
    * "clinical": estetoscópio, coração com batimento e soro em traço fino, cruz e coração de vidro.
    * "sport": cronômetro, tênis de corrida e squeeze em traço fino, halter e raio de vidro.
    * "maternal": mamadeira, chupeta e chocalho em traço fino, coração e gota de leite de vidro.
+   * "woman": símbolo feminino com broto, espelho de mão e fita métrica em traço fino, símbolo feminino e flor de vidro.
    * "onco": laço da conscientização, mãos acolhendo um coração e hélice de DNA em traço fino, laço e coração de vidro.
    */
-  theme?: "herbs" | "clinical" | "sport" | "maternal" | "onco";
+  theme?: "herbs" | "clinical" | "sport" | "maternal" | "onco" | "woman";
   /** Data de início para o selo de vidro do CTA final, ex.: "13 de março" */
   startLabel?: string;
   /** Foto de fundo (desfocada) do CTA final */

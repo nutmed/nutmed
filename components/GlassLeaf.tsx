@@ -4,9 +4,10 @@
 // shape="dumbbell" e shape="bolt" são as versões do esporte (halter e raio de energia).
 // shape="ribbon" (laço da conscientização) é a versão da oncologia, alternando com o coração.
 // shape="drop" (gota de leite) é a versão do materno-infantil, alternando com o coração.
+// shape="venus" (símbolo feminino) e shape="flower" (flor) são as versões de Saúde da Mulher.
 // shape="cross" e shape="heart" são as versões de saúde (cruz e coração com batimento) para LPs clínicas.
 
-export default function GlassLeaf({ id, className = "", shape = "leaf" }: { id: string; className?: string; shape?: "leaf" | "cross" | "heart" | "dumbbell" | "bolt" | "drop" | "ribbon" }) {
+export default function GlassLeaf({ id, className = "", shape = "leaf" }: { id: string; className?: string; shape?: "leaf" | "cross" | "heart" | "dumbbell" | "bolt" | "drop" | "ribbon" | "venus" | "flower" }) {
   return (
     <svg className={`glass-leaf ${className}`} viewBox="0 0 120 160" aria-hidden="true">
       <defs>
@@ -52,6 +53,27 @@ export default function GlassLeaf({ id, className = "", shape = "leaf" }: { id: 
             strokeWidth="2.5"
           />
           <ellipse cx="34" cy="36" rx="4" ry="12" fill="#fff" opacity=".4" transform="rotate(-18 34 36)" />
+        </>
+      )}
+      {shape === "venus" && (
+        <>
+          <path
+            fillRule="evenodd"
+            d="M60 6a40 40 0 0 1 8 79v19h16a6 6 0 0 1 0 12H68v34a8 8 0 0 1-16 0v-34H36a6 6 0 0 1 0-12h16V85A40 40 0 0 1 60 6Zm0 16a24 24 0 1 0 0 48 24 24 0 0 0 0-48Z"
+            fill={`url(#${id}-f)`}
+            stroke={`url(#${id}-s)`}
+            strokeWidth="2.5"
+          />
+          <ellipse cx="34" cy="38" rx="5" ry="13" fill="#fff" opacity=".4" transform="rotate(-24 34 38)" />
+        </>
+      )}
+      {shape === "flower" && (
+        <>
+          {[0, 72, 144, 216, 288].map((a) => (
+            <ellipse key={a} cx="60" cy="52" rx="20" ry="32" transform={`rotate(${a} 60 84)`} fill={`url(#${id}-f)`} stroke={`url(#${id}-s)`} strokeWidth="2.5" />
+          ))}
+          <circle cx="60" cy="84" r="14" fill="#fff" opacity=".55" />
+          <ellipse cx="50" cy="40" rx="4" ry="11" fill="#fff" opacity=".4" transform="rotate(-10 50 40)" />
         </>
       )}
       {shape === "drop" && (
