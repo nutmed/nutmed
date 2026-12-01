@@ -2210,3 +2210,29 @@ a {
   text-transform: uppercase;
   color: var(--nm-accent-600);
 }
+
+/* Hero: informações em 2 colunas (2 e 2), com a faixa de modalidades embaixo como bloco maior (pedido da Juliana, 01/12/2026) */
+.hero-chips {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+.hero-chips li {
+  display: flex;
+  border-radius: 14px;
+  padding: 10px 16px;
+  line-height: 1.3;
+}
+.hero-chips li svg {
+  flex: 0 0 auto;
+}
+@media (max-width: 767px) {
+  .hero-chips {
+    gap: 6px;
+  }
+  .hero-chips li {
+    font-size: 12px;
+    padding: 7px 10px;
+    border-radius: 12px;
+  }
+}
