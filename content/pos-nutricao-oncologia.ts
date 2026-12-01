@@ -132,12 +132,11 @@ export const posNutricaoOncologiaPresencial: Course = {
   slug: "pos-nutricao-oncologia-presencial",
   modality: "presencial",
   clinic: S.clinicaEscola("pacientes reais"),
-  startLabel: "27 de abril",
   rdConversionId: "Pós Nutrição em Oncologia - Presencial",
   seo: {
     title: "Pós Presencial em Nutrição em Oncologia | NutMed",
     description:
-      "Pós presencial 3 em 1 para nutricionistas no Centro do Rio: 360h, início em 27/04/2027, com docentes do INCA. Reconhecida pelo MEC.",
+      "Pós presencial 3 em 1 para nutricionistas no Centro do Rio: 360h, com docentes do INCA. Reconhecida pelo MEC.",
   },
   og: {
     kicker: "Pós presencial · Turma 2027",
@@ -153,10 +152,10 @@ export const posNutricaoOncologiaPresencial: Course = {
     ...NAME,
     subtitle,
     chips: [
-      { icon: "calendar", label: "Início 27/04/2027" },
       { icon: "clock", label: "Terças quinzenais, 8h30 às 17h30" },
       { icon: "book", label: "360h de carga horária" },
       { icon: "pin", label: "Centro do Rio de Janeiro" },
+      { icon: "clinic", label: "Prática na Clínica Escola" },
     ],
     seals: ["Reconhecida pelo MEC"],
     image: "/img/oncologia-consulta.jpg",
@@ -184,12 +183,11 @@ export const posNutricaoOncologiaEad: Course = {
   ...base,
   slug: "pos-nutricao-oncologia-ead",
   modality: "ead",
-  startLabel: "3 de fevereiro",
   rdConversionId: "Pós Nutrição em Oncologia - EAD",
   seo: {
     title: "Pós EAD em Nutrição em Oncologia | NutMed",
     description:
-      "Pós EAD para nutricionistas: 490h, início em 03/02/2027, com docentes do INCA. Da prevenção aos cuidados paliativos. Reconhecida pelo MEC.",
+      "Pós EAD para nutricionistas: 490h, com docentes do INCA. Da prevenção aos cuidados paliativos. Reconhecida pelo MEC.",
   },
   og: {
     kicker: "Pós EAD · Turma 2027",

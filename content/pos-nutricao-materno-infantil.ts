@@ -131,12 +131,11 @@ export const posNutricaoMaternoInfantilPresencial: Course = {
   slug: "pos-nutricao-materno-infantil-presencial",
   modality: "presencial",
   clinic: S.clinicaEscola("gestantes, lactantes, crianças e adolescentes", "Aula prática de aleitamento materno", "pediatria"),
-  startLabel: "19 de maio",
   rdConversionId: "Pós Nutrição Materno Infantil - Presencial",
   seo: {
     title: "Pós Presencial em Nutrição Materno-Infantil | NutMed",
     description:
-      "Pós presencial 3 em 1 para nutricionistas no Centro do Rio: 360h, início em 19/05/2027, às quartas. Da pré-concepção à adolescência. Reconhecida pelo MEC.",
+      "Pós presencial 3 em 1 para nutricionistas no Centro do Rio: 360h, às quartas. Da pré-concepção à adolescência. Reconhecida pelo MEC.",
   },
   og: {
     kicker: "Pós presencial · Turma 2027",
@@ -152,10 +151,10 @@ export const posNutricaoMaternoInfantilPresencial: Course = {
     ...NAME,
     subtitle,
     chips: [
-      { icon: "calendar", label: "Início 19/05/2027" },
       { icon: "clock", label: "Quartas quinzenais, 8h30 às 17h30" },
       { icon: "book", label: "360h de carga horária" },
       { icon: "pin", label: "Centro do Rio de Janeiro" },
+      { icon: "clinic", label: "Prática na Clínica Escola" },
     ],
     seals: ["Reconhecida pelo MEC"],
     image: "/img/materno-gestante-consulta.jpg",
@@ -181,12 +180,11 @@ export const posNutricaoMaternoInfantilEad: Course = {
   ...base,
   slug: "pos-nutricao-materno-infantil-ead",
   modality: "ead",
-  startLabel: "3 de fevereiro",
   rdConversionId: "Pós Nutrição Materno Infantil - EAD",
   seo: {
     title: "Pós EAD em Nutrição Materno-Infantil | NutMed",
     description:
-      "Pós EAD para nutricionistas: 490h, início em 03/02/2027. Da pré-concepção à adolescência, no seu ritmo. Reconhecida pelo MEC.",
+      "Pós EAD para nutricionistas: 490h. Da pré-concepção à adolescência, no seu ritmo. Reconhecida pelo MEC.",
   },
   og: {
     kicker: "Pós EAD · Turma 2027",

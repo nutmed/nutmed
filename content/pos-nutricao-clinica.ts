@@ -89,7 +89,7 @@ const base = {
       },
     ],
   },
-  pendingNotes: ["Coordenação do curso (o site não informa)", "Presencial: data de início da turma 2027"],
+  pendingNotes: ["Coordenação do curso (o site não informa)"],
 } satisfies Partial<Course>;
 
 const audience = {
@@ -119,7 +119,6 @@ export const posNutricaoClinicaPresencial: Course = {
   slug: "pos-nutricao-clinica-presencial",
   modality: "presencial",
   clinic: S.clinicaEscola("pacientes reais"),
-  startLabel: "Turma 2027",
   rdConversionId: "Pós Nutrição Clínica Ambulatorial e Hospitalar - Presencial",
   seo: {
     title: "Pós Presencial em Nutrição Clínica Ambulatorial e Hospitalar | NutMed",
@@ -171,12 +170,11 @@ export const posNutricaoClinicaEad: Course = {
   ...base,
   slug: "pos-nutricao-clinica-ead",
   modality: "ead",
-  startLabel: "3 de fevereiro",
   rdConversionId: "Pós Nutrição Clínica Ambulatorial e Hospitalar - EAD",
   seo: {
     title: "Pós EAD em Nutrição Clínica Ambulatorial e Hospitalar | NutMed",
     description:
-      "Pós EAD para nutricionistas: 490h, início em 03/02/2027. Terapia nutricional do hospital ao consultório, no seu ritmo. Reconhecida pelo MEC.",
+      "Pós EAD para nutricionistas: 490h. Terapia nutricional do hospital ao consultório, no seu ritmo. Reconhecida pelo MEC.",
   },
   og: {
     kicker: "Pós EAD · Turma 2027",

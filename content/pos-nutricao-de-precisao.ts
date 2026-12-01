@@ -129,12 +129,11 @@ export const posNutricaoDePrecisaoPresencial: Course = {
   slug: "pos-nutricao-de-precisao-presencial",
   modality: "presencial",
   clinic: S.clinicaEscola("pacientes reais"),
-  startLabel: "13 de março",
   rdConversionId: "Pós Nutrição de Precisão Funcional e Fitoterapia - Presencial",
   seo: {
     title: "Pós Presencial em Nutrição de Precisão Funcional e Fitoterapia | NutMed",
     description:
-      "Pós presencial 3 em 1 para nutricionistas no Centro do Rio: 460h, início em 13/03/2027. Prescreva suplementos e fitoterápicos com segurança. MEC.",
+      "Pós presencial 3 em 1 para nutricionistas no Centro do Rio: 460h. Prescreva suplementos e fitoterápicos com segurança. MEC.",
   },
   og: {
     kicker: "Pós presencial · Turma 2027",
@@ -150,10 +149,10 @@ export const posNutricaoDePrecisaoPresencial: Course = {
     subtitle:
       "Prescreva suplementos, compostos ortomoleculares e fitoterápicos com segurança, de acordo com a individualidade bioquímica de cada paciente.",
     chips: [
-      { icon: "calendar", label: "Início 13/03/2027" },
       { icon: "clock", label: "Sábados quinzenais, 8h30 às 17h30" },
       { icon: "book", label: "460h de carga horária" },
       { icon: "pin", label: "Centro do Rio de Janeiro" },
+      { icon: "clinic", label: "Prática na Clínica Escola" },
     ],
     seals: ["Reconhecida pelo MEC"],
     image: "/img/herbs-provisoria.jpg",
@@ -180,12 +179,11 @@ export const posNutricaoDePrecisaoEad: Course = {
   ...base,
   slug: "pos-nutricao-de-precisao-ead",
   modality: "ead",
-  startLabel: "3 de fevereiro",
   rdConversionId: "Pós Nutrição de Precisão Funcional e Fitoterapia - EAD",
   seo: {
     title: "Pós EAD em Nutrição de Precisão Funcional e Fitoterapia | NutMed",
     description:
-      "Pós EAD para nutricionistas: 490h, início em 03/02/2027. Prescreva suplementos e fitoterápicos com segurança, no seu ritmo. Reconhecida pelo MEC.",
+      "Pós EAD para nutricionistas: 490h. Prescreva suplementos e fitoterápicos com segurança, no seu ritmo. Reconhecida pelo MEC.",
   },
   og: {
     kicker: "Pós EAD · Turma 2027",

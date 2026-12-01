@@ -97,7 +97,7 @@ const base = {
       },
     ],
   },
-  pendingNotes: ["Presencial: data de início da turma 2027"],
+  pendingNotes: [],
 } satisfies Partial<Course>;
 
 const audience = {
@@ -127,7 +127,6 @@ export const posNutricaoEsportivaPresencial: Course = {
   slug: "pos-nutricao-esportiva-presencial",
   modality: "presencial",
   clinic: S.clinicaEscola("pacientes reais", "Aula prática de avaliação da composição corporal", "aula-composicao-1"),
-  startLabel: "Turma 2027",
   rdConversionId: "Pós Nutrição Esportiva - Presencial",
   seo: {
     title: "Pós Presencial em Nutrição Esportiva | NutMed",
@@ -182,12 +181,11 @@ export const posNutricaoEsportivaEad: Course = {
   ...base,
   slug: "pos-nutricao-esportiva-ead",
   modality: "ead",
-  startLabel: "3 de fevereiro",
   rdConversionId: "Pós Nutrição Esportiva - EAD",
   seo: {
     title: "Pós EAD em Nutrição Esportiva | NutMed",
     description:
-      "Pós EAD para nutricionistas: 490h, início em 03/02/2027. Avaliação, prescrição e suplementação no esporte, no seu ritmo. Reconhecida pelo MEC.",
+      "Pós EAD para nutricionistas: 490h. Avaliação, prescrição e suplementação no esporte, no seu ritmo. Reconhecida pelo MEC.",
   },
   og: {
     kicker: "Pós EAD · Turma 2027",

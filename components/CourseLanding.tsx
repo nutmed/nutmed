@@ -470,7 +470,13 @@ export default function CourseLanding({ course, campaign, showPending = false }:
                       {course.cta?.title ?? course.hero.title} <em>{course.cta?.highlight ?? course.hero.highlight}</em>
                     </h2>
                     <span className="glass-circle__date">
-                      <i>Início:</i> {course.startLabel ?? "Turma 2027"}
+                      {course.startLabel ? (
+                        <>
+                          <i>Início:</i> {course.startLabel}
+                        </>
+                      ) : (
+                        "Turma 2027"
+                      )}
                     </span>
                     <strong className="glass-circle__limit">Vagas limitadas!</strong>
                   </div>
