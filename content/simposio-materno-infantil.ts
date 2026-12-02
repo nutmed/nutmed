@@ -84,6 +84,45 @@ export const simposioMaternoInfantil: EventPage = {
     itemName: "Simpósio Materno-Infantil",
     utm: { utm_source: "lp", utm_medium: "materiais", utm_campaign: "simposio-materno-infantil-2027" },
   },
+  map: {
+    title: "Mapa: Centro de Convenções Hotel Vila Galé, Rua do Riachuelo, 124, Centro, Rio de Janeiro",
+    embed: "https://www.google.com/maps?q=Hotel+Vila+Gal%C3%A9+Rio+de+Janeiro,+Rua+do+Riachuelo+124,+Centro,+Rio+de+Janeiro&output=embed",
+    link: "https://www.google.com/maps/search/?api=1&query=Hotel+Vila+Gal%C3%A9+Rio+de+Janeiro+Rua+do+Riachuelo+124+Centro",
+  },
+  // Respostas com base no site e no FAQ da NutMed (12/2026). Sem preço; não afirmar o que o site não diz
+  // (ex.: almoço incluso, gravação das palestras).
+  faq: [
+    {
+      q: "Quem pode participar?",
+      a: "Nutricionistas, médicos e estudantes da área da saúde que atuam ou querem atuar na saúde materno-infantil.",
+    },
+    {
+      q: "O simpósio dá certificado?",
+      a: "Sim. O certificado é exclusivo para nutricionistas e estudantes de Nutrição e exige a participação no simpósio, não basta a inscrição. Depois do evento, é só pedir por e-mail à secretaria, anexando o comprovante de que você é nutricionista ou estudante de Nutrição.",
+      links: [{ label: "certificadosnutmed@gmail.com", href: "mailto:certificadosnutmed@gmail.com" }],
+    },
+    {
+      q: "Quais são as formas de pagamento?",
+      a: "Cartão de crédito em até 10x sem juros, boleto bancário ou Pix, direto no checkout do site da NutMed. No Pix, a confirmação é imediata; o boleto leva até 3 dias úteis para compensar.",
+    },
+    {
+      q: "Onde e quando acontece?",
+      a: "No Centro de Convenções do Hotel Vila Galé, no Centro do Rio, das 8h às 19h, com credenciamento a partir das 7h45. O endereço completo e o mapa estão logo acima.",
+      links: [{ label: "Ver o mapa", href: "#local" }],
+    },
+    {
+      q: "Como garanto minha vaga?",
+      a: "Clique em “Garantir minha vaga”: você vai para o site da NutMed com o simpósio já no carrinho e finaliza a inscrição por lá. As vagas são limitadas.",
+    },
+    {
+      q: "Ainda tenho dúvidas. Com quem falo?",
+      a: "Fale com a equipe NutMed pelo WhatsApp (21) 99543-2570 ou pelo Direct do Instagram @nutmedcursos.",
+      links: [
+        { label: "Chamar no WhatsApp", href: "https://wa.me/5521995432570" },
+        { label: "Abrir o Instagram", href: "https://www.instagram.com/nutmedcursos/" },
+      ],
+    },
+  ],
   band: {
     image: "/img/materno-gestante-consulta.jpg",
     text: "Evidência científica e prática clínica para quem cuida de mães, bebês e crianças, reunidas num só auditório.",

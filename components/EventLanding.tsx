@@ -2,14 +2,16 @@ import Image from "next/image";
 import type { EventPage, Speaker } from "@/content/types";
 import { eventJsonLd } from "@/lib/jsonld";
 import Icon from "./Icon";
-import LeadForm from "./LeadForm";
 import Reveal from "./Reveal";
 
 // LP de evento com a identidade do simpósio (artes oficiais), diferente das LPs de pós (pedido da Juliana, 12/2026):
 // azul-marinho de palco com luz violeta e magenta, foto real da plateia, "SIMPÓSIO" fino entre fios,
 // lettering em Montserrat 800 e o formato de ingresso das artes.
-// Compra: os CTAs principais levam ao checkout do site (WooCommerce) e disparam begin_checkout.
-// O formulário (RD + generate_lead) fica secundário, num ingresso menor no fim.
+// Compra: os CTAs levam ao checkout do site (WooCommerce) e disparam begin_checkout.
+// Desde 02/12/2026 a página não tem formulário (pedido da Juliana): no fim entra a FAQ. Para voltar com o
+// formulário (RD + generate_lead), use <LeadForm courseSlug={event.slug} courseName={event.name}
+// conversionId={event.rdConversionId} formId="form-final" /> dentro de um .ev-ticket.ev-ticket--small
+// (estilos mantidos em globals.css; versão anterior no histórico do git).
 // Os scripts desta página são inline e sem dependências (também rodam na prévia em HTML único).
 
 function Lettering({ event, as: Tag = "h1" }: { event: EventPage; as?: "h1" | "h2" }) {
@@ -98,7 +100,6 @@ function BuyTicket({ event, cta, final = false }: { event: EventPage; cta: strin
 type AgendaItem = { time: string; speaker?: Speaker; title?: string };
 
 export default function EventLanding({ event }: { event: EventPage }) {
-  const formProps = { courseSlug: event.slug, courseName: event.name, conversionId: event.rdConversionId };
   const agenda: AgendaItem[] = [
     ...event.speakers.map((s) => ({ time: s.time, speaker: s })),
     ...event.breaks.map((b) => ({ time: b.time, title: b.title })),
@@ -128,9 +129,15 @@ export default function EventLanding({ event }: { event: EventPage }) {
             <Image src={event.hero.image} alt="" fill sizes="100vw" priority />
           </div>
           <div className="ev-tape" aria-hidden="true">
+            {/* Marquee sem buraco: duas cópias idênticas, cada uma mais larga que a fita em 1920 px
+                (com a rotação), animadas de 0 a -50%. */}
             <div className="ev-tape__track">
-              {Array.from({ length: 6 }).map((_, i) => (
-                <span key={i}>{event.tape} •</span>
+              {[0, 1].map((k) => (
+                <span className="ev-tape__group" key={k}>
+                  {Array.from({ length: 20 }).map((_, i) => (
+                    <span key={i}>{event.tape} •</span>
+                  ))}
+                </span>
               ))}
             </div>
           </div>
@@ -318,7 +325,20 @@ export default function EventLanding({ event }: { event: EventPage }) {
               <div className="col-lg-6">
                 <div className="ev-final__card" data-reveal>
                   <Lettering event={event} as="h2" />
-                  <p className="ev-final__text">Garanta seu lugar no auditório e venha viver esse dia com a gente.</p>
+                </div>
+                <div className="ev-map" id="local">
+                  <div className="ev-map__frame">
+                    <iframe
+                      src={event.map.embed}
+                      title={event.map.title}
+                      loading="lazy"
+                      referrerPolicy="no-referrer-when-downgrade"
+                      allowFullScreen
+                    />
+                  </div>
+                  <a href={event.map.link} className="ev-map__btn" target="_blank" rel="noopener noreferrer" data-cta="mapa">
+                    <Icon name="pin" size={18} /> Abrir no Google Maps
+                  </a>
                 </div>
               </div>
               <div className="col-lg-5 offset-lg-1">
@@ -328,20 +348,43 @@ export default function EventLanding({ event }: { event: EventPage }) {
           </div>
         </section>
 
-        {/* FORMULÁRIO SECUNDÁRIO: ingresso menor para quem quer falar com a equipe antes */}
-        <section className="ev-talk" id="contato-final">
-          <div className="container">
-            <div className="ev-ticket ev-ticket--small">
-              <div className="ev-ticket__stub">
-                <span>Atendimento</span>
-                <b>Fale com a equipe NutMed</b>
-              </div>
-              <LeadForm
-                {...formProps}
-                formId="form-final"
-                title="Prefere falar com a equipe antes?"
-                subtitle="Deixe seus dados e a equipe NutMed tira suas dúvidas sobre o simpósio pelo WhatsApp."
-              />
+        {/* PERGUNTAS FREQUENTES: no lugar do formulário (pedido da Juliana, 02/12/2026) */}
+        <section className="ev-faq grain" id="perguntas">
+          <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd(event)) }} />
+          <div className="container position-relative">
+            <div className="ev-title text-center" data-reveal>
+              <span className="ev-title__eyebrow ev-title__eyebrow--rules">Dúvidas</span>
+              <h2>Perguntas frequentes</h2>
+            </div>
+            <div className="ev-faq__list">
+              {event.faq.map((f, i) => (
+                <details className="ev-faq__item" key={f.q} open={i === 0}>
+                  <summary>
+                    {f.q}
+                    <span className="ev-faq__icon" aria-hidden="true" />
+                  </summary>
+                  <div className="ev-faq__answer">
+                    <p>{f.a}</p>
+                    {f.links && (
+                      <p className="ev-faq__links">
+                        {f.links.map((l) => (
+                          <a
+                            key={l.href}
+                            href={l.href}
+                            {...(l.href.startsWith("http") ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+                            data-cta={`faq-${l.label}`}
+                          >
+                            {l.label} <Icon name="arrow" size={16} />
+                          </a>
+                        ))}
+                      </p>
+                    )}
+                  </div>
+                </details>
+              ))}
+            </div>
+            <div className="text-center mt-5">
+              <CheckoutButton event={event} cta="faq" />
             </div>
           </div>
         </section>
@@ -372,6 +415,18 @@ export default function EventLanding({ event }: { event: EventPage }) {
       />
     </div>
   );
+}
+
+function faqJsonLd(event: EventPage) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: event.faq.map((f) => ({
+      "@type": "Question",
+      name: f.q,
+      acceptedAnswer: { "@type": "Answer", text: f.a },
+    })),
+  };
 }
 
 function toMinutes(t: string) {

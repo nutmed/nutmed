@@ -221,6 +221,10 @@ export type EventPage = {
    * substituídas pelas UTMs que vierem na URL da LP. O clique dispara begin_checkout no dataLayer.
    */
   checkout: { url: string; itemId: string; itemName: string; utm: Record<string, string> };
+  /** Mapa do local (embed do Google Maps) junto do ingresso final. */
+  map: { embed: string; link: string; title: string };
+  /** Perguntas frequentes no fim da página (no lugar do formulário, pedido da Juliana em 02/12/2026). */
+  faq: { q: string; a: string; links?: { label: string; href: string }[] }[];
   /** Faixa vibrante (degradê violeta sobre foto) entre a programação e o formulário final. */
   band: { image: string; text: string };
   tape: string;

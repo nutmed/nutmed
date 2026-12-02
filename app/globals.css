@@ -2465,6 +2465,8 @@ a {
     font-size: 13px;
     border-radius: 16px;
     padding: 9px 14px;
+  }
+}
 
 /* ==========================================================================
    LP de evento: Simpósio NutMed de Nutrição Materno-Infantil (identidade própria, 12/2026)
@@ -2628,10 +2630,10 @@ a {
   white-space: nowrap;
 }
 .ev-tape__track {
-  display: inline-flex;
-  gap: 28px;
+  display: flex;
+  width: max-content;
   padding: 8px 0;
-  animation: ev-tape 40s linear infinite;
+  animation: ev-tape 60s linear infinite;
   font-family: var(--font-title), sans-serif;
   font-weight: 700;
   font-size: 13px;
@@ -3544,4 +3546,183 @@ a {
     white-space: nowrap;
     font-size: 17px;
   }
+}
+
+/* ---------- Simpósio: mapa do local (junto do ingresso final) ---------- */
+.ev-map {
+  margin-top: 26px;
+  scroll-margin-top: 110px;
+}
+.ev-map__frame {
+  position: relative;
+  border-radius: 18px;
+  overflow: hidden;
+  border: 1.5px solid rgba(97, 185, 245, 0.55);
+  box-shadow: 0 0 30px rgba(97, 185, 245, 0.18), 0 20px 40px rgba(0, 0, 0, 0.35);
+  background: var(--ev-night-2);
+  aspect-ratio: 16 / 9;
+  max-width: 100%;
+}
+.ev-map__frame iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+.ev-map__btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 14px;
+  padding: 10px 18px;
+  border-radius: 99px;
+  border: 1.5px solid rgba(255, 255, 255, 0.8);
+  font-family: var(--font-title), sans-serif;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #fff;
+  text-decoration: none;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+.ev-map__btn:hover,
+.ev-map__btn:focus-visible {
+  background: #fff;
+  color: var(--ev-night-2);
+}
+
+/* ---------- Simpósio: perguntas frequentes (no lugar do formulário) ---------- */
+.ev-faq {
+  padding: 80px 0 90px;
+  background:
+    radial-gradient(40% 50% at 50% 0%, rgba(164, 68, 229, 0.25) 0%, rgba(164, 68, 229, 0) 70%),
+    var(--ev-night-2);
+}
+.ev-faq__list {
+  max-width: 820px;
+  margin: 0 auto;
+  display: grid;
+  gap: 12px;
+}
+.ev-faq__item {
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  transition: background 0.2s ease, border-color 0.2s ease;
+}
+.ev-faq__item[open] {
+  background: rgba(255, 255, 255, 0.08);
+  border-color: rgba(97, 185, 245, 0.45);
+}
+.ev-faq__item summary {
+  list-style: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 18px 22px;
+  cursor: pointer;
+  font-family: var(--font-title), sans-serif;
+  font-weight: 700;
+  font-size: 16.5px;
+  color: #fff;
+}
+.ev-faq__item summary::-webkit-details-marker {
+  display: none;
+}
+.ev-faq__item summary:focus-visible {
+  outline: 2px solid var(--ev-glow);
+  outline-offset: 2px;
+  border-radius: 16px;
+}
+.ev-faq__icon {
+  position: relative;
+  flex: none;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(255, 255, 255, 0.6);
+}
+.ev-faq__icon::before,
+.ev-faq__icon::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 11px;
+  height: 1.5px;
+  margin: -0.75px 0 0 -5.5px;
+  background: #fff;
+  transition: transform 0.2s ease;
+}
+.ev-faq__icon::after {
+  transform: rotate(90deg);
+}
+.ev-faq__item[open] .ev-faq__icon::after {
+  transform: rotate(0deg);
+}
+.ev-faq__answer {
+  margin: 0 22px;
+  padding: 14px 0 18px;
+  border-top: 2px dashed rgba(255, 255, 255, 0.16);
+}
+.ev-faq__answer p {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.6;
+  color: rgba(255, 255, 255, 0.82);
+}
+.ev-faq__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 20px;
+  margin-top: 10px !important;
+}
+.ev-faq__links a {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 700;
+  color: var(--ev-glow);
+  text-decoration: none;
+}
+.ev-faq__links a:hover {
+  text-decoration: underline;
+}
+@media (max-width: 767px) {
+  .ev-map__frame {
+    aspect-ratio: 4 / 3;
+  }
+  .ev-faq {
+    padding: 56px 0 64px;
+  }
+  .ev-faq__item summary {
+    padding: 16px 16px;
+    font-size: 15px;
+  }
+  .ev-faq__answer {
+    margin: 0 16px;
+  }
+  .ev-faq__answer p {
+    font-size: 14px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ev-faq__icon::before,
+  .ev-faq__icon::after,
+  .ev-faq__item {
+    transition: none;
+  }
+}
+.ev-faq .ev-title__eyebrow {
+  color: #fff;
+}
+/* Fita: cada grupo termina com o mesmo espaço do intervalo entre itens, para o -50% emendar sem salto */
+.ev-tape__group {
+  display: flex;
+  flex: none;
+  gap: 28px;
+  padding-right: 28px;
 }
