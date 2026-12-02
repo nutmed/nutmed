@@ -57,7 +57,7 @@ export const simposioMaternoInfantil: EventPage = {
   },
   speakersTitle: "Quem vai estar no palco",
   speakers: [
-    { time: "8h30", name: "Jamile Nogueira", photo: `${P}jamile-nogueira.jpg`, bio: "Profa. Dra., mestre pela UFRJ e doutora pela Fiocruz/ENSP", talk: "Proteína na gestação e crescimento intrauterino restrito" },
+    { time: "8h30", name: "Jamile Nogueira", photo: `${P}jamile-nogueira-2026.jpg`, bio: "Profa. Dra., mestre pela UFRJ e doutora pela Fiocruz/ENSP", talk: "Proteína na gestação e crescimento intrauterino restrito" },
     { time: "9h15", name: "Mariana Catta-Preta", photo: `${P}mariana-catta-preta.jpg`, bio: "Doutora pela UERJ, coordenadora da pós em Terapia Alimentar", talk: "Picky eater: o que é fisiológico e o que pede intervenção" },
     { time: "10h30", name: "Débora Marques", photo: `${P}debora-marques.jpg`, bio: "Pós-graduada em Saúde Materno-Infantil pela UFRJ", talk: "Introdução alimentar no prematuro e sinais de prontidão" },
     { time: "11h15", name: "Bianca Innocêncio", photo: `${P}bianca-innocencio.jpg`, bio: "Mestre pela UFF, coordenadora da pós em Saúde da Mulher", talk: "Análogos de GLP-1 e fertilidade feminina" },
