@@ -21,7 +21,7 @@ const base = {
       "Professora de Nutrição Materno-Infantil na Faculdade Arthur Sá Earp Neto, onde coordenou a graduação em Nutrição",
       "Sócia e docente da NutMed",
     ],
-    photo: "/img/coord/jamile-nogueira.jpg",
+    photo: "/img/coord/jamile-nogueira-2026.jpg",
   },
   facultyNote: S.FACULTY_NOTE,
   featuresGrid: true,

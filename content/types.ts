@@ -55,7 +55,7 @@ export type Coordinator = {
   role: string;
   /** Currículo em tópicos curtos. */
   bio: string[];
-  /** Foto quadrada em /public (ex.: /img/coord/jamile-nogueira.jpg). */
+  /** Foto quadrada em /public (ex.: /img/coord/jamile-nogueira-2026.jpg). */
   photo: string;
 };
 
