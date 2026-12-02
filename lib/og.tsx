@@ -2,7 +2,7 @@ import { readFile } from "node:fs/promises";
 import { join } from "node:path";
 import { ImageResponse } from "next/og";
 import sharp from "sharp";
-import type { Course, CourseChooser } from "@/content/types";
+import type { Course, CourseChooser, EventPage } from "@/content/types";
 
 // Imagem de compartilhamento (Open Graph) padrão das LPs: 1200x630, usada no WhatsApp, Instagram, Facebook e LinkedIn.
 // REGRA: a imagem de cada LP sai em /og/<slug>.jpg (app/og/[file]/route.ts) via courseOgImage(course). Ver CLAUDE.md.
@@ -155,4 +155,78 @@ export async function courseOgImage(course: Course) {
 
 export async function chooserOgImage(chooser: CourseChooser) {
   return compressOg(await renderOgImage(chooser.og));
+}
+
+// Imagem de compartilhamento do simpósio, com a identidade do evento (artes oficiais): fundo azul-marinho
+// de palco com a foto da plateia bem suave, "SIMPÓSIO" fino entre fios, lettering em Montserrat 800,
+// pílula da data com contorno branco e local em caixa alta. Tudo dentro do quadrado central de 630x630.
+async function ogFont(weight: number) {
+  return readFile(join(process.cwd(), "lib", "og-fonts", `montserrat-${weight}.ttf`));
+}
+
+export async function eventOgImage(event: EventPage) {
+  const logo = await dataUri("/img/nutmed-logo-light.svg", "image/svg+xml");
+  const photo = await dataUri(event.og.image, "image/jpeg");
+  const rule = { display: "flex", width: 120, height: 2, background: "linear-gradient(90deg, rgba(164,97,235,0), #a461eb)" };
+  const image = new ImageResponse(
+    (
+      <div
+        style={{
+          width: "100%",
+          height: "100%",
+          display: "flex",
+          alignItems: "center",
+          justifyContent: "center",
+          position: "relative",
+          background: "#070b1f",
+          color: "#fff",
+          fontFamily: "Montserrat",
+        }}
+      >
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img src={photo} width={OG_SIZE.width} height={OG_SIZE.height} alt="" style={{ position: "absolute", top: 0, left: 0, width: "100%", height: "100%", objectFit: "cover" }} />
+        <div style={{ position: "absolute", top: 0, left: 0, width: "100%", height: "100%", display: "flex", background: "linear-gradient(180deg, rgba(7,11,31,0.55) 0%, rgba(7,11,31,0.8) 55%, rgba(7,11,31,0.95) 100%)" }} />
+        <div style={{ position: "absolute", top: 0, left: 0, width: "100%", height: "100%", display: "flex", background: "radial-gradient(ellipse 45% 75% at 50% 50%, rgba(7,11,31,0.75) 0%, rgba(7,11,31,0) 100%)" }} />
+        <div style={{ position: "absolute", top: 0, left: 0, width: "100%", height: "100%", display: "flex", background: "radial-gradient(ellipse 40% 60% at 100% 100%, rgba(164,68,229,0.55) 0%, rgba(164,68,229,0) 100%)" }} />
+        <div style={{ position: "absolute", top: 0, left: 0, width: "100%", height: "100%", display: "flex", background: "radial-gradient(ellipse 40% 60% at 0% 0%, rgba(81,112,216,0.45) 0%, rgba(81,112,216,0) 100%)" }} />
+        <div style={{ display: "flex", flexDirection: "column", alignItems: "center", textAlign: "center", width: 600 }}>
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src={logo} width={112} height={71} alt="" />
+          <div style={{ display: "flex", alignItems: "center", marginTop: 18 }}>
+            <div style={{ ...rule }} />
+            <div style={{ display: "flex", fontSize: 30, fontWeight: 300, letterSpacing: 12, margin: "0 18px 0 30px" }}>SIMPÓSIO</div>
+            <div style={{ ...rule, background: "linear-gradient(90deg, #a461eb, rgba(164,97,235,0))" }} />
+          </div>
+          <div style={{ display: "flex", fontSize: 60, fontWeight: 800, lineHeight: 1.04, marginTop: 10 }}>Nutrição</div>
+          <div style={{ display: "flex", fontSize: 60, fontWeight: 800, lineHeight: 1.04 }}>Materno-Infantil</div>
+          <div
+            style={{
+              display: "flex",
+              alignItems: "baseline",
+              marginTop: 26,
+              padding: "8px 26px 10px",
+              border: "2px solid rgba(255,255,255,0.9)",
+              borderRadius: 18,
+            }}
+          >
+            <div style={{ display: "flex", fontSize: 20, fontWeight: 300, fontStyle: "italic", marginRight: 12 }}>{event.hero.weekday}</div>
+            <div style={{ display: "flex", fontSize: 38, fontWeight: 700 }}>{event.hero.date}</div>
+          </div>
+          <div style={{ display: "flex", fontSize: 17, fontWeight: 700, letterSpacing: 4, marginTop: 20, opacity: 0.9 }}>
+            HOTEL VILA GALÉ · RIO DE JANEIRO
+          </div>
+        </div>
+      </div>
+    ),
+    {
+      ...OG_SIZE,
+      fonts: [
+        { name: "Montserrat", data: await ogFont(300), weight: 300, style: "normal" },
+        { name: "Montserrat", data: await ogFont(300), weight: 300, style: "italic" },
+        { name: "Montserrat", data: await ogFont(700), weight: 700, style: "normal" },
+        { name: "Montserrat", data: await ogFont(800), weight: 800, style: "normal" },
+      ],
+    },
+  );
+  return compressOg(image);
 }

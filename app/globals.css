@@ -2465,5 +2465,1083 @@ a {
     font-size: 13px;
     border-radius: 16px;
     padding: 9px 14px;
+
+/* ==========================================================================
+   LP de evento: Simpósio NutMed de Nutrição Materno-Infantil (identidade própria, 12/2026)
+   Paleta amostrada das artes oficiais: marinho de palco #070b1f/#0b0e2d, azul de palco #2c2a86,
+   violeta #6a30c2, roxo #a444e5, lilás-magenta #c070cb, azul da faixa de data #5170d8, brilho #61b9f5.
+   ========================================================================== */
+.ev {
+  --ev-night: #070b1f;
+  --ev-night-2: #0b0e2d;
+  --ev-stage: #2c2a86;
+  --ev-violet: #6a30c2;
+  --ev-purple: #a444e5;
+  --ev-lilac: #c070cb;
+  --ev-blue: #5170d8;
+  --ev-glow: #61b9f5;
+  background: var(--ev-night);
+  color: #fff;
+}
+.ev .btn-nm--accent {
+  background: linear-gradient(90deg, var(--ev-violet), var(--ev-purple) 60%, var(--ev-lilac));
+  color: #fff;
+  box-shadow: 0 10px 26px rgba(164, 68, 229, 0.4);
+}
+.ev .btn-nm--accent:hover {
+  background: linear-gradient(90deg, #5a26ad, #9338d6 60%, #b062bd);
+  color: #fff;
+}
+.ev-header {
+  background: rgba(7, 11, 31, 0.88);
+}
+
+/* Lettering das artes: "SIMPÓSIO" fino e espaçado entre fios + nome em Montserrat 800 */
+.ev-lettering {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  margin: 0;
+  font-family: var(--font-title), sans-serif;
+  color: #fff;
+}
+.ev-lettering__eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  font-weight: 300;
+  font-size: clamp(18px, 2.2vw, 28px);
+  letter-spacing: 0.42em;
+  text-transform: uppercase;
+  margin-bottom: 6px;
+}
+.ev-lettering__eyebrow::after {
+  content: "";
+  width: 90px;
+  height: 2px;
+  background: linear-gradient(90deg, var(--ev-purple), rgba(164, 68, 229, 0));
+}
+.ev-lettering__line {
+  font-weight: 800;
+  font-size: clamp(40px, 5.4vw, 72px);
+  line-height: 1.02;
+  letter-spacing: -0.01em;
+}
+
+/* Pílula da data com contorno branco fino */
+.ev-date {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  margin-top: 26px;
+  flex-wrap: wrap;
+}
+.ev-date__pill {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 10px;
+  padding: 8px 22px 10px;
+  border: 1.5px solid rgba(255, 255, 255, 0.9);
+  border-radius: 16px;
+  font-family: var(--font-title), sans-serif;
+}
+.ev-date__pill i {
+  font-weight: 300;
+  font-size: 16px;
+}
+.ev-date__pill b {
+  font-weight: 700;
+  font-size: clamp(26px, 3vw, 34px);
+  letter-spacing: 0.01em;
+}
+.ev-place {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 20px 0 0;
+  font-family: var(--font-title), sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.88);
+}
+.ev-sub {
+  max-width: 560px;
+  margin: 18px 0 0;
+  font-size: 16.5px;
+  color: rgba(255, 255, 255, 0.82);
+}
+
+/* Hero escuro de palco com a foto real da plateia */
+.ev-hero {
+  position: relative;
+  overflow: hidden;
+  padding: 150px 0 90px;
+  background:
+    radial-gradient(60% 55% at 0% 0%, rgba(81, 112, 216, 0.35) 0%, rgba(81, 112, 216, 0) 70%),
+    radial-gradient(45% 50% at 100% 55%, rgba(164, 68, 229, 0.35) 0%, rgba(164, 68, 229, 0) 70%),
+    var(--ev-night);
+}
+.ev-hero__photo {
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 78%;
+  z-index: 0;
+}
+.ev-hero__photo img {
+  object-fit: cover;
+  object-position: center 30%;
+  opacity: 0.55;
+}
+.ev-hero__photo::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(90deg, rgba(7, 11, 31, 0.92) 0%, rgba(7, 11, 31, 0.55) 55%, rgba(7, 11, 31, 0.35) 100%),
+    linear-gradient(180deg, rgba(7, 11, 31, 0.2) 0%, rgba(7, 11, 31, 0) 40%, var(--ev-night) 100%);
+}
+.ev-hero__photo--soft {
+  height: 100%;
+}
+.ev-hero__photo--soft img {
+  opacity: 0.3;
+  filter: blur(2px);
+}
+.ev-hero > .container,
+.ev-final > .container {
+  z-index: 2;
+}
+
+/* Fita diagonal roxa (sem preço) */
+.ev-tape {
+  position: absolute;
+  top: 44px;
+  left: -5%;
+  width: 110%;
+  z-index: 1;
+  transform: rotate(-2.2deg);
+  background: linear-gradient(90deg, var(--ev-stage), var(--ev-violet) 50%, var(--ev-purple));
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
+  overflow: hidden;
+  white-space: nowrap;
+}
+.ev-tape__track {
+  display: inline-flex;
+  gap: 28px;
+  padding: 8px 0;
+  animation: ev-tape 40s linear infinite;
+  font-family: var(--font-title), sans-serif;
+  font-weight: 700;
+  font-size: 13px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+@keyframes ev-tape {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+/* Ingresso: canhoto com picote e recortes semicirculares nas laterais */
+.ev-ticket {
+  --stub: 58px;
+  position: relative;
+  background: #fff;
+  border-radius: 22px;
+  box-shadow: 0 30px 70px rgba(0, 0, 0, 0.45);
+  -webkit-mask:
+    radial-gradient(circle 14px at 0 var(--stub), #0000 97%, #000) left / 51% 100% no-repeat,
+    radial-gradient(circle 14px at 100% var(--stub), #0000 97%, #000) right / 51% 100% no-repeat;
+  mask:
+    radial-gradient(circle 14px at 0 var(--stub), #0000 97%, #000) left / 51% 100% no-repeat,
+    radial-gradient(circle 14px at 100% var(--stub), #0000 97%, #000) right / 51% 100% no-repeat;
+}
+.ev-ticket__stub {
+  height: var(--stub);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 0 28px;
+  border-radius: 22px 22px 0 0;
+  background: linear-gradient(90deg, var(--ev-stage), var(--ev-violet) 55%, var(--ev-purple));
+  color: #fff;
+  font-family: var(--font-title), sans-serif;
+  position: relative;
+}
+.ev-ticket__stub::after {
+  content: "";
+  position: absolute;
+  left: 22px;
+  right: 22px;
+  bottom: -1px;
+  border-bottom: 2px dashed rgba(255, 255, 255, 0.7);
+}
+.ev-ticket__stub span {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  opacity: 0.85;
+}
+.ev-ticket__stub b {
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-align: right;
+}
+.ev-ticket .lead-card {
+  background: transparent;
+  box-shadow: none;
+  border-radius: 0 0 22px 22px;
+}
+.ev-ticket .lead-card::before {
+  display: none;
+}
+
+/* Faixa de números */
+/* Faixa de destaques: degradê contínuo, entra pelo marinho do hero e sai no papel da seção seguinte, sem corte */
+.ev-facts {
+  position: relative;
+  padding: 80px 0 150px;
+  background:
+    radial-gradient(45% 45% at 88% 50%, rgba(192, 112, 203, 0.4) 0%, rgba(192, 112, 203, 0) 70%),
+    radial-gradient(45% 45% at 8% 45%, rgba(81, 112, 216, 0.35) 0%, rgba(81, 112, 216, 0) 70%),
+    linear-gradient(180deg, var(--ev-night) 0%, #121446 10%, #222477 22%, #3a2c9b 36%, #5a30bb 52%, #7a45cf 66%, #a985dc 80%, #d8c9ef 91%, var(--nm-paper) 100%);
+}
+.ev-facts__list {
+  list-style: none;
+  margin: 0;
+  padding: 26px;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  align-items: center;
+  gap: 18px;
+  border-radius: 20px;
+  background: rgba(11, 14, 45, 0.35);
+  border: 1px solid rgba(97, 185, 245, 0.4);
+  box-shadow: 0 0 40px rgba(97, 185, 245, 0.18), 0 24px 50px rgba(11, 14, 45, 0.3);
+  backdrop-filter: blur(6px);
+}
+.ev-facts__list li {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  font-size: 13.5px;
+  color: rgba(255, 255, 255, 0.82);
+  line-height: 1.35;
+}
+.ev-facts__list svg {
+  flex: none;
+  color: var(--ev-glow);
+}
+.ev-facts__list strong {
+  display: block;
+  font-family: var(--font-title), sans-serif;
+  font-size: 18px;
+  line-height: 1.25;
+  margin-bottom: 2px;
+  font-weight: 800;
+  color: #fff;
+}
+
+/* Títulos de seção do evento */
+.ev-title {
+  margin-bottom: 36px;
+}
+.ev-title h2 {
+  font-family: var(--font-title), sans-serif;
+  font-weight: 800;
+  font-size: clamp(28px, 3.4vw, 42px);
+  line-height: 1.1;
+  color: #fff;
+  margin: 8px 0 0;
+  text-wrap: balance;
+}
+.ev-title p {
+  margin: 10px 0 0;
+  color: rgba(255, 255, 255, 0.8);
+}
+.ev-title--dark h2 {
+  color: var(--ev-night-2);
+}
+.ev-title__eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  font-family: var(--font-title), sans-serif;
+  font-weight: 300;
+  font-size: 15px;
+  letter-spacing: 0.4em;
+  text-transform: uppercase;
+  color: var(--ev-violet);
+}
+.ev-speakers .ev-title__eyebrow,
+.ev-agenda .ev-title__eyebrow {
+  color: #fff;
+}
+.ev-title__eyebrow--rules::before,
+.ev-title__eyebrow--rules::after {
+  content: "";
+  width: 60px;
+  height: 2px;
+  background: currentColor;
+  opacity: 0.6;
+}
+
+/* Para quem é (papel) */
+.ev .ev-audience {
+  color: var(--nm-text);
+}
+.ev-topics {
+  background: var(--ev-night-2);
+  color: #fff;
+  border-radius: 22px;
+  padding: 30px 28px;
+  box-shadow: var(--nm-shadow-lg);
+}
+.ev-topics .ev-title__eyebrow {
+  color: var(--ev-lilac);
+}
+.ev-topics ul {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding: 0;
+  margin: 18px 0 20px;
+}
+.ev-topics li {
+  padding: 8px 16px;
+  border-radius: 99px;
+  border: 1.5px solid rgba(255, 255, 255, 0.75);
+  font-family: var(--font-title), sans-serif;
+  font-weight: 700;
+  font-size: 15px;
+}
+.ev-topics p {
+  display: flex;
+  gap: 8px;
+  align-items: flex-start;
+  margin: 0;
+  font-size: 14px;
+  color: rgba(255, 255, 255, 0.82);
+}
+.ev-topics p svg {
+  flex: none;
+  color: var(--ev-glow);
+  margin-top: 2px;
+}
+
+/* Palestrantes: degradê violeta das artes */
+.ev-speakers {
+  padding: 90px 0;
+  background:
+    radial-gradient(50% 50% at 100% 0%, rgba(192, 112, 203, 0.55) 0%, rgba(192, 112, 203, 0) 70%),
+    linear-gradient(160deg, #2c2a86 0%, #4b2fae 40%, #6a30c2 70%, #a444e5 100%);
+}
+.ev-speakers__grid {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 18px;
+}
+.ev-speakers__grid > li {
+  flex: 0 0 calc((100% - 54px) / 4);
+}
+.ev-speaker {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 24px 18px 22px;
+  border-radius: 20px;
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  backdrop-filter: blur(8px);
+}
+.ev-speaker__text {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  width: 100%;
+  min-width: 0;
+}
+.ev-speaker__photo {
+  position: relative;
+  width: 112px;
+  height: 112px;
+  flex: none;
+  border-radius: 50%;
+  overflow: hidden;
+  border: 3px solid rgba(255, 255, 255, 0.85);
+  box-shadow: 0 10px 24px rgba(11, 14, 45, 0.35);
+}
+.ev-speaker__photo img {
+  object-fit: cover;
+}
+.ev-speaker h3 {
+  font-family: var(--font-title), sans-serif;
+  font-weight: 800;
+  font-size: 17px;
+  margin: 14px 0 4px;
+  color: #fff;
+}
+.ev-speaker__bio {
+  font-size: 12.5px;
+  line-height: 1.4;
+  color: rgba(255, 255, 255, 0.75);
+  margin: 0 0 10px;
+}
+.ev-speaker__talk {
+  font-size: 14px;
+  line-height: 1.4;
+  font-weight: 600;
+  color: #fff;
+  margin: auto 0 0;
+  padding-top: 10px;
+  border-top: 1px solid rgba(255, 255, 255, 0.22);
+}
+
+/* Programação: linha do tempo */
+.ev-agenda {
+  padding: 90px 0;
+  background:
+    radial-gradient(40% 50% at 50% 0%, rgba(81, 112, 216, 0.3) 0%, rgba(81, 112, 216, 0) 70%),
+    radial-gradient(40% 50% at 0% 100%, rgba(164, 68, 229, 0.3) 0%, rgba(164, 68, 229, 0) 70%),
+    var(--ev-night);
+}
+
+/* CTA final */
+.ev-final {
+  position: relative;
+  overflow: hidden;
+  padding: 90px 0;
+  background:
+    radial-gradient(50% 60% at 100% 100%, rgba(164, 68, 229, 0.45) 0%, rgba(164, 68, 229, 0) 70%),
+    var(--ev-night-2);
+}
+.ev-final__card .ev-lettering__line {
+  font-size: clamp(34px, 4vw, 54px);
+}
+.ev-footer {
+  background: #04071a;
+}
+
+@media (max-width: 991px) {
+  .ev-hero {
+    padding: 110px 0 60px;
+  }
+  .ev-facts__list {
+    grid-template-columns: 1fr 1fr;
+  }
+  .ev-speakers__grid > li {
+    flex-basis: calc((100% - 18px) / 2);
+  }
+}
+
+@media (max-width: 767px) {
+  .ev-hero {
+    padding: 96px 0 48px;
+  }
+  .ev-tape {
+    top: 26px;
+  }
+  .ev-tape__track {
+    font-size: 11px;
+    padding: 6px 0;
+  }
+  .ev-hero__photo {
+    height: 62%;
+  }
+  .ev-lettering__eyebrow::after {
+    width: 50px;
+  }
+  .ev-date {
+    gap: 12px;
+  }
+  .ev-place {
+    font-size: 11.5px;
+    letter-spacing: 0.12em;
+  }
+  .ev-sub {
+    font-size: 14.5px;
+  }
+  .ev-ticket {
+    --stub: 50px;
+  }
+  .ev-ticket__stub {
+    padding: 0 22px;
+  }
+  .ev-ticket__stub b {
+    font-size: 11.5px;
+  }
+  .ev-facts {
+    padding: 48px 0 100px;
+  }
+  .ev-facts__list {
+    grid-template-columns: 1fr;
+    gap: 12px;
+    padding: 18px;
+  }
+  .ev-facts__list strong {
+    font-size: 17px;
+  }
+  .ev-speakers,
+  .ev-agenda,
+  .ev-final {
+    padding: 60px 0;
+  }
+  /* Palestrantes em lista no celular: foto à esquerda, texto à direita */
+  .ev-speakers__grid {
+    gap: 10px;
+  }
+  .ev-speakers__grid > li {
+    flex-basis: 100%;
+  }
+  /* As pós escondem do 3º item em diante no celular; aqui os 3 públicos aparecem. */
+  .ev .check-list li:nth-child(n + 3) {
+    display: flex;
+  }
+  .ev-speaker {
+    flex-direction: row;
+    align-items: flex-start;
+    text-align: left;
+    gap: 14px;
+    padding: 14px;
+  }
+  .ev-speaker__photo {
+    width: 64px;
+    height: 64px;
+    border-width: 2px;
+  }
+  .ev-speaker h3 {
+    margin: 0 0 2px;
+    font-size: 15.5px;
+  }
+  .ev-speaker__bio {
+    margin-bottom: 6px;
+  }
+  .ev-speaker__talk {
+    font-size: 13.5px;
+    padding-top: 6px;
+  }
+  .ev-title__eyebrow {
+    font-size: 13px;
+  }
+  .ev-title__eyebrow--rules::before,
+  .ev-title__eyebrow--rules::after {
+    width: 32px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ev-tape__track {
+    animation: none;
+  }
+}
+
+/* Faixa vibrante: degradê violeta→roxo→lilás sobre a foto da consulta com gestante (2º post) */
+.ev-band {
+  position: relative;
+  overflow: hidden;
+  padding: 96px 0;
+  background: #5b3fd9;
+  text-align: center;
+}
+.ev-band__photo {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+}
+.ev-band__photo img {
+  object-fit: cover;
+  object-position: center 35%;
+}
+.ev-band__photo::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, rgba(91, 63, 217, 0.9) 0%, rgba(164, 97, 235, 0.78) 55%, rgba(201, 160, 240, 0.7) 100%);
+}
+.ev-band > .container {
+  z-index: 2;
+}
+.ev-band__inner {
+  max-width: 680px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.ev-band__title {
+  margin: 0;
+  font-family: var(--font-title), sans-serif;
+  font-weight: 800;
+  font-size: clamp(30px, 4.4vw, 54px);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: #fff;
+  text-wrap: balance;
+}
+.ev-band__text {
+  margin: 14px 0 0;
+  font-size: 17px;
+  color: rgba(255, 255, 255, 0.95);
+}
+.ev .ev-band__btn {
+  margin-top: 28px;
+  background: #fff;
+  color: var(--ev-violet);
+  box-shadow: 0 12px 28px rgba(11, 14, 45, 0.3);
+}
+.ev .ev-band__btn:hover {
+  background: var(--ev-night-2);
+  color: #fff;
+}
+@media (max-width: 767px) {
+  .ev-band {
+    padding: 60px 0;
+  }
+  .ev-band__text {
+    font-size: 15px;
+  }
+  /* No celular a data e o hotel já aparecem logo abaixo, no CTA final: a faixa fica só com título, texto e botão. */
+}
+
+/* ---------- Simpósio: ingresso de compra (hero e final), ingresso pequeno e formulário secundário ---------- */
+.ev-buy {
+  padding: 26px 28px 24px;
+  color: var(--ev-night-2);
+}
+.ev-buy__eyebrow {
+  margin: 0;
+  font-family: var(--font-title), sans-serif;
+  font-weight: 300;
+  font-size: 13px;
+  letter-spacing: 0.42em;
+  text-transform: uppercase;
+  color: var(--ev-violet);
+}
+.ev-buy__name {
+  margin: 4px 0 0;
+  font-family: var(--font-title), sans-serif;
+  font-weight: 800;
+  font-size: 24px;
+  line-height: 1.15;
+  color: var(--ev-night-2);
+}
+.ev-buy__rows {
+  list-style: none;
+  padding: 0;
+  margin: 18px 0 0;
+  display: grid;
+  gap: 10px;
+}
+.ev-buy__rows li {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 15px;
+  color: #3a3a4f;
+}
+.ev-buy__rows svg {
+  flex: none;
+  color: var(--ev-violet);
+}
+.ev-buy__rows i {
+  font-family: var(--font-title), sans-serif;
+  font-weight: 300;
+}
+.ev-buy__rows b {
+  font-family: var(--font-title), sans-serif;
+  font-weight: 800;
+  font-size: 22px;
+  color: var(--ev-night-2);
+}
+.ev-buy__limit {
+  margin: 18px 0 12px;
+  padding-top: 14px;
+  border-top: 2px dashed rgba(44, 42, 134, 0.22);
+  font-family: var(--font-title), sans-serif;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--ev-purple);
+}
+.ev-buy__rule {
+  margin: 18px 0 16px;
+  border-top: 2px dashed rgba(44, 42, 134, 0.22);
+}
+.ev-buy__note {
+  margin: 10px 0 0;
+  font-size: 12.5px;
+  color: #6b6b7b;
+  text-align: center;
+}
+
+
+/* Formulário secundário: ingresso menor no fim */
+.ev-talk {
+  padding: 70px 0 80px;
+  background: var(--ev-night-2);
+}
+.ev-ticket--small {
+  --stub: 50px;
+  max-width: 520px;
+  margin: 0 auto;
+}
+.ev-ticket--small .lead-card {
+  padding: 24px 24px 22px;
+}
+.ev-ticket--small .lead-title {
+  font-size: 20px;
+}
+.ev-final__text {
+  margin: 18px 0 0;
+  max-width: 460px;
+  font-size: 14px;
+  letter-spacing: 0.06em;
+  color: rgba(255, 255, 255, 0.8);
+}
+
+/* ---------- Simpósio: programação compacta que acompanha a rolagem ---------- */
+.ev-agenda {
+  position: relative;
+  /* clip (e não hidden) para não quebrar o painel sticky */
+  overflow: clip;
+  padding: 68px 0;
+  background: var(--ev-night);
+}
+.ev-agenda__glow {
+  position: absolute;
+  inset: -20% 0;
+  z-index: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(35% 30% at 15% 30%, rgba(81, 112, 216, 0.35) 0%, rgba(81, 112, 216, 0) 70%),
+    radial-gradient(35% 30% at 90% 75%, rgba(164, 68, 229, 0.35) 0%, rgba(164, 68, 229, 0) 70%);
+  will-change: transform;
+}
+.ev-agenda > .container {
+  z-index: 2;
+}
+.ev-agenda__aside {
+  position: sticky;
+  top: 120px;
+  padding: 28px 30px;
+  border-radius: 22px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+}
+.ev-agenda .ev-title {
+  margin-bottom: 22px;
+}
+.ev-agenda .ev-title__eyebrow--rules::before {
+  display: none;
+}
+.ev-now {
+  position: relative;
+  height: 200px;
+}
+.ev-now__slide {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transform: translateY(10px);
+  transition: opacity 0.45s ease, transform 0.45s ease;
+}
+.ev-now__slide.is-on {
+  opacity: 1;
+  transform: none;
+}
+.ev-now__clock {
+  display: block;
+  font-family: var(--font-title), sans-serif;
+  font-weight: 800;
+  font-size: 88px;
+  line-height: 1;
+  letter-spacing: -0.02em;
+  background: linear-gradient(90deg, #fff, var(--ev-lilac));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.ev-now__who {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-top: 18px;
+}
+.ev-now__photo {
+  position: relative;
+  width: 76px;
+  height: 76px;
+  flex: none;
+  border-radius: 50%;
+  overflow: hidden;
+  border: 3px solid rgba(255, 255, 255, 0.85);
+}
+.ev-now__photo img {
+  object-fit: cover;
+}
+.ev-now__who b {
+  display: block;
+  font-family: var(--font-title), sans-serif;
+  font-size: 18px;
+  font-weight: 800;
+  color: #fff;
+}
+.ev-now__who span {
+  display: block;
+  margin-top: 2px;
+  font-size: 14.5px;
+  line-height: 1.4;
+  color: rgba(255, 255, 255, 0.8);
+}
+.ev-agenda__cta {
+  margin-top: 6px;
+}
+
+.ev-tl-wrap {
+  position: relative;
+}
+.ev-tl {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.ev-tl__line {
+  position: absolute;
+  top: 6px;
+  bottom: 6px;
+  left: 61px;
+  width: 2px;
+  background: rgba(255, 255, 255, 0.14);
+  border-radius: 2px;
+  overflow: hidden;
+}
+.ev-tl__fill {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, var(--ev-glow), var(--ev-purple), var(--ev-lilac));
+  transform-origin: top;
+  transform: scaleY(1);
+}
+.ev-tl__talk,
+.ev-tl__break {
+  position: relative;
+  display: grid;
+  grid-template-columns: 48px 1fr;
+  column-gap: 28px;
+  align-items: center;
+}
+.ev-tl__talk {
+  grid-template-columns: 48px 36px 1fr;
+  column-gap: 0;
+  padding: 3px 0;
+}
+.ev-tl__talk time,
+.ev-tl__break time {
+  font-family: var(--font-title), sans-serif;
+  font-weight: 800;
+  font-size: 14px;
+  text-align: right;
+  color: rgba(255, 255, 255, 0.85);
+}
+.ev-tl__talk time {
+  margin-right: 0;
+}
+.ev-tl__talk::before {
+  content: "";
+  position: absolute;
+  left: 57px;
+  top: 50%;
+  width: 10px;
+  height: 10px;
+  margin-top: -5px;
+  border-radius: 50%;
+  background: var(--ev-night);
+  border: 2px solid var(--ev-glow);
+  transition: background 0.3s ease, box-shadow 0.3s ease;
+}
+.ev-tl__talk.is-active::before {
+  background: var(--ev-glow);
+  box-shadow: 0 0 0 5px rgba(97, 185, 245, 0.22);
+}
+.ev-tl__avatar {
+  position: relative;
+  grid-column: 2;
+  width: 36px;
+  height: 36px;
+  margin-left: 32px;
+  border-radius: 50%;
+  overflow: hidden;
+  border: 2px solid rgba(255, 255, 255, 0.6);
+}
+.ev-tl__avatar img {
+  object-fit: cover;
+}
+.ev-tl__text {
+  grid-column: 3;
+  min-width: 0;
+  margin-left: 46px;
+  padding: 6px 14px;
+  border-radius: 12px;
+  border: 1px solid transparent;
+  transition: background 0.3s ease, border-color 0.3s ease;
+}
+.ev-tl__talk.is-active .ev-tl__text {
+  background: rgba(255, 255, 255, 0.07);
+  border-color: rgba(255, 255, 255, 0.14);
+}
+.ev-tl__text b {
+  display: block;
+  font-family: var(--font-title), sans-serif;
+  font-size: 14.5px;
+  font-weight: 700;
+  color: #fff;
+}
+.ev-tl__text span {
+  display: block;
+  font-size: 13.5px;
+  line-height: 1.35;
+  color: rgba(255, 255, 255, 0.72);
+}
+/* Pausas: linha fina, sem card */
+.ev-tl__break {
+  padding: 2px 0;
+}
+.ev-tl__break span {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-family: var(--font-title), sans-serif;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.26em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.5);
+}
+.ev-tl__break span::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: rgba(255, 255, 255, 0.14);
+}
+.ev-tl__break time {
+  font-size: 12px;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.5);
+}
+
+/* Revelação ao rolar (só com JS e sem prefers-reduced-motion) */
+.ev-anim [data-tl] {
+  opacity: 0;
+  transform: translateY(14px);
+  transition: opacity 0.5s ease, transform 0.5s ease;
+}
+.ev-anim [data-tl].in {
+  opacity: 1;
+  transform: none;
+}
+
+@media (max-width: 991px) {
+  .ev-agenda__aside {
+    display: none;
+  }
+  .ev-now {
+    display: none;
+  }
+  .ev-agenda__cta {
+    display: none;
+  }
+}
+
+@media (max-width: 767px) {
+  .ev-agenda {
+    padding: 56px 0;
+  }
+  .ev-agenda .ev-title {
+    margin-bottom: 18px;
+  }
+  .ev-tl__line {
+    left: 47px;
+  }
+  .ev-tl__talk {
+    grid-template-columns: 38px 28px 1fr;
+    padding: 5px 0;
+    align-items: start;
+  }
+  .ev-tl__break {
+    grid-template-columns: 38px 1fr;
+    column-gap: 22px;
+  }
+  .ev-tl__talk time {
+    font-size: 12.5px;
+    padding-top: 6px;
+  }
+  .ev-tl__talk::before {
+    left: 43px;
+    top: 14px;
+    margin-top: 0;
+  }
+  .ev-tl__avatar {
+    width: 28px;
+    height: 28px;
+    margin-left: 22px;
+    margin-top: 2px;
+  }
+  .ev-tl__text {
+    margin-left: 30px;
+    padding: 2px 0 2px 2px;
+  }
+  .ev-tl__talk.is-active .ev-tl__text {
+    background: transparent;
+    border-color: transparent;
+  }
+  .ev-tl__text b {
+    font-size: 13.5px;
+  }
+  .ev-tl__text span {
+    font-size: 12.5px;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+  .ev-buy {
+    padding: 22px 22px 20px;
+  }
+  .ev-buy__name {
+    font-size: 21px;
+  }
+  .ev-talk {
+    padding: 50px 0 56px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ev-now__slide,
+  .ev-tl__talk::before,
+  .ev-tl__text {
+    transition: none;
+  }
+}
+/* "Para quem é": o papel começa liso em cima para emendar com o fim do degradê da faixa de destaques */
+.ev .ev-audience.paper {
+  background: radial-gradient(90% 70% at 0% 100%, #ffffff 0%, var(--nm-paper) 60%), var(--nm-paper);
+}
+/* Destaques: títulos em uma linha no computador (pedido da Juliana) */
+@media (min-width: 992px) {
+  .ev-facts__list strong {
+    white-space: nowrap;
+    font-size: 17px;
   }
 }

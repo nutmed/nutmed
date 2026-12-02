@@ -1,4 +1,4 @@
-import type { Course, CourseChooser } from "@/content/types";
+import type { Course, CourseChooser, EventPage } from "@/content/types";
 import { ORGANIZATION, SITE_URL } from "@/lib/site";
 
 // Dados estruturados (schema.org) de uma LP: um curso com uma única instância (presencial ou EAD).
@@ -44,5 +44,35 @@ export function chooserJsonLd(chooser: CourseChooser) {
     "@type": "ItemList",
     name: chooser.seo.title,
     itemListElement: chooser.options.map((c, i) => ({ "@type": "ListItem", position: i + 1, url: `${SITE_URL}/${c.slug}` })),
+  };
+}
+
+export function eventJsonLd(event: EventPage) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "Event",
+    name: event.name,
+    description: event.seo.description,
+    url: `${SITE_URL}/${event.slug}`,
+    image: `${SITE_URL}/og/${event.slug}.jpg`,
+    inLanguage: "pt-BR",
+    startDate: event.startDate,
+    endDate: event.endDate,
+    eventStatus: "https://schema.org/EventScheduled",
+    eventAttendanceMode: "https://schema.org/OfflineEventAttendanceMode",
+    location: {
+      "@type": "Place",
+      name: event.venue.name,
+      address: {
+        "@type": "PostalAddress",
+        streetAddress: event.venue.street,
+        addressLocality: event.venue.city,
+        addressRegion: event.venue.region,
+        addressCountry: "BR",
+      },
+    },
+    organizer: ORGANIZATION,
+    performer: event.speakers.map((s) => ({ "@type": "Person", name: s.name })),
+    audience: { "@type": "Audience", audienceType: "Nutricionistas, médicos e estudantes da área da saúde" },
   };
 }

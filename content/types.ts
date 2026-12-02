@@ -177,3 +177,51 @@ export type CourseChooser = {
   og: { kicker: string; title: string; highlight: string; footer: string; image?: string };
   options: Course[];
 };
+
+/** Palestrante de evento: foto quadrada em /public, minicurrículo de uma linha e tema da palestra. */
+export type Speaker = { name: string; photo: string; bio: string; talk: string; time: string };
+
+/**
+ * LP de evento (simpósio) com identidade própria: hero escuro com a foto da plateia, lettering do evento,
+ * pílula da data, formulário em formato de ingresso, palestrantes, programação do dia e CTA final.
+ * Sem preço nem lotes.
+ */
+export type EventPage = {
+  slug: string;
+  /** Nome oficial do evento (JSON-LD e textos). */
+  name: string;
+  /** Identificador da conversão no RD Station (sem data). */
+  rdConversionId: string;
+  seo: { title: string; description: string };
+  og: { image: string };
+  /** Data e horários no formato ISO, para o JSON-LD. */
+  startDate: string;
+  endDate: string;
+  venue: { name: string; street: string; district: string; city: string; region: string };
+  hero: {
+    eyebrow: string;
+    /** Lettering do evento em duas linhas. */
+    title: [string, string];
+    weekday: string;
+    date: string;
+    hours: string;
+    place: string;
+    subtitle: string;
+    image: string;
+    imageAlt: string;
+  };
+  facts: { icon: IconName; value: string; label: string }[];
+  audience: { title: string; bullets: string[]; topics: string[]; certificate: string };
+  speakersTitle: string;
+  speakers: Speaker[];
+  /** Pausas da programação (credenciamento, coffee, almoço...). As palestras vêm de `speakers`. */
+  breaks: { time: string; title: string }[];
+  /**
+   * Compra no site da NutMed (WooCommerce): os CTAs principais levam a `url` com as UTMs padrão,
+   * substituídas pelas UTMs que vierem na URL da LP. O clique dispara begin_checkout no dataLayer.
+   */
+  checkout: { url: string; itemId: string; itemName: string; utm: Record<string, string> };
+  /** Faixa vibrante (degradê violeta sobre foto) entre a programação e o formulário final. */
+  band: { image: string; text: string };
+  tape: string;
+};
