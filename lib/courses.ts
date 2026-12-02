@@ -6,6 +6,7 @@ import * as materno from "@/content/pos-nutricao-materno-infantil";
 import * as onco from "@/content/pos-nutricao-oncologia";
 import * as mulher from "@/content/pos-nutricao-saude-da-mulher";
 import * as terapia from "@/content/pos-terapia-alimentar";
+import * as mbaUan from "@/content/mba-gestao-de-uan";
 
 // Lista única das LPs. Desde 12/2026 cada curso tem uma LP presencial (<slug>-presencial) e outra EAD (<slug>-ead);
 // o endereço antigo (<slug>) virou uma página de escolha. O sitemap e as imagens de compartilhamento
@@ -25,6 +26,8 @@ export const courses: Course[] = [
   mulher.posNutricaoSaudeDaMulher,
   // Terapia Alimentar: só presencial 3 em 1, uma única LP (sem EAD e sem página de escolha).
   terapia.posTerapiaAlimentar,
+  // MBA em Gestão de Negócios de Alimentação e Nutrição (Gestão de UAN): só EAD, uma única LP.
+  mbaUan.mbaGestaoDeUan,
 ];
 
 export const choosers: CourseChooser[] = [

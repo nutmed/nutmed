@@ -6,9 +6,10 @@
 // shape="drop" (gota de leite) é a versão do materno-infantil, alternando com o coração.
 // shape="apple" (maçã) é a versão da Terapia Alimentar, alternando com o coração.
 // shape="venus" (símbolo feminino) e shape="flower" (flor) são as versões de Saúde da Mulher.
+// shape="chart" (gráfico de barras) e shape="cloche" (cloche de serviço) são as versões de gestão (MBA em UAN).
 // shape="cross" e shape="heart" são as versões de saúde (cruz e coração com batimento) para LPs clínicas.
 
-export default function GlassLeaf({ id, className = "", shape = "leaf" }: { id: string; className?: string; shape?: "leaf" | "cross" | "heart" | "dumbbell" | "bolt" | "drop" | "ribbon" | "venus" | "flower" | "apple" }) {
+export default function GlassLeaf({ id, className = "", shape = "leaf" }: { id: string; className?: string; shape?: "leaf" | "cross" | "heart" | "dumbbell" | "bolt" | "drop" | "ribbon" | "venus" | "flower" | "apple" | "chart" | "cloche" }) {
   return (
     <svg className={`glass-leaf ${className}`} viewBox="0 0 120 160" aria-hidden="true">
       <defs>
@@ -88,6 +89,22 @@ export default function GlassLeaf({ id, className = "", shape = "leaf" }: { id: 
           ))}
           <circle cx="60" cy="84" r="14" fill="#fff" opacity=".55" />
           <ellipse cx="50" cy="40" rx="4" ry="11" fill="#fff" opacity=".4" transform="rotate(-10 50 40)" />
+        </>
+      )}
+      {shape === "chart" && (
+        <>
+          <rect x="8" y="92" width="28" height="58" rx="7" fill={`url(#${id}-f)`} stroke={`url(#${id}-s)`} strokeWidth="2.5" />
+          <rect x="46" y="58" width="28" height="92" rx="7" fill={`url(#${id}-f)`} stroke={`url(#${id}-s)`} strokeWidth="2.5" />
+          <rect x="84" y="20" width="28" height="130" rx="7" fill={`url(#${id}-f)`} stroke={`url(#${id}-s)`} strokeWidth="2.5" />
+          <ellipse cx="93" cy="44" rx="4" ry="14" fill="#fff" opacity=".4" />
+        </>
+      )}
+      {shape === "cloche" && (
+        <>
+          <path d="M12 116a48 48 0 0 1 96 0Z" fill={`url(#${id}-f)`} stroke={`url(#${id}-s)`} strokeWidth="2.5" strokeLinejoin="round" />
+          <circle cx="60" cy="62" r="7" fill={`url(#${id}-f)`} stroke={`url(#${id}-s)`} strokeWidth="2.5" />
+          <rect x="4" y="116" width="112" height="12" rx="6" fill={`url(#${id}-f)`} stroke={`url(#${id}-s)`} strokeWidth="2.5" />
+          <ellipse cx="36" cy="94" rx="5" ry="14" fill="#fff" opacity=".4" transform="rotate(40 36 94)" />
         </>
       )}
       {shape === "drop" && (

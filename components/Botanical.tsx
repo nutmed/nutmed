@@ -12,9 +12,44 @@
 // Com theme="feeding" (Terapia Alimentar): sprig → pratinho infantil com divisórias e carinha sorrindo,
 // leaf → toque de chef (aulas práticas no laboratório), rosemary → colher infantil.
 
-type Props = { className?: string; variant?: "sprig" | "leaf" | "rosemary"; theme?: "herbs" | "clinical" | "sport" | "maternal" | "onco" | "woman" | "feeding" };
+// Com theme="management" (MBA em Gestão de Negócios de Alimentação e Nutrição): sprig → prancheta com checklist,
+// leaf → cloche de serviço sobre a bandeja, rosemary → termômetro de alimentos (espeto).
+
+type Props = { className?: string; variant?: "sprig" | "leaf" | "rosemary"; theme?: "herbs" | "clinical" | "sport" | "maternal" | "onco" | "woman" | "feeding" | "management" };
 
 export default function Botanical({ className = "", variant = "sprig", theme = "herbs" }: Props) {
+  if (theme === "management") {
+    if (variant === "leaf") {
+      return (
+        <svg className={`botanical ${className}`} viewBox="0 0 200 260" fill="none" aria-hidden="true">
+          <path d="M30 170a70 70 0 0 1 140 0" />
+          <circle cx="100" cy="92" r="9" />
+          <path d="M14 178h172M36 190h128" />
+          <path d="M60 140c6-18 18-30 34-34" />
+          <path d="M78 64c-6-10 4-16-2-26M100 58c-6-10 4-16-2-26M122 64c-6-10 4-16-2-26" />
+        </svg>
+      );
+    }
+    if (variant === "rosemary") {
+      return (
+        <svg className={`botanical ${className}`} viewBox="0 0 120 320" fill="none" aria-hidden="true">
+          <circle cx="60" cy="58" r="42" />
+          <circle cx="60" cy="58" r="32" />
+          <path d="M60 58l16-14M60 30v6M88 58h-6M32 58h6M40 38l4 4M80 38l-4 4" />
+          <path d="M55 100h10v186l-5 24-5-24Z" />
+        </svg>
+      );
+    }
+    return (
+      <svg className={`botanical ${className}`} viewBox="0 0 260 340" fill="none" aria-hidden="true">
+        <rect x="46" y="44" width="168" height="276" rx="18" />
+        <rect x="92" y="28" width="76" height="30" rx="10" />
+        <path d="M76 108l10 10 18-22M120 110h70M76 168l10 10 18-22M120 170h70M120 230h56" />
+        <rect x="74" y="216" width="26" height="26" rx="6" />
+        <path d="M120 284h40" />
+      </svg>
+    );
+  }
   if (theme === "feeding") {
     if (variant === "leaf") {
       return (

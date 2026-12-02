@@ -62,8 +62,10 @@ export default function CourseLanding({ course, campaign, showPending = false }:
   const onco = theme === "onco";
   const woman = theme === "woman";
   const feeding = theme === "feeding";
+  const management = theme === "management";
+  const mba = course.program === "mba";
   const glass = (i: number) =>
-    clinical ? (i % 2 ? "heart" : "cross") : sport ? (i % 2 ? "bolt" : "dumbbell") : maternal ? (i % 2 ? "drop" : "heart") : onco ? (i % 2 ? "heart" : "ribbon") : woman ? (i % 2 ? "flower" : "venus") : feeding ? (i % 2 ? "heart" : "apple") : "leaf";
+    clinical ? (i % 2 ? "heart" : "cross") : sport ? (i % 2 ? "bolt" : "dumbbell") : maternal ? (i % 2 ? "drop" : "heart") : onco ? (i % 2 ? "heart" : "ribbon") : woman ? (i % 2 ? "flower" : "venus") : feeding ? (i % 2 ? "heart" : "apple") : management ? (i % 2 ? "cloche" : "chart") : "leaf";
 
   return (
     <>
@@ -200,7 +202,7 @@ export default function CourseLanding({ course, campaign, showPending = false }:
                   {course.topics!.map((t) => (
                     <span key={t} className="marquee__item">
                       {t}
-                      <Icon name={clinical ? "pulse" : sport ? "bolt" : maternal ? "heart" : onco ? "ribbon" : woman ? "venus" : feeding ? "apple" : "leaf"} size={18} />
+                      <Icon name={clinical ? "pulse" : sport ? "bolt" : maternal ? "heart" : onco ? "ribbon" : woman ? "venus" : feeding ? "apple" : management ? "chart" : "leaf"} size={18} />
                     </span>
                   ))}
                 </span>
@@ -483,7 +485,7 @@ export default function CourseLanding({ course, campaign, showPending = false }:
                           <i>Início:</i> {course.startLabel}
                         </>
                       ) : (
-                        "Reconhecida pelo MEC"
+                        mba ? "Reconhecido pelo MEC" : "Reconhecida pelo MEC"
                       )}
                     </span>
                     <strong className="glass-circle__limit">Vagas limitadas!</strong>
@@ -501,7 +503,7 @@ export default function CourseLanding({ course, campaign, showPending = false }:
                   {...formProps}
                   formId="form-final"
                   title="Quero falar com a NutMed"
-                  subtitle={campaign?.formNote ?? "Receba a grade completa, os valores e as condições da pós."}
+                  subtitle={campaign?.formNote ?? `Receba a grade completa, os valores e as condições ${mba ? "do MBA" : "da pós"}.`}
                 />
               </div>
             </div>

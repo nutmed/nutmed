@@ -34,7 +34,8 @@ export type IconName =
   | "bolt"
   | "heart"
   | "venus"
-  | "apple";
+  | "apple"
+  | "chart";
 
 export type Campaign = {
   /** Vira tag no RD Station e parâmetro no dataLayer, ex.: "black-nutmed-2026" */
@@ -96,8 +97,11 @@ export type Course = {
    * "woman": símbolo feminino com broto, espelho de mão e fita métrica em traço fino, símbolo feminino e flor de vidro.
    * "feeding": pratinho infantil com carinha, toque de chef e colher infantil em traço fino, maçã e coração de vidro.
    * "onco": laço da conscientização, mãos acolhendo um coração e hélice de DNA em traço fino, laço e coração de vidro.
+   * "management": prancheta com checklist, cloche de serviço e termômetro de alimentos em traço fino, gráfico de barras e cloche de vidro.
    */
-  theme?: "herbs" | "clinical" | "sport" | "maternal" | "onco" | "woman" | "feeding";
+  theme?: "herbs" | "clinical" | "sport" | "maternal" | "onco" | "woman" | "feeding" | "management";
+  /** "mba": textos no masculino ("Reconhecido pelo MEC", "condições do MBA"). Padrão: pós-graduação. */
+  program?: "mba";
   /** Data de início para o selo de vidro do CTA final, ex.: "13 de março" */
   startLabel?: string;
   /** Foto de fundo (desfocada) do CTA final */

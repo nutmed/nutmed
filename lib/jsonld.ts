@@ -14,7 +14,10 @@ export function courseJsonLd(course: Course) {
   return {
     "@context": "https://schema.org",
     "@type": "Course",
-    name: `Pós-graduação ${presencial ? "presencial" : "EAD"} em ${course.hero.title.replace(/^Pós em /, "")} ${course.hero.highlight}`,
+    name:
+      course.program === "mba"
+        ? `${course.hero.title} ${course.hero.highlight} (EAD)`
+        : `Pós-graduação ${presencial ? "presencial" : "EAD"} em ${course.hero.title.replace(/^Pós em /, "")} ${course.hero.highlight}`,
     description: course.seo.description,
     url: `${SITE_URL}/${course.slug}`,
     inLanguage: "pt-BR",
