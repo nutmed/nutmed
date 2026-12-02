@@ -14,10 +14,47 @@
 
 // Com theme="management" (MBA em Gestão de Negócios de Alimentação e Nutrição): sprig → prancheta com checklist,
 // leaf → cloche de serviço sobre a bandeja, rosemary → termômetro de alimentos (espeto).
+// Com theme="quality" (MBA em Gestão da Qualidade e Segurança de Alimentos): sprig → lupa sobre uma gota (análise),
+// leaf → placa de Petri com colônias (microbiologia), rosemary → tubo de ensaio na estante.
 
-type Props = { className?: string; variant?: "sprig" | "leaf" | "rosemary"; theme?: "herbs" | "clinical" | "sport" | "maternal" | "onco" | "woman" | "feeding" | "management" };
+type Props = { className?: string; variant?: "sprig" | "leaf" | "rosemary"; theme?: "herbs" | "clinical" | "sport" | "maternal" | "onco" | "woman" | "feeding" | "management" | "quality" };
 
 export default function Botanical({ className = "", variant = "sprig", theme = "herbs" }: Props) {
+  if (theme === "quality") {
+    if (variant === "leaf") {
+      return (
+        <svg className={`botanical ${className}`} viewBox="0 0 200 260" fill="none" aria-hidden="true">
+          <ellipse cx="100" cy="150" rx="84" ry="34" />
+          <path d="M16 150v16c0 19 38 34 84 34s84-15 84-34v-16" />
+          <ellipse cx="100" cy="146" rx="70" ry="24" />
+          <circle cx="72" cy="142" r="6" />
+          <circle cx="108" cy="136" r="4" />
+          <circle cx="126" cy="152" r="7" />
+          <circle cx="92" cy="156" r="3" />
+          <path d="M60 60l40 40M86 48l22 22c4 4 4 10 0 14l-6 6c-4 4-10 4-14 0L66 68" />
+        </svg>
+      );
+    }
+    if (variant === "rosemary") {
+      return (
+        <svg className={`botanical ${className}`} viewBox="0 0 120 320" fill="none" aria-hidden="true">
+          <path d="M42 20h36M48 20v220a12 12 0 0 0 24 0V20" />
+          <path d="M48 170h24" />
+          <path d="M53 196c4-3 10-3 14 0" />
+          <path d="M14 120h92M14 120v190M106 120v190M14 300h92" />
+        </svg>
+      );
+    }
+    return (
+      <svg className={`botanical ${className}`} viewBox="0 0 260 340" fill="none" aria-hidden="true">
+        <circle cx="112" cy="128" r="84" />
+        <circle cx="112" cy="128" r="70" />
+        <path d="M172 188l62 62c8 8 8 18 0 26s-18 8-26 0l-62-62" />
+        <path d="M112 82c-18 24-28 40-28 52a28 28 0 0 0 56 0c0-12-10-28-28-52Z" />
+        <path d="M100 140a12 12 0 0 0 12 12" />
+      </svg>
+    );
+  }
   if (theme === "management") {
     if (variant === "leaf") {
       return (

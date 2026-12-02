@@ -5,11 +5,12 @@
 // shape="ribbon" (laço da conscientização) é a versão da oncologia, alternando com o coração.
 // shape="drop" (gota de leite) é a versão do materno-infantil, alternando com o coração.
 // shape="apple" (maçã) é a versão da Terapia Alimentar, alternando com o coração.
+// shape="shield" (escudo com check) é a versão do MBA em Qualidade e Segurança de Alimentos, alternando com a gota.
 // shape="venus" (símbolo feminino) e shape="flower" (flor) são as versões de Saúde da Mulher.
 // shape="chart" (gráfico de barras) e shape="cloche" (cloche de serviço) são as versões de gestão (MBA em UAN).
 // shape="cross" e shape="heart" são as versões de saúde (cruz e coração com batimento) para LPs clínicas.
 
-export default function GlassLeaf({ id, className = "", shape = "leaf" }: { id: string; className?: string; shape?: "leaf" | "cross" | "heart" | "dumbbell" | "bolt" | "drop" | "ribbon" | "venus" | "flower" | "apple" | "chart" | "cloche" }) {
+export default function GlassLeaf({ id, className = "", shape = "leaf" }: { id: string; className?: string; shape?: "leaf" | "cross" | "heart" | "dumbbell" | "bolt" | "drop" | "ribbon" | "venus" | "flower" | "apple" | "chart" | "cloche" | "shield" }) {
   return (
     <svg className={`glass-leaf ${className}`} viewBox="0 0 120 160" aria-hidden="true">
       <defs>
@@ -67,6 +68,18 @@ export default function GlassLeaf({ id, className = "", shape = "leaf" }: { id: 
             strokeWidth="2.5"
           />
           <ellipse cx="34" cy="38" rx="5" ry="13" fill="#fff" opacity=".4" transform="rotate(-24 34 38)" />
+        </>
+      )}
+      {shape === "shield" && (
+        <>
+          <path
+            d="M60 14 104 30v40c0 34-18 62-44 76C34 132 16 104 16 70V30L60 14Z"
+            fill={`url(#${id}-f)`}
+            stroke={`url(#${id}-s)`}
+            strokeWidth="2.5"
+          />
+          <path d="M40 78l14 14 28-30" fill="none" stroke="#fff" strokeOpacity=".85" strokeWidth="7" strokeLinecap="round" strokeLinejoin="round" />
+          <ellipse cx="34" cy="52" rx="5" ry="14" fill="#fff" opacity=".4" transform="rotate(-14 34 52)" />
         </>
       )}
       {shape === "apple" && (
