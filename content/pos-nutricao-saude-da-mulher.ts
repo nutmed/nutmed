@@ -5,7 +5,7 @@ import * as S from "./shared";
 // Emagrecimento e Estética"), lida em 01/12/2026.
 // Curso SÓ presencial 3 em 1 (confirmado pela NutMed em 12/2026): uma única LP, sem versão EAD e sem página de escolha.
 
-const LAB_MULHER = "Aulas práticas de gastronomia no Laboratório de Técnica Dietética";
+const LAB_MULHER = "Aulas práticas no Laboratório de Técnica Dietética";
 
 export const posNutricaoSaudeDaMulher: Course = {
   slug: "pos-nutricao-saude-da-mulher",
@@ -91,7 +91,7 @@ export const posNutricaoSaudeDaMulher: Course = {
     icon: "venus",
     kicker: "Saúde hormonal · emagrecimento · estética",
     title: "Uma pós para cuidar da mulher por inteiro",
-    text: "Do ciclo menstrual à menopausa, do emagrecimento à saúde da pele, a pós une as três áreas que mais chegam ao consultório, com base em evidência e na rotina de quem atende. Na sede da NutMed, com atendimento na Clínica Escola e aulas práticas de gastronomia no Laboratório de Técnica Dietética.",
+    text: "Do ciclo menstrual à menopausa, do emagrecimento à saúde da pele, a pós une as três áreas que mais chegam ao consultório, com base em evidência e na rotina de quem atende. Na sede da NutMed, com atendimento na Clínica Escola e aulas práticas no Laboratório de Técnica Dietética.",
     stat: { value: "460h", label: "em encontros quinzenais" },
   },
   modules: {

@@ -5,7 +5,7 @@ import * as S from "./shared";
 // lida em 01/12/2026. Curso SÓ presencial 3 em 1 (confirmado pela NutMed em 12/2026): uma única LP, sem versão EAD
 // e sem página de escolha.
 
-const LAB_TERAPIA = "Aulas práticas de culinária terapêutica no Laboratório de Técnica Dietética";
+const LAB_TERAPIA = "Aulas práticas no Laboratório de Técnica Dietética";
 
 export const posTerapiaAlimentar: Course = {
   slug: "pos-terapia-alimentar",
@@ -91,7 +91,7 @@ export const posTerapiaAlimentar: Course = {
     icon: "apple",
     kicker: "Seletividade · sensorial · comportamento · cozinha",
     title: "Uma pós para quem quer ajudar a criança a comer melhor",
-    text: "A dificuldade alimentar raramente tem uma causa só. Por isso a pós reúne nutrição, fonoaudiologia, terapia ocupacional e gastronomia para olhar a criança por inteiro, do desenvolvimento ao comportamento da família. Na sede da NutMed, com atendimento na Clínica Escola e aulas práticas de culinária terapêutica no Laboratório de Técnica Dietética.",
+    text: "A dificuldade alimentar raramente tem uma causa só. Por isso a pós reúne nutrição, fonoaudiologia, terapia ocupacional e gastronomia para olhar a criança por inteiro, do desenvolvimento ao comportamento da família. Na sede da NutMed, com atendimento na Clínica Escola e aulas práticas no Laboratório de Técnica Dietética.",
     stat: { value: "460h", label: "em encontros quinzenais" },
   },
   modules: {
