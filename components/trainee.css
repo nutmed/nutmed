@@ -1257,3 +1257,70 @@
     right: calc(-50% + 3px);
   }
 }
+
+/* Hero mais junto (Juliana, 13h16): números colados no texto, lista compacta, foto menor */
+.tr-hero__media {
+  grid-template-columns: minmax(0, 0.82fr) minmax(0, 1fr);
+  gap: 26px;
+}
+.tr-photo {
+  aspect-ratio: 4 / 4.7;
+}
+.tr-facts li {
+  display: grid;
+  grid-template-columns: 66px minmax(0, 1fr);
+  align-items: center;
+  gap: 8px;
+  padding: 11px 0;
+}
+.tr-facts b {
+  font-size: 38px;
+  min-width: 0;
+}
+.tr-facts b i {
+  width: 24px;
+  height: 3px;
+  margin-top: 6px;
+}
+.tr-facts span {
+  font-size: 15px;
+}
+.tr-facts__ic {
+  width: 44px;
+  height: 44px;
+}
+.tr-facts li.tr-facts__sup {
+  padding-top: 14px;
+}
+@media (max-width: 991.98px) {
+  .tr-hero__media {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .tr-photo {
+    aspect-ratio: 4 / 3.2;
+  }
+  .tr-facts b {
+    min-width: 0;
+  }
+}
+.tr-facts li {
+  grid-template-columns: 64px minmax(0, 1fr);
+  gap: 14px;
+}
+.tr-facts b {
+  text-align: right;
+}
+.tr-facts b i {
+  margin-left: auto;
+}
+.tr-facts__ic {
+  justify-self: end;
+}
+.tr-photo {
+  aspect-ratio: 4 / 4.3;
+}
+@media (max-width: 991.98px) {
+  .tr-photo {
+    aspect-ratio: 4 / 3.2;
+  }
+}
