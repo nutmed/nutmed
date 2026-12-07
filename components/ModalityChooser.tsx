@@ -1,13 +1,13 @@
 import Image from "next/image";
-import Link from "next/link";
 import type { CourseChooser } from "@/content/types";
 import { chooserJsonLd } from "@/lib/jsonld";
 import Icon from "./Icon";
 import Botanical from "./Botanical";
+import OtherCourses from "./OtherCourses";
 
 // Página do endereço antigo de cada curso: "Presencial ou EAD?" e um botão para cada LP.
 // Mantém funcionando os links já divulgados (anúncios, WhatsApp) sem cair na modalidade errada.
-// Os parâmetros da URL (utm_*, gclid, fbclid) seguem para a LP escolhida.
+// Os parâmetros do anúncio (utm_*, gclid, fbclid) seguem para a LP escolhida (components/AttributionKeeper.tsx).
 export default function ModalityChooser({ chooser }: { chooser: CourseChooser }) {
   const theme = chooser.theme ?? "herbs";
   return (
@@ -78,9 +78,9 @@ export default function ModalityChooser({ chooser }: { chooser: CourseChooser })
                           </li>
                         ))}
                       </ul>
-                      <Link href={`/${c.slug}`} className="btn-nm btn-nm--accent chooser-btn" data-cta={`escolha-${c.modality}`} data-keep-query>
+                      <a href={`/${c.slug}`} className="btn-nm btn-nm--accent chooser-btn" data-cta={`escolha-${c.modality}`} data-keep-query>
                         {presencial ? "Quero a pós presencial" : "Quero a pós EAD"} <Icon name="arrow" size={18} />
-                      </Link>
+                      </a>
                     </div>
                   </div>
                 );
@@ -88,14 +88,9 @@ export default function ModalityChooser({ chooser }: { chooser: CourseChooser })
             </div>
           </div>
         </section>
+
+        <OtherCourses />
       </main>
-      {/* Leva utm_*, gclid e fbclid do anúncio para a LP escolhida. */}
-      <script
-        dangerouslySetInnerHTML={{
-          __html:
-            "(function(){var q=location.search;if(!q)return;document.querySelectorAll('a[data-keep-query]').forEach(function(a){a.href=a.getAttribute('href').split('?')[0]+q;});})();",
-        }}
-      />
     </>
   );
 }

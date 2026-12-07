@@ -6,6 +6,7 @@ import Botanical from "./Botanical";
 import Reveal from "./Reveal";
 import GlassLeaf from "./GlassLeaf";
 import PhotoCarousel from "./PhotoCarousel";
+import OtherCourses from "./OtherCourses";
 
 // Formato curto de captação: desperta interesse e leva ao formulário.
 // Preço, grade completa, professores e dúvidas ficam com o comercial.
@@ -510,6 +511,8 @@ export default function CourseLanding({ course, campaign, showPending = false }:
             </div>
           </div>
         </section>
+
+        <OtherCourses />
       </main>
 
       <footer className="lp-footer">

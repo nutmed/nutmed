@@ -28,6 +28,12 @@ Antes de subir, confira:
 
 Toda LP usa o favicon oficial do nutmed.com.br (a elipse lilás/violeta com "NutMed"), nunca o quadrado violeta com "N". Ele vem de `app/icon.svg` e `app/apple-icon.png` (180x180, fundo branco), que o Next aplica a todas as rotas. Não crie `favicon.ico`, ícone por LP nem `icons` no `metadata`. Antes de subir, confira que `/icon.svg` mostra a elipse e que o `<head>` da LP tem `link rel="icon"` apontando para ele.
 
+### Home = catálogo das pós (desde 12/2026)
+
+- A raiz (`materiais.nutmed.com.br/`) é o catálogo com todas as pós e MBAs (`components/CatalogHome.tsx`). **Toda LP nova de pós/MBA entra também em `lib/catalog.ts`** (eventos, como o Simpósio, ficam fora).
+- Todas as LPs e páginas de escolha terminam com o botão "Conheça outras pós" (`components/OtherCourses.tsx`), que leva à home.
+- Origem do anúncio: `components/AttributionKeeper.tsx` + `lib/attribution.ts` guardam utm_*, gclid e fbclid no navegador (90 dias) e os repassam nos links com `data-keep-query`; o formulário envia essa origem ao RD e ao `generate_lead` mesmo que a pessoa tenha trocado de página. Links internos entre páginas usam `<a>` (não `<Link>`) para recarregar a página e o GTM registrar a visualização.
+
 ### Outras regras
 
 - Textos em pt-BR, com linguagem neutra de gênero ("nutricionistas").

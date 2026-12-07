@@ -230,3 +230,20 @@ export async function eventOgImage(event: EventPage) {
   );
   return compressOg(image);
 }
+
+// Imagem de compartilhamento da home (catálogo das pós): /og/nutmed-pos-graduacoes.jpg.
+// Mesma foto da capa da home (HERO_IMAGE em components/CatalogHome.tsx), pequena e desfocada.
+export const HOME_OG = {
+  file: "nutmed-pos-graduacoes.jpg",
+  text: {
+    kicker: "Pós-graduação para nutricionistas",
+    title: "Pós-graduações e MBAs",
+    highlight: "em Nutrição",
+    footer: "Presencial 3 em 1 ou EAD · Reconhecida pelo MEC",
+    image: "/img/og/catalogo-og.jpg",
+  } satisfies OgText,
+};
+
+export async function homeOgImage() {
+  return compressOg(await renderOgImage(HOME_OG.text));
+}

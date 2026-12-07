@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { pushDataLayer } from "@/lib/datalayer";
+import { getAttribution } from "@/lib/attribution";
 import Icon from "./Icon";
 
 type Props = {
@@ -15,8 +16,6 @@ type Props = {
   /** Campanha no ar (ex.: black-nutmed-2026); vai para o RD e para o dataLayer. */
   campaign?: string;
 };
-
-const UTM_KEYS = ["utm_source", "utm_medium", "utm_campaign", "utm_term", "utm_content", "gclid", "fbclid"] as const;
 
 function formatPhone(raw: string) {
   const d = raw.replace(/\D/g, "").slice(0, 11);
@@ -43,12 +42,8 @@ export default function LeadForm({ formId, courseSlug, courseName, conversionId,
     setError("");
     setStatus("sending");
 
-    const params = new URLSearchParams(window.location.search);
-    const utms: Record<string, string> = {};
-    UTM_KEYS.forEach((k) => {
-      const v = params.get(k);
-      if (v) utms[k] = v;
-    });
+    // Origem do anúncio: da URL atual ou guardada quando a pessoa entrou por outra página (lib/attribution.ts).
+    const { params: utms, landingPage } = getAttribution();
 
     const body = {
       name: String(data.get("name") || "").trim(),
@@ -63,6 +58,7 @@ export default function LeadForm({ formId, courseSlug, courseName, conversionId,
       campaign,
       pageUrl: window.location.href,
       referrer: document.referrer,
+      landingPage,
       ...utms,
     };
 
@@ -84,6 +80,7 @@ export default function LeadForm({ formId, courseSlug, courseName, conversionId,
         lead_profile: body.profile,
         conversion_identifier: conversionId,
         ...(campaign ? { campaign } : {}),
+        ...(landingPage ? { landing_page: landingPage } : {}),
         ...utms,
       });
       setStatus("done");

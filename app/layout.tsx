@@ -3,6 +3,7 @@ import Script from "next/script";
 import localFont from "next/font/local";
 
 import { SITE_URL } from "@/lib/site";
+import AttributionKeeper from "@/components/AttributionKeeper";
 import "./bootstrap.min.css";
 import "./globals.css";
 
@@ -33,6 +34,8 @@ export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: "NutMed | Cursos de Nutrição",
   description: "Pós-graduação, atualização e preparatórios para nutricionistas.",
+  // Imagem padrão para páginas sem a sua (cada LP define a própria em /og/<slug>.jpg).
+  openGraph: { images: [{ url: "/og/nutmed-pos-graduacoes.jpg", width: 1200, height: 630, type: "image/jpeg" }] },
   applicationName: "NutMed",
   robots: { index: true, follow: true },
   // Evita que o iOS transforme números (CNPJ, datas) em links de telefone.
@@ -63,6 +66,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
           </>
         )}
         {children}
+        <AttributionKeeper />
       </body>
     </html>
   );
