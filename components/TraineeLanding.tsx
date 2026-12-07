@@ -181,26 +181,6 @@ export default function TraineeLanding({ page, showPending = false }: { page: Tr
               <Kicker>Como funciona</Kicker>
               <h2 className="tr-h2">Do treinamento ao consultório, em 6 encontros</h2>
             </div>
-            <ul className="tr-numbers" data-reveal>
-              {page.facts.map((f) => (
-                <li key={f.label}>
-                  <b>
-                    {f.value}
-                    {f.unit && <small>{f.unit}</small>}
-                  </b>
-                  <span>{f.label}</span>
-                </li>
-              ))}
-              <li className="tr-numbers__sup">
-                <span className="tr-numbers__ic" aria-hidden="true">
-                  <Icon name="users" size={22} />
-                </span>
-                <span>
-                  <em>Supervisão</em>
-                  {page.supervisors.join(" e ")}
-                </span>
-              </li>
-            </ul>
             <ol className="tr-steps">
               {page.steps.map((s, i) => (
                 <li key={s.title} data-reveal style={{ transitionDelay: `${i * 0.12}s` }}>
@@ -273,6 +253,26 @@ export default function TraineeLanding({ page, showPending = false }: { page: Tr
                 <div className="tr-split__photo">
                   <Image src={page.featuresImage.src} alt={page.featuresImage.alt} fill sizes="(min-width: 992px) 420px, 90vw" />
                 </div>
+                <ul className="tr-numbers tr-numbers--light">
+                  {page.facts.map((f) => (
+                    <li key={f.label}>
+                      <b>
+                        {f.value}
+                        {f.unit && <small>{f.unit}</small>}
+                      </b>
+                      <span>{f.label}</span>
+                    </li>
+                  ))}
+                  <li className="tr-numbers__sup">
+                    <span className="tr-numbers__ic" aria-hidden="true">
+                      <Icon name="users" size={22} />
+                    </span>
+                    <span>
+                      <em>Supervisão</em>
+                      {page.supervisors.join(" e ")}
+                    </span>
+                  </li>
+                </ul>
               </div>
               <ul className="tr-features">
                 {page.features.map((f, i) => (

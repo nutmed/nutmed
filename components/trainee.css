@@ -1539,3 +1539,55 @@
     height: 84px;
   }
 }
+
+/* Card dos números nos Diferenciais (fundo claro), embaixo da foto */
+.tr-numbers--light {
+  margin: 20px 0 0;
+  max-width: none;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  background: #fff;
+  border: 1px solid rgba(107, 63, 217, 0.1);
+  border-radius: 22px;
+  box-shadow: 0 16px 40px rgba(36, 18, 79, 0.07);
+}
+.tr-numbers--light li {
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+  padding: 16px 18px;
+}
+.tr-numbers--light li + li {
+  border-left-color: var(--tr-line);
+}
+.tr-numbers--light b {
+  color: var(--tr-ink);
+  font-size: 32px;
+}
+.tr-numbers--light span {
+  color: var(--tr-text);
+  font-size: 13.5px;
+}
+.tr-numbers--light li.tr-numbers__sup {
+  grid-column: 1 / -1;
+  flex-direction: row;
+  align-items: center;
+  gap: 12px;
+  border-left: 0;
+  border-top: 1.5px solid var(--tr-line);
+}
+.tr-numbers--light .tr-numbers__ic {
+  background: var(--tr-lilac);
+  color: var(--tr-violet-2);
+}
+.tr-numbers--light em {
+  color: var(--tr-violet-2);
+}
+.tr-numbers--light .tr-numbers__sup span:last-child {
+  color: var(--tr-ink);
+  font-size: 15px;
+}
+.tr-split--open .tr-split__photo {
+  flex: none;
+  aspect-ratio: 16 / 10;
+  min-height: 0;
+}
