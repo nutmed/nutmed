@@ -8,9 +8,10 @@
 // shape="shield" (escudo com check) é a versão do MBA em Qualidade e Segurança de Alimentos, alternando com a gota.
 // shape="venus" (símbolo feminino) e shape="flower" (flor) são as versões de Saúde da Mulher.
 // shape="chart" (gráfico de barras) e shape="cloche" (cloche de serviço) são as versões de gestão (MBA em UAN).
+// shape="star" (estrela, como nos selos das artes da mentoria) e shape="bubble" (balão de conversa) são as versões da Mentoria NutMed.
 // shape="cross" e shape="heart" são as versões de saúde (cruz e coração com batimento) para LPs clínicas.
 
-export default function GlassLeaf({ id, className = "", shape = "leaf" }: { id: string; className?: string; shape?: "leaf" | "cross" | "heart" | "dumbbell" | "bolt" | "drop" | "ribbon" | "venus" | "flower" | "apple" | "chart" | "cloche" | "shield" }) {
+export default function GlassLeaf({ id, className = "", shape = "leaf" }: { id: string; className?: string; shape?: "leaf" | "cross" | "heart" | "dumbbell" | "bolt" | "drop" | "ribbon" | "venus" | "flower" | "apple" | "chart" | "cloche" | "shield" | "star" | "bubble" }) {
   return (
     <svg className={`glass-leaf ${className}`} viewBox="0 0 120 160" aria-hidden="true">
       <defs>
@@ -102,6 +103,34 @@ export default function GlassLeaf({ id, className = "", shape = "leaf" }: { id: 
           ))}
           <circle cx="60" cy="84" r="14" fill="#fff" opacity=".55" />
           <ellipse cx="50" cy="40" rx="4" ry="11" fill="#fff" opacity=".4" transform="rotate(-10 50 40)" />
+        </>
+      )}
+      {shape === "star" && (
+        <>
+          <path
+            d="M60 10l15 34 37 4-28 25 8 37-32-19-32 19 8-37L8 48l37-4Z"
+            fill={`url(#${id}-f)`}
+            stroke={`url(#${id}-s)`}
+            strokeWidth="2.5"
+            strokeLinejoin="round"
+            transform="translate(0 16)"
+          />
+          <ellipse cx="44" cy="62" rx="5" ry="13" fill="#fff" opacity=".4" transform="rotate(30 44 62)" />
+        </>
+      )}
+      {shape === "bubble" && (
+        <>
+          <path
+            d="M24 30h72a18 18 0 0 1 18 18v46a18 18 0 0 1-18 18H58l-26 26v-26h-8A18 18 0 0 1 6 94V48a18 18 0 0 1 18-18Z"
+            fill={`url(#${id}-f)`}
+            stroke={`url(#${id}-s)`}
+            strokeWidth="2.5"
+            strokeLinejoin="round"
+          />
+          <circle cx="36" cy="71" r="6" fill="#fff" opacity=".7" />
+          <circle cx="60" cy="71" r="6" fill="#fff" opacity=".7" />
+          <circle cx="84" cy="71" r="6" fill="#fff" opacity=".7" />
+          <ellipse cx="26" cy="50" rx="5" ry="10" fill="#fff" opacity=".4" transform="rotate(-30 26 50)" />
         </>
       )}
       {shape === "chart" && (

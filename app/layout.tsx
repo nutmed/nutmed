@@ -28,6 +28,17 @@ const openSans = localFont({
   fallback: ["Arial", "sans-serif"],
 });
 
+// Lettering fino da Mentoria NutMed (mesmo desenho das artes e vídeos da mentoria). Só o título da LP da mentoria usa.
+const italiana = localFont({
+  src: "./fonts/italiana-regular.ttf",
+  weight: "400",
+  style: "normal",
+  variable: "--font-lettering",
+  display: "swap",
+  preload: false,
+  fallback: ["Georgia", "serif"],
+});
+
 const GTM_ID = process.env.NEXT_PUBLIC_GTM_ID;
 
 export const metadata: Metadata = {
@@ -48,7 +59,7 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="pt-BR" className={`${montserrat.variable} ${openSans.variable}`}>
+    <html lang="pt-BR" className={`${montserrat.variable} ${openSans.variable} ${italiana.variable}`}>
       <body>
         {GTM_ID && (
           <>

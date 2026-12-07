@@ -42,7 +42,7 @@ function Card({ item }: { item: CatalogItem }) {
             ))
           ) : (
             <a href={item.href} className="btn-nm btn-nm--sm btn-nm--accent" data-cta={`catalogo-${item.key}`} data-keep-query>
-              Conhecer {item.group === "mba" ? "o MBA" : item.group === "pratica" ? "o projeto" : "a pós"} <Icon name="arrow" size={16} />
+              {item.cta ?? `Conhecer ${item.group === "mba" ? "o MBA" : item.group === "pratica" ? "o projeto" : "a pós"}`} <Icon name="arrow" size={16} />
             </a>
           )}
         </div>
@@ -53,6 +53,7 @@ function Card({ item }: { item: CatalogItem }) {
 
 const EXTRA_GROUPS: { group: CatalogItem["group"]; id: string; kicker: string; title: string }[] = [
   { group: "pratica", id: "pratica", kicker: "Prática supervisionada", title: "Atendimento com pacientes reais" },
+  { group: "mentoria", id: "mentoria", kicker: "Mentoria", title: "Do diploma à carreira clínica" },
 ];
 
 export default function CatalogHome() {

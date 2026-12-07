@@ -151,7 +151,70 @@ async function compressOg(image: ImageResponse) {
 }
 
 export async function courseOgImage(course: Course) {
+  if (course.program === "mentoria") return mentoriaOgImage(course);
   return compressOg(await renderOgImage(ogTextFromCourse(course)));
+}
+
+// Imagem de compartilhamento da Mentoria NutMed: azul-índigo da identidade da mentoria, com a foto do hero suave ao fundo e o lettering
+// "Mentoria" em Italiana ciano (identidade das artes da mentoria), pílula com o subtítulo e o rodapé. Tudo no quadrado central.
+async function mentoriaOgImage(course: Course) {
+  const t = ogTextFromCourse(course);
+  const logo = await dataUri("/img/nutmed-logo-light.svg", "image/svg+xml");
+  const photo = t.image ? await dataUri(t.image, "image/jpeg") : null;
+  const lettering = await readFile(join(process.cwd(), "lib", "og-fonts", "italiana-regular.ttf"));
+  const full = { position: "absolute", top: 0, left: 0, width: "100%", height: "100%", display: "flex" } as const;
+  const image = new ImageResponse(
+    (
+      <div
+        style={{
+          width: "100%",
+          height: "100%",
+          display: "flex",
+          alignItems: "center",
+          justifyContent: "center",
+          position: "relative",
+          background: "linear-gradient(160deg, #2c48a6 0%, #1f2f7a 45%, #121d52 100%)",
+          color: "#fff",
+          fontFamily: "Montserrat",
+        }}
+      >
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        {photo && <img src={photo} width={OG_SIZE.width} height={OG_SIZE.height} alt="" style={{ ...full, objectFit: "cover" }} />}
+        <div style={{ ...full, background: "linear-gradient(160deg, rgba(44, 72, 166, 0.72) 0%, rgba(31, 47, 122, 0.8) 45%, rgba(18, 29, 82, 0.88) 100%)" }} />
+        <div style={{ ...full, background: "radial-gradient(ellipse 38% 55% at 50% 46%, rgba(92,225,230,0.16) 0%, rgba(92,225,230,0) 100%)" }} />
+        <div style={{ display: "flex", flexDirection: "column", alignItems: "center", textAlign: "center", width: 620 }}>
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src={logo} width={104} height={66} alt="" />
+          <div style={{ display: "flex", fontFamily: "Italiana", fontSize: 150, lineHeight: 1, color: "#5ce1e6", marginTop: 18 }}>{t.title}</div>
+          <div
+            style={{
+              display: "flex",
+              marginTop: 14,
+              padding: "10px 26px",
+              border: "2px solid #5ce1e6",
+              borderRadius: 999,
+              fontSize: 22,
+              fontWeight: 700,
+              letterSpacing: 3,
+              textTransform: "uppercase",
+            }}
+          >
+            {t.highlight}
+          </div>
+          <div style={{ display: "flex", fontSize: 20, fontWeight: 300, opacity: 0.92, marginTop: 26 }}>{t.footer}</div>
+        </div>
+      </div>
+    ),
+    {
+      ...OG_SIZE,
+      fonts: [
+        { name: "Italiana", data: lettering, weight: 400, style: "normal" },
+        { name: "Montserrat", data: await ogFont(300), weight: 300, style: "normal" },
+        { name: "Montserrat", data: await ogFont(700), weight: 700, style: "normal" },
+      ],
+    },
+  );
+  return compressOg(image);
 }
 
 export async function chooserOgImage(chooser: CourseChooser) {

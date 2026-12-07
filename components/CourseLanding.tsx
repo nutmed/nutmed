@@ -65,12 +65,17 @@ export default function CourseLanding({ course, campaign, showPending = false }:
   const feeding = theme === "feeding";
   const management = theme === "management";
   const quality = theme === "quality";
+  const mentoring = theme === "mentoring";
   const mba = course.program === "mba";
+  // Mentoria NutMed: não é pós (sem MEC); título com o lettering fino em ciano das artes da mentoria.
+  const mentoria = course.program === "mentoria";
+  const programLabel = mentoria ? "Mentoria NutMed" : "Pós-graduação";
+  const offerName = mentoria ? "da mentoria" : mba ? "do MBA" : "da pós";
   const glass = (i: number) =>
-    clinical ? (i % 2 ? "heart" : "cross") : sport ? (i % 2 ? "bolt" : "dumbbell") : maternal ? (i % 2 ? "drop" : "heart") : onco ? (i % 2 ? "heart" : "ribbon") : woman ? (i % 2 ? "flower" : "venus") : feeding ? (i % 2 ? "heart" : "apple") : management ? (i % 2 ? "cloche" : "chart") : quality ? (i % 2 ? "drop" : "shield") : "leaf";
+    clinical ? (i % 2 ? "heart" : "cross") : sport ? (i % 2 ? "bolt" : "dumbbell") : maternal ? (i % 2 ? "drop" : "heart") : onco ? (i % 2 ? "heart" : "ribbon") : woman ? (i % 2 ? "flower" : "venus") : feeding ? (i % 2 ? "heart" : "apple") : management ? (i % 2 ? "cloche" : "chart") : quality ? (i % 2 ? "drop" : "shield") : mentoring ? (i % 2 ? "bubble" : "star") : "leaf";
 
   return (
-    <>
+    <div className={mentoria ? "lp-mentoria id-mentoria" : undefined} style={{ display: "contents" }}>
       <Reveal />
       {campaign && (
         <div className="offer-bar">
@@ -101,9 +106,12 @@ export default function CourseLanding({ course, campaign, showPending = false }:
             <div className="row align-items-center g-4 g-lg-5">
               <div className="col-lg-7">
                 <p className="cobrand rise">NutMed</p>
-                <p className="hero-kicker rise" style={{ animationDelay: ".05s" }}>
-                  Pós-graduação
-                </p>
+                {/* Na mentoria o título já diz tudo (pedido da Juliana, 07/12/2026): sem o "Mentoria NutMed" acima. */}
+                {!mentoria && (
+                  <p className="hero-kicker rise" style={{ animationDelay: ".05s" }}>
+                    {programLabel}
+                  </p>
+                )}
                 <p className="hero-modality">
                   {(course.hero.modality?.before ?? "Modalidade") + " "}
                   <b>{course.hero.modality?.strong ?? "3"}</b>
@@ -114,7 +122,7 @@ export default function CourseLanding({ course, campaign, showPending = false }:
                 <div className="glass-card hero-card">
                   <div className="glass-card__text">
                     <h1>
-                      {course.hero.title} <span>{course.hero.highlight}</span>
+                      {mentoria ? <em className="lettering">{course.hero.title}</em> : course.hero.title} <span>{course.hero.highlight}</span>
                     </h1>
                   </div>
                   {course.hero.image && (
@@ -144,6 +152,8 @@ export default function CourseLanding({ course, campaign, showPending = false }:
                   ))}
                 </ul>
 
+                {/* Na mentoria os chips já dizem o formato (pedido da Juliana, 07/12/2026): sem a barra de modalidades. */}
+                {!mentoria && (
                 <div className="hero-badges">
                   <div className="hero-modes">
                     {course.modes.map((m) => (
@@ -158,6 +168,7 @@ export default function CourseLanding({ course, campaign, showPending = false }:
                     ))}
                   </div>
                 </div>
+                )}
               </div>
               <div className="col-lg-5 rise" style={{ animationDelay: ".3s" }}>
                 {campaign && (
@@ -175,7 +186,7 @@ export default function CourseLanding({ course, campaign, showPending = false }:
                   {...formProps}
                   formId="form-hero"
                   title="Garanta sua vaga"
-                  subtitle="Deixe seus dados e a equipe NutMed fala com você pelo WhatsApp com a grade completa, os valores e as condições."
+                  subtitle={`Deixe seus dados e a equipe NutMed fala com você pelo WhatsApp com ${mentoria ? "os encontros" : "a grade completa"}, os valores e as condições.`}
                 />
               </div>
             </div>
@@ -204,7 +215,7 @@ export default function CourseLanding({ course, campaign, showPending = false }:
                   {course.topics!.map((t) => (
                     <span key={t} className="marquee__item">
                       {t}
-                      <Icon name={clinical ? "pulse" : sport ? "bolt" : maternal ? "heart" : onco ? "ribbon" : woman ? "venus" : feeding ? "apple" : management ? "chart" : quality ? "shield" : "leaf"} size={18} />
+                      <Icon name={clinical ? "pulse" : sport ? "bolt" : maternal ? "heart" : onco ? "ribbon" : woman ? "venus" : feeding ? "apple" : management ? "chart" : quality ? "shield" : mentoring ? "star" : "leaf"} size={18} />
                     </span>
                   ))}
                 </span>
@@ -285,7 +296,7 @@ export default function CourseLanding({ course, campaign, showPending = false }:
             <div className="container position-relative">
               <div className="row g-4 g-lg-5 align-items-center">
                 <div className="col-lg-5">
-                  <div className="clinic-media" data-reveal>
+                  <div className={`clinic-media${course.clinic.vertical ? " clinic-media--vertical" : ""}`} data-reveal>
                     {course.clinic.video ? (
                       <>
                         <video
@@ -296,7 +307,7 @@ export default function CourseLanding({ course, campaign, showPending = false }:
                           playsInline
                           preload="none"
                           aria-label={course.clinic.imageAlt}
-                          data-cta="video-clinica"
+                          data-cta={mentoria ? "video-mentora" : "video-clinica"}
                         />
                         {course.clinic.videoMobile && (
                           <video
@@ -318,7 +329,7 @@ export default function CourseLanding({ course, campaign, showPending = false }:
                 </div>
                 <div className="col-lg-7">
                   <div data-reveal className="section-title section-title--light">
-                    <span className="kicker">Clínica Escola NutMed</span>
+                    <span className="kicker">{course.clinic.kicker ?? "Clínica Escola NutMed"}</span>
                     <h2>{course.clinic.title}</h2>
                     <span className="title-underline" aria-hidden="true" />
                   </div>
@@ -479,7 +490,8 @@ export default function CourseLanding({ course, campaign, showPending = false }:
                   <div className="glass-circle">
                     <span className="glass-circle__pill">{course.cta?.pill ?? "Pós-graduação"}</span>
                     <h2>
-                      {course.cta?.title ?? course.hero.title} <em>{course.cta?.highlight ?? course.hero.highlight}</em>
+                      {mentoria ? <span className="lettering">{course.cta?.title ?? course.hero.title}</span> : course.cta?.title ?? course.hero.title}{" "}
+                      <em>{course.cta?.highlight ?? course.hero.highlight}</em>
                     </h2>
                     <span className="glass-circle__date">
                       {course.startLabel ? (
@@ -487,7 +499,7 @@ export default function CourseLanding({ course, campaign, showPending = false }:
                           <i>Início:</i> {course.startLabel}
                         </>
                       ) : (
-                        mba ? "Reconhecido pelo MEC" : "Reconhecida pelo MEC"
+                        mentoria ? "Certificado de 30h" : mba ? "Reconhecido pelo MEC" : "Reconhecida pelo MEC"
                       )}
                     </span>
                     <strong className="glass-circle__limit">Vagas limitadas!</strong>
@@ -505,7 +517,7 @@ export default function CourseLanding({ course, campaign, showPending = false }:
                   {...formProps}
                   formId="form-final"
                   title="Quero falar com a NutMed"
-                  subtitle={campaign?.formNote ?? `Receba a grade completa, os valores e as condições ${mba ? "do MBA" : "da pós"}.`}
+                  subtitle={campaign?.formNote ?? `Receba ${mentoria ? "os detalhes dos encontros" : "a grade completa"}, os valores e as condições ${offerName}.`}
                 />
               </div>
             </div>
@@ -544,6 +556,6 @@ export default function CourseLanding({ course, campaign, showPending = false }:
           </div>
         </div>
       </footer>
-    </>
+    </div>
   );
 }

@@ -74,6 +74,10 @@ export type Course = {
    * Com `video` (MP4 em /public), mostra o vídeo com `image` de capa; sem ele, só a foto.
    */
   clinic?: {
+    /** Selo acima do título. Padrão: "Clínica Escola NutMed". */
+    kicker?: string;
+    /** Vídeo em pé (9:16) também no computador, sem recorte quadrado. */
+    vertical?: boolean;
     title: string;
     text: string;
     bullets: string[];
@@ -100,10 +104,14 @@ export type Course = {
    * "onco": laço da conscientização, mãos acolhendo um coração e hélice de DNA em traço fino, laço e coração de vidro.
    * "quality": lupa sobre uma gota, placa de Petri e tubo de ensaio em traço fino, escudo com check e gota de vidro.
    * "management": prancheta com checklist, cloche de serviço e termômetro de alimentos em traço fino, gráfico de barras e cloche de vidro.
+   * "mentoring": bússola, balão de conversa e caderno com o plano de carreira em traço fino, estrela e balão de vidro.
    */
-  theme?: "herbs" | "clinical" | "sport" | "maternal" | "onco" | "woman" | "feeding" | "management" | "quality";
-  /** "mba": textos no masculino ("Reconhecido pelo MEC", "condições do MBA"). Padrão: pós-graduação. */
-  program?: "mba";
+  theme?: "herbs" | "clinical" | "sport" | "maternal" | "onco" | "woman" | "feeding" | "management" | "quality" | "mentoring";
+  /**
+   * "mba": textos no masculino ("Reconhecido pelo MEC", "condições do MBA"). Padrão: pós-graduação.
+   * "mentoria": Mentoria NutMed (não é pós: sem MEC, título com o lettering fino em ciano das artes da mentoria).
+   */
+  program?: "mba" | "mentoria";
   /** Data de início para o selo de vidro do CTA final, ex.: "13 de março" */
   startLabel?: string;
   /** Foto de fundo (desfocada) do CTA final */
@@ -133,6 +141,8 @@ export type Course = {
   featuresTitle?: string;
   /** Mostra todos os diferenciais como cards iguais lado a lado (4 em linha no desktop). */
   featuresGrid?: boolean;
+  // Mentoria: a jornada encontro a encontro (escada do diploma à carreira clínica).
+  journey?: { title: string; text: string; place?: string }[];
   /** Círculo de vidro do CTA final: tipo de pós e nome curto do curso. */
   cta?: { pill: string; title: string; highlight: string };
   hero: {

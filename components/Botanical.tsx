@@ -17,9 +17,45 @@
 // Com theme="quality" (MBA em Gestão da Qualidade e Segurança de Alimentos): sprig → lupa sobre uma gota (análise),
 // leaf → placa de Petri com colônias (microbiologia), rosemary → tubo de ensaio na estante.
 
-type Props = { className?: string; variant?: "sprig" | "leaf" | "rosemary"; theme?: "herbs" | "clinical" | "sport" | "maternal" | "onco" | "woman" | "feeding" | "management" | "quality" };
+// Com theme="mentoring" (Mentoria NutMed: do diploma à carreira clínica): sprig → bússola (direção de carreira),
+// leaf → balões de conversa (mentora por perto), rosemary → caderno espiral com o plano de carreira.
+
+type Props = { className?: string; variant?: "sprig" | "leaf" | "rosemary"; theme?: "herbs" | "clinical" | "sport" | "maternal" | "onco" | "woman" | "feeding" | "management" | "quality" | "mentoring" };
 
 export default function Botanical({ className = "", variant = "sprig", theme = "herbs" }: Props) {
+  if (theme === "mentoring") {
+    if (variant === "leaf") {
+      return (
+        <svg className={`botanical ${className}`} viewBox="0 0 200 260" fill="none" aria-hidden="true">
+          <path d="M28 60h104a16 16 0 0 1 16 16v52a16 16 0 0 1-16 16H74l-26 24v-24H28a16 16 0 0 1-16-16V76a16 16 0 0 1 16-16Z" />
+          <path d="M44 92h72M44 112h48" />
+          <path d="M160 132h14a14 14 0 0 1 14 14v40a14 14 0 0 1-14 14h-10v20l-22-20h-40a14 14 0 0 1-14-14v-22" />
+          <path d="M150 162l5 10 11 2-8 8 2 11-10-5-10 5 2-11-8-8 11-2Z" />
+        </svg>
+      );
+    }
+    if (variant === "rosemary") {
+      return (
+        <svg className={`botanical ${className}`} viewBox="0 0 120 320" fill="none" aria-hidden="true">
+          <rect x="22" y="40" width="82" height="250" rx="12" />
+          <path d="M14 70h16M14 110h16M14 150h16M14 190h16M14 230h16M14 270h16" />
+          <path d="M44 84l7 7 12-14M70 86h22M44 134l7 7 12-14M70 136h22M44 184l7 7 12-14M70 186h18" />
+          <path d="M46 236h44M46 256h30" />
+        </svg>
+      );
+    }
+    return (
+      <svg className={`botanical ${className}`} viewBox="0 0 260 340" fill="none" aria-hidden="true">
+        <circle cx="130" cy="170" r="104" />
+        <circle cx="130" cy="170" r="90" />
+        <path d="M130 66v16M130 258v16M26 170h16M218 170h16" />
+        <path d="M130 170l30-62-30 14-30-14Z" />
+        <path d="M130 170l-30 62 30-14 30 14Z" />
+        <circle cx="130" cy="170" r="8" />
+        <path d="M130 52V30M118 30h24" />
+      </svg>
+    );
+  }
   if (theme === "quality") {
     if (variant === "leaf") {
       return (

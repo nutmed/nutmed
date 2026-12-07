@@ -9,6 +9,7 @@ import * as terapia from "@/content/pos-terapia-alimentar";
 import * as mbaUan from "@/content/mba-gestao-de-uan";
 import * as mbaQualidade from "@/content/mba-gestao-da-qualidade";
 import { projetoTrainee } from "@/content/projeto-trainee";
+import * as mentoria from "@/content/mentoria-nutricionistas";
 
 // Catálogo da home (materiais.nutmed.com.br/): um card por curso que já tem LP.
 // Cursos com presencial e EAD levam para a página de escolha e mostram um botão para cada LP.
@@ -16,7 +17,7 @@ import { projetoTrainee } from "@/content/projeto-trainee";
 export type CatalogItem = {
   key: string;
   /** "pos" e "mba" ficam na grade principal; os outros grupos ganham seção própria na home (CatalogHome). */
-  group: "pos" | "mba" | "pratica";
+  group: "pos" | "mba" | "pratica" | "mentoria";
   title: string;
   highlight: string;
   blurb: string;
@@ -25,6 +26,8 @@ export type CatalogItem = {
   /** Link principal do card (página de escolha ou a única LP). */
   href: string;
   options: { label: string; href: string; modality: "presencial" | "ead" }[];
+  /** Texto do botão quando o card tem uma só LP. Padrão: "Conhecer a pós" / "Conhecer o MBA". */
+  cta?: string;
 };
 
 const label = (c: Course) => (c.modality === "presencial" ? "Presencial 3 em 1" : "EAD");
@@ -117,5 +120,17 @@ export const catalog: CatalogItem[] = [
     imageAlt: projetoTrainee.hero.imageAlt,
     href: `/${projetoTrainee.slug}`,
     options: [{ label: "Presencial", href: `/${projetoTrainee.slug}`, modality: "presencial" }],
+  },
+  // Mentoria NutMed: seção própria na home (CatalogHome EXTRA_GROUPS).
+  {
+    ...fromCourse(
+      "mentoria",
+      mentoria.mentoriaNutricionistas,
+      "Dois meses de encontros ao vivo com a mentora, casos clínicos e um plano de carreira para começar a atender com segurança.",
+      { title: "Mentoria NutMed", highlight: "do diploma à carreira clínica" },
+    ),
+    group: "mentoria",
+    options: [{ label: "Online ao vivo", href: `/${mentoria.mentoriaNutricionistas.slug}`, modality: "ead" }],
+    cta: "Conhecer a mentoria",
   },
 ];

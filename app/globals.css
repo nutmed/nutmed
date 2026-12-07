@@ -3978,3 +3978,201 @@ a {
 .catalog--extra {
   padding-top: 0;
 }
+
+/* ---------- Mentoria NutMed: lettering fino em ciano (fonte Italiana), como nas artes e vídeos da mentoria ---------- */
+.lp-mentoria {
+  --nm-cyan: #5ce1e6;
+}
+.lp-mentoria .lettering {
+  display: block;
+  font-family: var(--font-lettering), Georgia, serif;
+  font-style: normal;
+  font-weight: 400;
+  color: var(--nm-cyan);
+  line-height: 0.95;
+  letter-spacing: 0.01em;
+  text-shadow: 0 0 24px rgba(92, 225, 230, 0.35);
+}
+.lp-mentoria .hero-card h1 .lettering {
+  font-size: clamp(54px, 6.4vw, 80px);
+  margin-bottom: 8px;
+}
+.lp-mentoria .hero-card h1 > span {
+  color: #fff;
+  font-weight: 600;
+  font-size: clamp(18px, 1.9vw, 22px);
+  letter-spacing: 0.02em;
+}
+.lp-mentoria .glass-circle h2 .lettering {
+  font-size: 1.9em;
+  margin-bottom: 4px;
+}
+.lp-mentoria .marquee__item svg {
+  color: var(--nm-cyan);
+}
+/* Vídeo da mentora: em pé (9:16) também no computador. */
+.clinic-media.clinic-media--vertical {
+  aspect-ratio: 9 / 16;
+  max-width: 360px;
+  margin: 0 auto;
+}
+@media (max-width: 767px) {
+  .lp-mentoria .hero-card h1 .lettering {
+    font-size: 46px;
+  }
+  .lp-mentoria .hero-card h1 > span {
+    font-size: 16px;
+  }
+  .clinic-media.clinic-media--vertical {
+    max-width: 320px;
+  }
+}
+
+/* ---------- Identidade da Mentoria (Juliana, 07/12/2026): remete às artes da mentoria, mudando um pouco ----------
+   Azul-índigo profundo (nada de preto) com brilhos ciano e linhas de luz subindo, como o gráfico de crescimento
+   das artes. Botões laranja e formulários brancos continuam iguais às outras LPs. */
+.id-mentoria {
+  --mt-deep: #121d52;
+  --mt-indigo: #1f2f7a;
+  --mt-blue: #2c48a6;
+  --mt-cyan: #5ce1e6;
+}
+.id-mentoria .lp-header {
+  background: rgba(16, 26, 74, 0.92);
+}
+.id-mentoria .lp-footer {
+  background: #0f1844;
+}
+.id-mentoria .hero,
+.id-mentoria .post-bg,
+.id-mentoria .cta-final {
+  background:
+    radial-gradient(34% 40% at 92% 18%, rgba(92, 225, 230, 0.3) 0%, rgba(92, 225, 230, 0) 100%),
+    radial-gradient(40% 46% at 4% 96%, rgba(92, 225, 230, 0.2) 0%, rgba(92, 225, 230, 0) 100%),
+    radial-gradient(60% 50% at 0% 0%, #4a64c4 0%, rgba(74, 100, 196, 0) 70%),
+    linear-gradient(165deg, var(--mt-blue) 0%, var(--mt-indigo) 45%, var(--mt-deep) 100%);
+}
+.id-mentoria .post-bg {
+  background:
+    radial-gradient(30% 36% at 6% 10%, rgba(92, 225, 230, 0.26) 0%, rgba(92, 225, 230, 0) 100%),
+    radial-gradient(55% 50% at 100% 0%, #3d58b8 0%, rgba(61, 88, 184, 0) 70%),
+    linear-gradient(195deg, var(--mt-blue) 0%, var(--mt-indigo) 45%, var(--mt-deep) 100%);
+}
+/* Linhas de luz subindo (alturas crescentes), no canto do topo e do CTA final */
+.id-mentoria .hero::before,
+.id-mentoria .cta-final::before {
+  content: "";
+  position: absolute;
+  right: 3%;
+  bottom: 0;
+  width: min(440px, 46vw);
+  height: 78%;
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.85;
+  background:
+    linear-gradient(0deg, rgba(92, 225, 230, 0.7), rgba(92, 225, 230, 0)) 4% 100% / 2px 30% no-repeat,
+    linear-gradient(0deg, rgba(92, 225, 230, 0.7), rgba(92, 225, 230, 0)) 22% 100% / 2px 44% no-repeat,
+    linear-gradient(0deg, rgba(92, 225, 230, 0.75), rgba(92, 225, 230, 0)) 40% 100% / 2px 58% no-repeat,
+    linear-gradient(0deg, rgba(92, 225, 230, 0.8), rgba(92, 225, 230, 0)) 58% 100% / 2px 72% no-repeat,
+    linear-gradient(0deg, rgba(92, 225, 230, 0.85), rgba(92, 225, 230, 0)) 76% 100% / 2px 86% no-repeat,
+    linear-gradient(0deg, rgba(92, 225, 230, 0.9), rgba(92, 225, 230, 0)) 94% 100% / 2px 100% no-repeat;
+  filter: drop-shadow(0 0 6px rgba(92, 225, 230, 0.8));
+}
+.id-mentoria .cta-final::before {
+  right: auto;
+  left: 2%;
+  height: 60%;
+  opacity: 0.6;
+}
+.id-mentoria .hero > .container,
+.id-mentoria .cta-final > .container {
+  z-index: 1;
+}
+/* Vidro azul com o brilho ciano */
+.id-mentoria .glass-card {
+  background: linear-gradient(135deg, rgba(92, 225, 230, 0.16), rgba(255, 255, 255, 0.06));
+  border-color: rgba(92, 225, 230, 0.35);
+}
+.id-mentoria .glass-circle {
+  background:
+    radial-gradient(80% 70% at 30% 18%, rgba(255, 255, 255, 0.22) 0%, rgba(255, 255, 255, 0) 60%),
+    radial-gradient(60% 60% at 0% 45%, rgba(92, 225, 230, 0.45) 0%, rgba(92, 225, 230, 0) 70%),
+    linear-gradient(160deg, #3552b8 0%, #22348a 60%, #172463 100%);
+}
+.id-mentoria .glass-stage::before {
+  background: linear-gradient(180deg, #4f7ad8 0%, #2d47a6 45%, rgba(34, 52, 138, 0.55) 100%);
+}
+.id-mentoria .cta-photo::after {
+  background: linear-gradient(120deg, rgba(18, 29, 82, 0.8) 0%, rgba(31, 47, 122, 0.6) 60%, rgba(44, 72, 166, 0.55) 100%);
+}
+.id-mentoria .tape {
+  background: linear-gradient(90deg, #1f2f7a, #2c48a6 50%, #1f2f7a);
+  border-color: rgba(92, 225, 230, 0.55);
+}
+.id-mentoria .tape--2 {
+  background: linear-gradient(90deg, #172463, #1f2f7a);
+}
+/* Selo giratório: ciano com texto azul-escuro (como a estrela dos selos das artes) */
+.id-mentoria .practice-badge .practice-badge__shape {
+  fill: var(--mt-cyan);
+  filter: drop-shadow(0 10px 20px rgba(10, 60, 90, 0.45));
+}
+.id-mentoria .practice-badge__ring text,
+.id-mentoria .practice-badge__center {
+  fill: var(--mt-deep);
+  color: var(--mt-deep);
+}
+.id-mentoria .practice-badge__inner {
+  fill: none;
+  stroke: rgba(18, 29, 82, 0.35);
+}
+/* Faixas de título em azul nas seções claras */
+.id-mentoria .section-title .kicker {
+  background: linear-gradient(90deg, var(--mt-indigo) 0%, #2f6fb0 45%, rgba(92, 225, 230, 0) 100%);
+}
+.id-mentoria .section-title.text-center .kicker {
+  background: linear-gradient(90deg, rgba(31, 47, 122, 0) 0%, var(--mt-indigo) 22%, var(--mt-indigo) 78%, rgba(31, 47, 122, 0) 100%);
+}
+.id-mentoria .section-title--light .kicker,
+.id-mentoria .section-title--light.text-center .kicker {
+  background: linear-gradient(90deg, rgba(92, 225, 230, 0) 0%, rgba(92, 225, 230, 0.28) 22%, rgba(92, 225, 230, 0.28) 78%, rgba(92, 225, 230, 0) 100%);
+}
+.id-mentoria .section-title--light:not(.text-center) .kicker {
+  background: linear-gradient(90deg, rgba(92, 225, 230, 0.32) 0%, rgba(92, 225, 230, 0.12) 55%, rgba(92, 225, 230, 0) 100%);
+}
+.id-mentoria .section-title h2 {
+  color: var(--mt-deep);
+}
+.id-mentoria .section-title--light h2 {
+  color: #fff;
+}
+/* Enfeites de vidro (estrela e balão) puxados para o azul-ciano */
+.id-mentoria .glass-leaf {
+  filter: hue-rotate(-40deg) saturate(1.1);
+}
+.id-mentoria .feature-icon,
+.id-mentoria .axis-icon {
+  color: var(--mt-indigo);
+}
+.id-mentoria .post-bg .feature-icon {
+  color: var(--mt-cyan);
+}
+.id-mentoria .marquee__item {
+  color: var(--mt-blue);
+}
+@media (max-width: 767px) {
+  /* No celular o selo cobriria o título do card e os enfeites de vidro, os títulos das seções. */
+  .id-mentoria .hero-card-wrap .practice-badge,
+  .id-mentoria .glass-leaf {
+    display: none;
+  }
+  .id-mentoria .hero-card-wrap--badge-bottom {
+    margin-bottom: 18px;
+  }
+}
+.lp-mentoria .hero-chips {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  max-width: 640px;
+}

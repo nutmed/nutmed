@@ -8,6 +8,7 @@ import * as mulher from "@/content/pos-nutricao-saude-da-mulher";
 import * as terapia from "@/content/pos-terapia-alimentar";
 import * as mbaUan from "@/content/mba-gestao-de-uan";
 import * as mbaQualidade from "@/content/mba-gestao-da-qualidade";
+import * as mentoria from "@/content/mentoria-nutricionistas";
 import { simposioMaternoInfantil } from "@/content/simposio-materno-infantil";
 import { projetoTrainee, type TraineePage } from "@/content/projeto-trainee";
 
@@ -33,6 +34,8 @@ export const courses: Course[] = [
   mbaUan.mbaGestaoDeUan,
   // MBA em Gestão da Qualidade e Segurança de Alimentos: só EAD, uma única LP.
   mbaQualidade.mbaGestaoDaQualidade,
+  // Mentoria NutMed: do diploma à carreira clínica (não é pós; online ao vivo + encontro final presencial).
+  mentoria.mentoriaNutricionistas,
 ];
 
 export const choosers: CourseChooser[] = [
