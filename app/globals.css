@@ -3931,3 +3931,20 @@ a {
 .catalog-hero .catalog-hero__proof {
   margin-top: 22px;
 }
+/* Home: título sem foto (catálogo neutro, nenhum curso em destaque). */
+.catalog-hero__title {
+  color: #fff;
+  font-family: var(--font-body), sans-serif;
+  font-weight: 600;
+  font-size: clamp(28px, 3.4vw, 42px);
+  line-height: 1.2;
+  margin: 22px auto 0;
+  text-wrap: balance;
+}
+.catalog-hero__title span {
+  display: block;
+  font-weight: 400;
+  font-size: 0.62em;
+  margin-top: 8px;
+  color: rgba(255, 255, 255, 0.82);
+}

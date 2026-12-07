@@ -3,7 +3,6 @@ import { catalog, type CatalogItem } from "@/lib/catalog";
 import Icon from "./Icon";
 import Botanical from "./Botanical";
 
-export const HERO_IMAGE = "/img/clinica-nutricionista.jpg";
 
 // Home de materiais.nutmed.com.br: catálogo com todas as pós e MBAs que têm LP (lista em lib/catalog.ts).
 // Sem preço e sem datas. No celular os cards ficam em lista, um embaixo do outro.
@@ -71,18 +70,10 @@ export default function CatalogHome() {
               <div className="col-lg-9 col-xl-8 chooser-hero__inner">
                 <p className="cobrand rise">NutMed</p>
                 <p className="hero-kicker rise">Pós-graduação</p>
-                <div className="hero-card-wrap rise">
-                  <div className="glass-card hero-card">
-                    <div className="glass-card__text">
-                      <h1>
-                        Escolha a sua especialização <span>Pós-graduações e MBAs para nutricionistas</span>
-                      </h1>
-                    </div>
-                    <div className="glass-card__photo">
-                      <Image src={HERO_IMAGE} alt="Nutricionista atendendo uma paciente no consultório" fill sizes="(min-width: 992px) 280px, 45vw" priority />
-                    </div>
-                  </div>
-                </div>
+                <h1 className="catalog-hero__title rise">
+                  Escolha a sua especialização
+                  <span>Pós-graduações e MBAs para nutricionistas</span>
+                </h1>
                 <p className="hero-sub">
                   Pós-graduações e MBAs da NutMed, presenciais 3 em 1 no Centro do Rio ou EAD, para nutricionistas que querem
                   crescer na carreira com quem forma profissionais desde 2005.

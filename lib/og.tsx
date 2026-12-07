@@ -232,7 +232,7 @@ export async function eventOgImage(event: EventPage) {
 }
 
 // Imagem de compartilhamento da home (catálogo das pós): /og/nutmed-pos-graduacoes.jpg.
-// Mesma foto da capa da home (HERO_IMAGE em components/CatalogHome.tsx), pequena e desfocada.
+// Fundo: mosaico desfocado com as fotos de todos os cursos (nenhum em destaque, pedido da Juliana).
 export const HOME_OG = {
   file: "nutmed-pos-graduacoes.jpg",
   text: {
