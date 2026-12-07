@@ -1432,6 +1432,21 @@
 .tr-title-wrap .practice-badge .practice-badge__shape {
   fill: #d93a9b;
 }
+/* Miolo do selo proporcional ao tamanho do selo: "de prática" cabe dentro do
+   anel de texto em qualquer tela, sem encostar em "Prática supervisionada". */
+.tr-title-wrap .practice-badge {
+  container-type: size;
+}
+.tr-title-wrap .practice-badge > .practice-badge__center {
+  max-width: 54cqw;
+  font-size: 7cqw;
+  line-height: 1.05;
+  letter-spacing: 0;
+}
+.tr-title-wrap .practice-badge > .practice-badge__center b {
+  font-size: 12cqw;
+  line-height: 1;
+}
 .tr-hero {
   padding: 64px 0 72px;
 }
