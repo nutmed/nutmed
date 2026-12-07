@@ -69,15 +69,10 @@ export default function CatalogHome() {
             <div className="row justify-content-center">
               <div className="col-lg-9 col-xl-8 chooser-hero__inner">
                 <p className="cobrand rise">NutMed</p>
-                <p className="hero-kicker rise">Pós-graduação</p>
                 <h1 className="catalog-hero__title rise">
-                  Escolha a sua especialização
-                  <span>Pós-graduações e MBAs para nutricionistas</span>
+                  Conheça os cursos de <strong><span className="text-nowrap">pós-graduação</span> e MBA</strong> da NutMed
                 </h1>
-                <p className="hero-sub">
-                  Pós-graduações e MBAs da NutMed, presenciais 3 em 1 no Centro do Rio ou EAD, para nutricionistas que querem
-                  crescer na carreira com quem forma profissionais desde 2005.
-                </p>
+                <p className="hero-sub">Presenciais 3 em 1 no Centro do Rio ou EAD, para nutricionistas que querem crescer na carreira.</p>
                 <ul className="catalog-hero__proof">
                   <li>
                     <Icon name="users" size={18} /> Mais de 20 mil nutricionistas formados
