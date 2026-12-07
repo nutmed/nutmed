@@ -128,18 +128,19 @@ export const posNutricaoDePrecisaoPresencial: Course = {
   ...base,
   slug: "pos-nutricao-de-precisao-presencial",
   modality: "presencial",
+  startLabel: "13/03/2027",
   clinic: S.clinicaEscola("pacientes reais"),
   rdConversionId: "Pós Nutrição de Precisão Funcional e Fitoterapia - Presencial",
   seo: {
     title: "Pós Presencial em Nutrição de Precisão Funcional e Fitoterapia | NutMed",
     description:
-      "Pós presencial 3 em 1 para nutricionistas no Centro do Rio: 460h. Prescreva suplementos e fitoterápicos com segurança. MEC.",
+      "Pós presencial 3 em 1 para nutricionistas no Centro do Rio, início em 13/03/2027: 460h. Prescreva suplementos e fitoterápicos com segurança. MEC.",
   },
   og: {
     kicker: "Pós-graduação presencial",
     title: NAME.title,
     highlight: NAME.highlight,
-    footer: "Presencial 3 em 1 · 460h · Reconhecida pelo MEC",
+    footer: "Início 13/03/2027 · 3 em 1 · Reconhecida pelo MEC",
     image: "/img/og/herbs-og.jpg",
   },
   cta: { pill: "Pós-graduação presencial", title: "Nutrição de Precisão", highlight: "Funcional e Fitoterapia" },
@@ -149,10 +150,10 @@ export const posNutricaoDePrecisaoPresencial: Course = {
     subtitle:
       "Prescreva suplementos, compostos ortomoleculares e fitoterápicos com segurança, de acordo com a individualidade bioquímica de cada paciente.",
     chips: [
+      { icon: "calendar", label: "Início 13/03/2027" },
       { icon: "clock", label: "Sábados quinzenais, 8h30 às 17h30" },
       { icon: "book", label: "460h de carga horária" },
       { icon: "pin", label: "Centro do Rio de Janeiro" },
-      { icon: "clinic", label: "Prática na Clínica Escola" },
     ],
     seals: ["Reconhecida pelo MEC"],
     image: "/img/herbs-provisoria.jpg",

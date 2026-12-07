@@ -10,6 +10,7 @@ const LAB_TERAPIA = "Aulas práticas no Laboratório de Técnica Dietética";
 export const posTerapiaAlimentar: Course = {
   slug: "pos-terapia-alimentar",
   modality: "presencial",
+  startLabel: "17/07/2027",
   theme: "feeding",
   labHighlight: LAB_TERAPIA,
   ctaImage: "/img/turma-evento-provisoria.jpg",
@@ -31,13 +32,13 @@ export const posTerapiaAlimentar: Course = {
   seo: {
     title: "Pós-graduação em Terapia Alimentar | NutMed",
     description:
-      "Pós presencial 3 em 1 para nutricionistas no Rio: seletividade e dificuldades alimentares na infância, com prática na Clínica Escola. Reconhecida pelo MEC.",
+      "Pós presencial 3 em 1 para nutricionistas no Rio, início em 17/07/2027: seletividade e dificuldades alimentares na infância, com prática na Clínica Escola. Reconhecida pelo MEC.",
   },
   og: {
     kicker: "Pós-graduação presencial",
     title: "Pós em",
     highlight: "Terapia Alimentar",
-    footer: "Seletividade alimentar · Presencial 3 em 1 · Reconhecida pelo MEC",
+    footer: "Início 17/07/2027 · 3 em 1 · Reconhecida pelo MEC",
     image: "/img/og/terapia-alimentar-og.jpg",
   },
   featuresTitle: "Prática na Clínica Escola e docentes de várias áreas",
@@ -49,10 +50,10 @@ export const posTerapiaAlimentar: Course = {
     subtitle:
       "Aprenda a avaliar e conduzir a seletividade e as dificuldades alimentares na infância, do perfil sensorial à cozinha terapêutica, com prática com pacientes reais desde a pós.",
     chips: [
-      { icon: "clock", label: "Sábados ou quintas, quinzenais" },
+      { icon: "calendar", label: "Início 17/07/2027" },
+      { icon: "clock", label: "Sábados quinzenais, 8h30 às 17h30" },
       { icon: "book", label: "460h de carga horária" },
       { icon: "pin", label: "Centro do Rio de Janeiro" },
-      { icon: "clinic", label: "Prática na Clínica Escola" },
     ],
     seals: ["Reconhecida pelo MEC"],
     image: "/img/terapia-alimentar-capa.jpg",
@@ -172,6 +173,6 @@ export const posTerapiaAlimentar: Course = {
   ],
   modes: S.MODES_PRESENCIAL,
   pendingNotes: [
-    "Confirmar os dias da turma (o site cita sábados e uma turma de quintas, quinzenais) e a carga horária de 460h",
+    "Confirmar a carga horária de 460h",
   ],
 };

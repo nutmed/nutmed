@@ -126,18 +126,19 @@ export const posNutricaoEsportivaPresencial: Course = {
   ...base,
   slug: "pos-nutricao-esportiva-presencial",
   modality: "presencial",
+  startLabel: "10/06/2027",
   clinic: S.clinicaEscola("pacientes reais", "Aula prática de avaliação da composição corporal", "aula-composicao-1"),
   rdConversionId: "Pós Nutrição Esportiva - Presencial",
   seo: {
     title: "Pós Presencial em Nutrição Esportiva | NutMed",
     description:
-      "Pós presencial 3 em 1 para nutricionistas no Centro do Rio: 360h, com aulas práticas de composição corporal e Clínica Escola. Reconhecida pelo MEC.",
+      "Pós presencial 3 em 1 para nutricionistas no Centro do Rio, início em 10/06/2027: 360h, com aulas práticas de composição corporal. Reconhecida pelo MEC.",
   },
   og: {
     kicker: "Pós-graduação presencial",
     title: NAME.title,
     highlight: NAME.highlight,
-    footer: "Presencial 3 em 1 · 360h · Reconhecida pelo MEC",
+    footer: "Início 10/06/2027 · 3 em 1 · Reconhecida pelo MEC",
     image: "/img/og/esportiva-og.jpg",
   },
   featuresTitle: "Ciência do exercício, prática e docentes do esporte",
@@ -147,6 +148,7 @@ export const posNutricaoEsportivaPresencial: Course = {
     ...NAME,
     subtitle,
     chips: [
+      { icon: "calendar", label: "Início 10/06/2027" },
       { icon: "clock", label: "Quintas quinzenais, 8h30 às 17h30" },
       { icon: "book", label: "360h de carga horária" },
       { icon: "pin", label: "Centro do Rio de Janeiro" },

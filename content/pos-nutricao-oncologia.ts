@@ -131,18 +131,19 @@ export const posNutricaoOncologiaPresencial: Course = {
   ...base,
   slug: "pos-nutricao-oncologia-presencial",
   modality: "presencial",
+  startLabel: "27/04/2027",
   clinic: S.clinicaEscola("pacientes reais"),
   rdConversionId: "Pós Nutrição em Oncologia - Presencial",
   seo: {
     title: "Pós Presencial em Nutrição em Oncologia | NutMed",
     description:
-      "Pós presencial 3 em 1 para nutricionistas no Centro do Rio: 360h, com docentes do INCA. Reconhecida pelo MEC.",
+      "Pós presencial 3 em 1 para nutricionistas no Centro do Rio, início em 27/04/2027: 360h, com docentes do INCA. Reconhecida pelo MEC.",
   },
   og: {
     kicker: "Pós-graduação presencial",
     title: NAME.title,
     highlight: NAME.highlight,
-    footer: "Presencial 3 em 1 · 360h · Reconhecida pelo MEC",
+    footer: "Início 27/04/2027 · 3 em 1 · Reconhecida pelo MEC",
     image: "/img/og/oncologia-og.jpg",
   },
   featuresTitle: "Prática na Clínica Escola e docentes atuantes no INCA",
@@ -152,10 +153,10 @@ export const posNutricaoOncologiaPresencial: Course = {
     ...NAME,
     subtitle,
     chips: [
+      { icon: "calendar", label: "Início 27/04/2027" },
       { icon: "clock", label: "Terças quinzenais, 8h30 às 17h30" },
       { icon: "book", label: "360h de carga horária" },
       { icon: "pin", label: "Centro do Rio de Janeiro" },
-      { icon: "clinic", label: "Prática na Clínica Escola" },
     ],
     seals: ["Reconhecida pelo MEC"],
     image: "/img/oncologia-consulta.jpg",

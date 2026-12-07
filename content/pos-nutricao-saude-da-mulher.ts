@@ -10,6 +10,7 @@ const LAB_MULHER = "Aulas práticas no Laboratório de Técnica Dietética";
 export const posNutricaoSaudeDaMulher: Course = {
   slug: "pos-nutricao-saude-da-mulher",
   modality: "presencial",
+  startLabel: "15/05/2027",
   theme: "woman",
   labHighlight: LAB_MULHER,
   ctaImage: "/img/turma-evento-provisoria.jpg",
@@ -31,13 +32,13 @@ export const posNutricaoSaudeDaMulher: Course = {
   seo: {
     title: "Pós em Nutrição em Saúde da Mulher, Emagrecimento e Estética | NutMed",
     description:
-      "Pós presencial 3 em 1 para nutricionistas no Centro do Rio: saúde da mulher, emagrecimento e estética, com prática na Clínica Escola. Reconhecida pelo MEC.",
+      "Pós presencial 3 em 1 para nutricionistas no Centro do Rio, início em 15/05/2027: saúde da mulher, emagrecimento e estética, com prática na Clínica Escola. Reconhecida pelo MEC.",
   },
   og: {
     kicker: "Pós-graduação presencial",
     title: "Pós em Nutrição",
     highlight: "em Saúde da Mulher",
-    footer: "Emagrecimento e Estética · Presencial 3 em 1 · Reconhecida pelo MEC",
+    footer: "Início 15/05/2027 · 3 em 1 · Reconhecida pelo MEC",
     image: "/img/og/saude-mulher-og.jpg",
   },
   featuresTitle: "Prática na Clínica Escola e docentes atuantes na área",
@@ -49,10 +50,10 @@ export const posNutricaoSaudeDaMulher: Course = {
     subtitle:
       "Atenda a mulher em todas as fases da vida, da puberdade à menopausa, com emagrecimento e estética no mesmo curso, e prática com pacientes reais desde a pós.",
     chips: [
+      { icon: "calendar", label: "Início 15/05/2027" },
       { icon: "clock", label: "Sábados quinzenais, 8h30 às 17h30" },
       { icon: "book", label: "460h de carga horária" },
       { icon: "pin", label: "Centro do Rio de Janeiro" },
-      { icon: "clinic", label: "Prática na Clínica Escola" },
     ],
     seals: ["Reconhecida pelo MEC"],
     image: "/img/saude-mulher-consulta.jpg",
@@ -172,6 +173,6 @@ export const posNutricaoSaudeDaMulher: Course = {
   ],
   modes: S.MODES_PRESENCIAL,
   pendingNotes: [
-    "Confirmar a carga horária presencial (o site diz 460h) e se há turma de semana além dos sábados",
+    "Confirmar a carga horária presencial (o site diz 460h)",
   ],
 };
