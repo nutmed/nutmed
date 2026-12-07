@@ -8,6 +8,7 @@ import * as mulher from "@/content/pos-nutricao-saude-da-mulher";
 import * as terapia from "@/content/pos-terapia-alimentar";
 import * as mbaUan from "@/content/mba-gestao-de-uan";
 import * as updPeriodizacao from "@/content/atualizacao-periodizacao-corrida";
+import * as updDiabetes from "@/content/atualizacao-diabetes-360";
 import * as mbaQualidade from "@/content/mba-gestao-da-qualidade";
 import * as mentoria from "@/content/mentoria-nutricionistas";
 import * as preparatorio from "@/content/preparatorio-residencias";
@@ -43,6 +44,7 @@ export const courses: Course[] = [
   preparatorio.preparatorioResidenciasEad,
   // Cursos de atualização PRESENCIAIS (não são pós; as online não têm LP, decisão da NutMED 2026-12-07).
   updPeriodizacao.atualizacaoPeriodizacaoCorrida,
+  updDiabetes.atualizacaoDiabetes360,
 ];
 
 export const choosers: CourseChooser[] = [

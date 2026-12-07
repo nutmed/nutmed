@@ -12,6 +12,7 @@ import { projetoTrainee } from "@/content/projeto-trainee";
 import * as mentoria from "@/content/mentoria-nutricionistas";
 import * as preparatorio from "@/content/preparatorio-residencias";
 import * as updPeriodizacao from "@/content/atualizacao-periodizacao-corrida";
+import * as updDiabetes from "@/content/atualizacao-diabetes-360";
 
 // Catálogo da home (materiais.nutmed.com.br/): um card por curso que já tem LP.
 // Cursos com presencial e EAD levam para a página de escolha e mostram um botão para cada LP.
@@ -152,5 +153,10 @@ export const catalog: CatalogItem[] = [
     "atualizacao-periodizacao",
     updPeriodizacao.atualizacaoPeriodizacaoCorrida,
     "Presencial ou ao vivo: periodização nutricional do corredor, da curta distância ao ultramaratonista, com casos clínicos.",
+  ),
+  fromCourse(
+    "atualizacao-diabetes",
+    updDiabetes.atualizacaoDiabetes360,
+    "Presencial ou ao vivo: estratégias nutricionais na prática para o paciente com diabetes, da avaliação ao acompanhamento.",
   ),
 ];
