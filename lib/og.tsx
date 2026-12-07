@@ -3,6 +3,7 @@ import { join } from "node:path";
 import { ImageResponse } from "next/og";
 import sharp from "sharp";
 import type { Course, CourseChooser, EventPage } from "@/content/types";
+import type { TraineePage } from "@/content/projeto-trainee";
 
 // Imagem de compartilhamento (Open Graph) padrão das LPs: 1200x630, usada no WhatsApp, Instagram, Facebook e LinkedIn.
 // REGRA: a imagem de cada LP sai em /og/<slug>.jpg (app/og/[file]/route.ts) via courseOgImage(course). Ver CLAUDE.md.
@@ -246,4 +247,83 @@ export const HOME_OG = {
 
 export async function homeOgImage() {
   return compressOg(await renderOgImage(HOME_OG.text));
+}
+
+// Imagem de compartilhamento do Projeto Trainee, com a identidade clara das artes do Trainee: fundo claro com
+// as luzes rosa/violeta/ciano/verde bem suaves, foto do hero quase apagada, "PROJETO" fino e "TRAINEE" em
+// degradê violeta dentro da caixa de linha branca. Tudo dentro do quadrado central de 630x630.
+export async function traineeOgImage(page: TraineePage) {
+  const logo = await dataUri("/img/nutmed-logo.svg", "image/svg+xml");
+  const photo = await dataUri(page.og.image, "image/jpeg");
+  const full = { position: "absolute" as const, top: 0, left: 0, width: "100%", height: "100%", display: "flex" };
+  const image = new ImageResponse(
+    (
+      <div
+        style={{
+          width: "100%",
+          height: "100%",
+          display: "flex",
+          alignItems: "center",
+          justifyContent: "center",
+          position: "relative",
+          background: "#f1eff6",
+          color: "#24124f",
+          fontFamily: "Montserrat",
+        }}
+      >
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img src={photo} width={OG_SIZE.width} height={OG_SIZE.height} alt="" style={{ ...full, objectFit: "cover", opacity: 0.16 }} />
+        <div style={{ ...full, background: "radial-gradient(ellipse 38% 60% at 8% 40%, rgba(226,123,224,0.55) 0%, rgba(226,123,224,0) 100%)" }} />
+        <div style={{ ...full, background: "radial-gradient(ellipse 34% 50% at 45% 0%, rgba(138,92,255,0.45) 0%, rgba(138,92,255,0) 100%)" }} />
+        <div style={{ ...full, background: "radial-gradient(ellipse 38% 60% at 94% 45%, rgba(45,212,230,0.5) 0%, rgba(45,212,230,0) 100%)" }} />
+        <div style={{ ...full, background: "radial-gradient(ellipse 30% 45% at 72% 100%, rgba(108,194,74,0.35) 0%, rgba(108,194,74,0) 100%)" }} />
+        <div style={{ display: "flex", flexDirection: "column", alignItems: "center", textAlign: "center", width: 620 }}>
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src={logo} width={112} height={71} alt="" />
+          <div
+            style={{
+              display: "flex",
+              flexDirection: "column",
+              alignItems: "center",
+              marginTop: 22,
+              padding: "22px 34px 20px",
+              border: "3px solid #ffffff",
+              borderRadius: 30,
+              background: "rgba(255,255,255,0.18)",
+            }}
+          >
+            <div style={{ display: "flex", fontSize: 34, fontWeight: 300, letterSpacing: 9, marginLeft: 9 }}>PROJETO</div>
+            <div
+              style={{
+                display: "flex",
+                fontSize: 96,
+                fontWeight: 800,
+                letterSpacing: 4,
+                lineHeight: 1.05,
+                backgroundImage: "linear-gradient(90deg, #24124f, #4b23d6)",
+                backgroundClip: "text",
+                color: "transparent",
+              }}
+            >
+              TRAINEE
+            </div>
+            <div style={{ display: "flex", fontSize: 15, fontWeight: 700, letterSpacing: 4, color: "#6b3fd9", marginTop: 8 }}>
+              {page.og.kicker.toUpperCase()}
+            </div>
+          </div>
+          <div style={{ display: "flex", width: 54, height: 5, borderRadius: 3, marginTop: 24, backgroundImage: "linear-gradient(90deg, #e27be0, #8a5cff 30%, #2dd4e6 65%, #6cc24a)" }} />
+          <div style={{ display: "flex", fontSize: 19, fontWeight: 700, marginTop: 16, color: "#4a3d6e" }}>{page.og.footer}</div>
+        </div>
+      </div>
+    ),
+    {
+      ...OG_SIZE,
+      fonts: [
+        { name: "Montserrat", data: await ogFont(300), weight: 300, style: "normal" },
+        { name: "Montserrat", data: await ogFont(700), weight: 700, style: "normal" },
+        { name: "Montserrat", data: await ogFont(800), weight: 800, style: "normal" },
+      ],
+    },
+  );
+  return compressOg(image);
 }

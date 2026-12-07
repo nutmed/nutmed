@@ -8,13 +8,15 @@ import * as mulher from "@/content/pos-nutricao-saude-da-mulher";
 import * as terapia from "@/content/pos-terapia-alimentar";
 import * as mbaUan from "@/content/mba-gestao-de-uan";
 import * as mbaQualidade from "@/content/mba-gestao-da-qualidade";
+import { projetoTrainee } from "@/content/projeto-trainee";
 
 // Catálogo da home (materiais.nutmed.com.br/): um card por curso que já tem LP.
 // Cursos com presencial e EAD levam para a página de escolha e mostram um botão para cada LP.
 // Curso novo: crie a LP (lib/courses.ts) e acrescente aqui. O Simpósio é evento e fica fora.
 export type CatalogItem = {
   key: string;
-  group: "pos" | "mba";
+  /** "pos" e "mba" ficam na grade principal; os outros grupos ganham seção própria na home (CatalogHome). */
+  group: "pos" | "mba" | "pratica";
   title: string;
   highlight: string;
   blurb: string;
@@ -104,4 +106,16 @@ export const catalog: CatalogItem[] = [
     mbaQualidade.mbaGestaoDaQualidade,
     "Do APPCC ao laudo de laboratório: qualidade e segurança dos alimentos em UAN, indústria, consultoria e vigilância.",
   ),
+  // Projeto Trainee (prática supervisionada na Clínica-Escola): seção "Prática supervisionada" da home.
+  {
+    key: "trainee",
+    group: "pratica",
+    title: "Projeto",
+    highlight: "Trainee",
+    blurb: "Prática supervisionada com pacientes reais na Clínica-Escola NutMed: 50h com certificado, em 6 encontros.",
+    image: projetoTrainee.hero.image,
+    imageAlt: projetoTrainee.hero.imageAlt,
+    href: `/${projetoTrainee.slug}`,
+    options: [{ label: "Presencial", href: `/${projetoTrainee.slug}`, modality: "presencial" }],
+  },
 ];

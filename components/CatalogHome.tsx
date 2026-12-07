@@ -42,7 +42,7 @@ function Card({ item }: { item: CatalogItem }) {
             ))
           ) : (
             <a href={item.href} className="btn-nm btn-nm--sm btn-nm--accent" data-cta={`catalogo-${item.key}`} data-keep-query>
-              Conhecer {item.group === "mba" ? "o MBA" : "a pós"} <Icon name="arrow" size={16} />
+              Conhecer {item.group === "mba" ? "o MBA" : item.group === "pratica" ? "o projeto" : "a pós"} <Icon name="arrow" size={16} />
             </a>
           )}
         </div>
@@ -50,6 +50,10 @@ function Card({ item }: { item: CatalogItem }) {
     </article>
   );
 }
+
+const EXTRA_GROUPS: { group: CatalogItem["group"]; id: string; kicker: string; title: string }[] = [
+  { group: "pratica", id: "pratica", kicker: "Prática supervisionada", title: "Atendimento com pacientes reais" },
+];
 
 export default function CatalogHome() {
   return (
@@ -100,12 +104,34 @@ export default function CatalogHome() {
               <span className="title-underline" aria-hidden="true" />
             </div>
             <div className="catalog-grid">
-              {catalog.map((c) => (
-                <Card item={c} key={c.key} />
-              ))}
+              {catalog
+                .filter((c) => c.group === "pos" || c.group === "mba")
+                .map((c) => (
+                  <Card item={c} key={c.key} />
+                ))}
             </div>
           </div>
         </section>
+
+        {/* Outras linhas de curso, cada uma com a sua seção (ex.: Projeto Trainee). */}
+        {EXTRA_GROUPS.filter((g) => catalog.some((c) => c.group === g.group)).map((g) => (
+          <section className="sec paper grain catalog catalog--extra" id={g.id} key={g.group}>
+            <div className="container position-relative">
+              <div className="section-title text-center mx-auto">
+                <span className="kicker">{g.kicker}</span>
+                <h2>{g.title}</h2>
+                <span className="title-underline" aria-hidden="true" />
+              </div>
+              <div className="catalog-grid">
+                {catalog
+                  .filter((c) => c.group === g.group)
+                  .map((c) => (
+                    <Card item={c} key={c.key} />
+                  ))}
+              </div>
+            </div>
+          </section>
+        ))}
       </main>
 
       <footer className="lp-footer">

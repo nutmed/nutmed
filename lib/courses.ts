@@ -9,6 +9,7 @@ import * as terapia from "@/content/pos-terapia-alimentar";
 import * as mbaUan from "@/content/mba-gestao-de-uan";
 import * as mbaQualidade from "@/content/mba-gestao-da-qualidade";
 import { simposioMaternoInfantil } from "@/content/simposio-materno-infantil";
+import { projetoTrainee, type TraineePage } from "@/content/projeto-trainee";
 
 // Lista única das LPs. Desde 12/2026 cada curso tem uma LP presencial (<slug>-presencial) e outra EAD (<slug>-ead);
 // o endereço antigo (<slug>) virou uma página de escolha. O sitemap e as imagens de compartilhamento
@@ -45,6 +46,11 @@ export const choosers: CourseChooser[] = [
 // LPs de eventos (simpósios etc.): também entram no sitemap e ganham /og/<slug>.jpg.
 export const events: EventPage[] = [simposioMaternoInfantil];
 
+// Programas de prática (Projeto Trainee): LP própria com a identidade clara das artes; também entram no sitemap
+// e ganham /og/<slug>.jpg.
+export const programs: TraineePage[] = [projetoTrainee];
+
 export const courseBySlug = (slug: string) => courses.find((c) => c.slug === slug);
 export const chooserBySlug = (slug: string) => choosers.find((c) => c.slug === slug);
 export const eventBySlug = (slug: string) => events.find((e) => e.slug === slug);
+export const programBySlug = (slug: string) => programs.find((p) => p.slug === slug);

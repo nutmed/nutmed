@@ -3973,3 +3973,8 @@ a {
     padding: 7px 14px;
   }
 }
+
+/* Seções extras do catálogo (ex.: Projeto Trainee) logo abaixo da grade das pós: sem respiro duplo. */
+.catalog--extra {
+  padding-top: 0;
+}

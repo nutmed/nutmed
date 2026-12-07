@@ -1,0 +1,149 @@
+import type { IconName } from "./types";
+
+// Fonte: nutmed.com.br/cursos/projeto-trainee/ (lida em 07/12/2026) + carrossel do Instagram enviado pela Juliana
+// (07/12/2026) e a arte clara do Trainee (artes-claras/trainee). Sem preço, sem data de início (regra das LPs),
+// sem depoimentos e sem FAQ. O participante paga o programa: nada de prometer emprego, vaga ou salário.
+// Supervisão: o carrossel e a arte citam Fernanda Osso e Tamiris Rachid; o site cita só a Tamiris na turma de 2027.
+
+/** LP do Projeto Trainee: identidade clara das artes (fundo claro, luzes rosa/violeta/ciano/verde, caixa de título com linha branca). */
+export type TraineePage = {
+  slug: string;
+  /** Nome oficial (JSON-LD, dataLayer). */
+  name: string;
+  /** Identificador da conversão no RD Station: só o nome do curso, sem data. */
+  rdConversionId: string;
+  seo: { title: string; description: string };
+  /** Foto suave no fundo da imagem de compartilhamento (/og/<slug>.jpg). */
+  og: { image: string; kicker: string; footer: string };
+  hero: {
+    kicker: string;
+    subtitle: string;
+    image: string;
+    imageAlt: string;
+  };
+  facts: { value: string; unit?: string; label: string }[];
+  supervisors: string[];
+  /** Dia da semana e local (sem data de início). */
+  schedule: { days: string; hours: string; place: string };
+  audience: { title: string; intro: string; bullets: string[] };
+  steps: { tag: string; title: string; text: string }[];
+  clinic: {
+    title: string;
+    text: string;
+    bullets: string[];
+    video: string;
+    poster: string;
+    gallery: { src: string; alt: string }[];
+  };
+  features: { icon: IconName; title: string; text: string }[];
+  pendingNotes: string[];
+};
+
+export const projetoTrainee: TraineePage = {
+  slug: "projeto-trainee",
+  name: "Projeto Trainee: Atendimento em Nutrição Clínica",
+  rdConversionId: "Projeto Trainee - Atendimento em Nutrição Clínica",
+  seo: {
+    title: "Projeto Trainee: Atendimento em Nutrição Clínica | NutMed",
+    description:
+      "Treinamento prático supervisionado com pacientes reais na Clínica-Escola NutMed: 50h com certificado, 6 encontros. Para nutricionistas e formandos.",
+  },
+  og: {
+    image: "/img/og/trainee-og.jpg",
+    kicker: "Treinamento prático supervisionado",
+    footer: "50h com certificado · Clínica-Escola NutMed · Rio de Janeiro",
+  },
+  hero: {
+    kicker: "Treinamento prático supervisionado",
+    subtitle:
+      "Experiência real de consultório em Nutrição Clínica, com pacientes reais na Clínica-Escola NutMed e supervisão de docentes em cada atendimento.",
+    image: "/img/clinica-nutricionista.jpg",
+    imageAlt: "Nutricionista sorrindo à mesa do consultório, com prancheta e fita métrica",
+  },
+  facts: [
+    { value: "50", unit: "h", label: "de prática com certificado" },
+    { value: "6", label: "encontros quinzenais" },
+    { value: "3", label: "meses de programa" },
+  ],
+  supervisors: ["Fernanda Osso", "Tamiris Rachid"],
+  schedule: { days: "Terças-feiras, quinzenais", hours: "8h30 às 17h30", place: "Clínica-Escola NutMed · Centro do Rio" },
+  audience: {
+    title: "Para quem quer atender em consultório com segurança",
+    intro:
+      "Para nutricionistas e estudantes do último ano de Nutrição que querem começar a atender ou ganhar mais traquejo no consultório.",
+    bullets: [
+      "Conduzir a consulta do acolhimento ao plano alimentar, com segurança",
+      "Fazer anamnese, antropometria e avaliação dietética na prática",
+      "Interpretar os exames laboratoriais mais pedidos no consultório",
+      "Definir metas e orientações que o paciente consegue seguir",
+      "Discutir cada caso com quem tem anos de consultório",
+    ],
+  },
+  steps: [
+    {
+      tag: "Encontro 1",
+      title: "Treinamento do atendimento",
+      text: "O passo a passo da consulta, da sala de espera ao plano alimentar, e a construção da anamnese nutricional.",
+    },
+    {
+      tag: "Encontro 2",
+      title: "Primeiros atendimentos",
+      text: "Registro no software Webdiet, simulação de avaliação nutricional e os primeiros pacientes, com discussão de cada caso.",
+    },
+    {
+      tag: "Encontros 3 a 6",
+      title: "Atendimentos supervisionados",
+      text: "De 4 a 5 pacientes por dia, com discussão do caso e definição da conduta junto com o professor depois de cada atendimento.",
+    },
+  ],
+  clinic: {
+    title: "A Clínica-Escola por dentro",
+    text: "Consultórios equipados e uma sala de observação ao lado da sala de atendimento, onde a turma acompanha as consultas dos colegas.",
+    bullets: [
+      "Software Webdiet em cada atendimento",
+      "Balança antropométrica adulto e pediátrica",
+      "Adipômetro e fita antropométrica",
+      "Bioimpedância tetrapolar Biodynamics",
+      "Sala de observação contígua ao consultório",
+    ],
+    video: "/video/trainee-tamiris.mp4",
+    poster: "/img/trainee/video-capa.jpg",
+    gallery: [
+      { src: "/img/clinica-escola/consulta-4.jpg", alt: "Atendimento na Clínica-Escola NutMed com supervisão" },
+      { src: "/img/clinica-escola/discussao-caso.jpg", alt: "Consulta vista da sala de observação" },
+      { src: "/img/clinica-escola/avaliacao.jpg", alt: "Avaliação antropométrica com supervisão" },
+      { src: "/img/clinica-escola/consulta-1.jpg", alt: "Consulta com paciente real na Clínica-Escola" },
+    ],
+  },
+  features: [
+    {
+      icon: "clinic",
+      title: "Pacientes reais",
+      text: "Atendimentos em nutrição clínica, fitoterapia, materno-infantil e esportiva na Clínica-Escola NutMed.",
+    },
+    {
+      icon: "users",
+      title: "Supervisão em cada consulta",
+      text: "Docentes especialistas, com experiência de consultório, acompanham todos os atendimentos.",
+    },
+    {
+      icon: "chat",
+      title: "Discussão de cada caso",
+      text: "Depois de cada paciente, a conduta nutricional é definida junto com o professor.",
+    },
+    {
+      icon: "badge",
+      title: "Certificado de 50h",
+      text: "Seis encontros quinzenais ao longo de três meses, com certificado de prática de atendimento.",
+    },
+    {
+      icon: "play",
+      title: "Bônus: aula de Webdiet",
+      text: "Treinamento no software usado nas consultas da Clínica-Escola.",
+    },
+  ],
+  pendingNotes: [
+    "Supervisão: arte/carrossel citam Fernanda Osso e Tamiris Rachid; o site cita só Tamiris (turma 2027).",
+    "Data de início (23/03/2027, terças 8h30-17h30) fica fora da LP pela regra das LPs; confirmar se o Trainee entra na exceção.",
+  ],
+};
