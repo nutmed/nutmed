@@ -17,12 +17,51 @@
 // Com theme="quality" (MBA em Gestão da Qualidade e Segurança de Alimentos): sprig → lupa sobre uma gota (análise),
 // leaf → placa de Petri com colônias (microbiologia), rosemary → tubo de ensaio na estante.
 
+// Com theme="exam" (Preparatório): sprig → folha de gabarito, leaf → caderno com marca-texto, rosemary → lápis.
 // Com theme="mentoring" (Mentoria NutMed: do diploma à carreira clínica): sprig → bússola (direção de carreira),
 // leaf → balões de conversa (mentora por perto), rosemary → caderno espiral com o plano de carreira.
 
-type Props = { className?: string; variant?: "sprig" | "leaf" | "rosemary"; theme?: "herbs" | "clinical" | "sport" | "maternal" | "onco" | "woman" | "feeding" | "management" | "quality" | "mentoring" };
+type Props = { className?: string; variant?: "sprig" | "leaf" | "rosemary"; theme?: "herbs" | "clinical" | "sport" | "maternal" | "onco" | "woman" | "feeding" | "management" | "quality" | "mentoring" | "exam" };
 
 export default function Botanical({ className = "", variant = "sprig", theme = "herbs" }: Props) {
+  if (theme === "exam") {
+    if (variant === "leaf") {
+      return (
+        <svg className={`botanical ${className}`} viewBox="0 0 200 260" fill="none" aria-hidden="true">
+          <path d="M100 86c-22-14-52-18-82-14v118c30-4 60 0 82 14 22-14 52-18 82-14V72c-30-4-60 0-82 14Z" />
+          <path d="M100 86v118" />
+          <path d="M34 98c18-2 36 0 50 6M34 122c18-2 36 0 50 6M34 146c18-2 36 0 50 6M116 104c14-6 32-8 50-6M116 128c14-6 32-8 50-6" />
+          <path d="M128 168l40-70 14 8-40 70-18 8 4-16Z" />
+          <path d="M158 116l14 8" />
+        </svg>
+      );
+    }
+    if (variant === "rosemary") {
+      return (
+        <svg className={`botanical ${className}`} viewBox="0 0 120 320" fill="none" aria-hidden="true">
+          <rect x="40" y="20" width="40" height="34" rx="8" />
+          <path d="M40 46h40M40 54v196h40V54" />
+          <path d="M60 64v178" />
+          <path d="M40 250l20 52 20-52" />
+          <path d="M52 282h16" />
+        </svg>
+      );
+    }
+    return (
+      <svg className={`botanical ${className}`} viewBox="0 0 260 340" fill="none" aria-hidden="true">
+        <rect x="40" y="28" width="180" height="290" rx="18" />
+        <path d="M70 66h120" />
+        {[0, 1, 2, 3, 4].map((r) => (
+          <g key={r}>
+            <path d={`M62 ${118 + r * 42}h14`} />
+            {[0, 1, 2, 3].map((c) => (
+              <circle key={c} cx={102 + c * 30} cy={118 + r * 42} r="10" fill={c === (r * 3 + 1) % 4 ? "currentColor" : "none"} />
+            ))}
+          </g>
+        ))}
+      </svg>
+    );
+  }
   if (theme === "mentoring") {
     if (variant === "leaf") {
       return (

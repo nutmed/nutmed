@@ -10,6 +10,7 @@ import OtherCourses from "./OtherCourses";
 // Os parâmetros do anúncio (utm_*, gclid, fbclid) seguem para a LP escolhida (components/AttributionKeeper.tsx).
 export default function ModalityChooser({ chooser }: { chooser: CourseChooser }) {
   const theme = chooser.theme ?? "herbs";
+  const prep = chooser.program === "preparatorio";
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(chooserJsonLd(chooser)) }} />
@@ -20,7 +21,7 @@ export default function ModalityChooser({ chooser }: { chooser: CourseChooser })
           </a>
         </div>
       </header>
-      <main>
+      <main className={theme === "exam" ? "theme-exam" : undefined}>
         <section className="hero grain chooser-hero">
           <Botanical theme={theme} className="deco deco--hero-r sway" />
           <div className="container position-relative">
@@ -28,7 +29,7 @@ export default function ModalityChooser({ chooser }: { chooser: CourseChooser })
               <div className="col-lg-8 col-xl-7 chooser-hero__inner">
                 <p className="cobrand rise">NutMed</p>
                 <p className="hero-kicker rise">
-                  Pós-graduação
+                  {prep ? "Preparatório" : "Pós-graduação"}
                 </p>
                 <div className="hero-card-wrap rise">
                   <div className="glass-card hero-card">
@@ -52,7 +53,7 @@ export default function ModalityChooser({ chooser }: { chooser: CourseChooser })
           <div className="container position-relative">
             <div className="section-title text-center mx-auto">
               <span className="kicker">Modalidades</span>
-              <h2>Como você quer fazer a sua pós?</h2>
+              <h2>{prep ? "Como você quer se preparar?" : "Como você quer fazer a sua pós?"}</h2>
               <span className="title-underline" aria-hidden="true" />
             </div>
             <div className="row g-4 justify-content-center">
@@ -67,8 +68,12 @@ export default function ModalityChooser({ chooser }: { chooser: CourseChooser })
                       <h3>{presencial ? "Na sede da NutMed, no Centro do Rio" : "No seu ritmo, de qualquer lugar"}</h3>
                       <p>
                         {presencial
-                          ? "Aulas presenciais transmitidas ao vivo e gravadas, com prática supervisionada."
-                          : "Aulas gravadas na plataforma da NutMed, disponível 24 horas, com chat e Nutripapos."}
+                          ? prep
+                            ? "Aulas presenciais transmitidas ao vivo e gravadas, com apostilas impressas e simulados."
+                            : "Aulas presenciais transmitidas ao vivo e gravadas, com prática supervisionada."
+                          : prep
+                            ? "Videoaulas na plataforma da NutMed, disponível 24 horas, com apostilas e tira-dúvidas com os professores."
+                            : "Aulas gravadas na plataforma da NutMed, disponível 24 horas, com chat e Nutripapos."}
                       </p>
                       <ul className="check-list">
                         {c.hero.chips.map((x) => (
@@ -79,7 +84,7 @@ export default function ModalityChooser({ chooser }: { chooser: CourseChooser })
                         ))}
                       </ul>
                       <a href={`/${c.slug}`} className="btn-nm btn-nm--accent chooser-btn" data-cta={`escolha-${c.modality}`} data-keep-query>
-                        {presencial ? "Quero a pós presencial" : "Quero a pós EAD"} <Icon name="arrow" size={18} />
+                        {prep ? (presencial ? "Quero o presencial" : "Quero o EAD") : presencial ? "Quero a pós presencial" : "Quero a pós EAD"} <Icon name="arrow" size={18} />
                       </a>
                     </div>
                   </div>

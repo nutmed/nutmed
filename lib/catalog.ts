@@ -10,6 +10,7 @@ import * as mbaUan from "@/content/mba-gestao-de-uan";
 import * as mbaQualidade from "@/content/mba-gestao-da-qualidade";
 import { projetoTrainee } from "@/content/projeto-trainee";
 import * as mentoria from "@/content/mentoria-nutricionistas";
+import * as preparatorio from "@/content/preparatorio-residencias";
 
 // Catálogo da home (materiais.nutmed.com.br/): um card por curso que já tem LP.
 // Cursos com presencial e EAD levam para a página de escolha e mostram um botão para cada LP.
@@ -17,7 +18,7 @@ import * as mentoria from "@/content/mentoria-nutricionistas";
 export type CatalogItem = {
   key: string;
   /** "pos" e "mba" ficam na grade principal; os outros grupos ganham seção própria na home (CatalogHome). */
-  group: "pos" | "mba" | "pratica" | "mentoria";
+  group: "pos" | "mba" | "pratica" | "mentoria" | "preparatorio";
   title: string;
   highlight: string;
   blurb: string;
@@ -37,7 +38,7 @@ const opts = (...cs: Course[]) =>
 function fromChooser(key: string, ch: CourseChooser, blurb: string): CatalogItem {
   return {
     key,
-    group: "pos",
+    group: ch.program ?? "pos",
     title: ch.title,
     highlight: ch.highlight,
     blurb,
@@ -133,4 +134,9 @@ export const catalog: CatalogItem[] = [
     options: [{ label: "Online ao vivo", href: `/${mentoria.mentoriaNutricionistas.slug}`, modality: "ead" }],
     cta: "Conhecer a mentoria",
   },
+  fromChooser(
+    "preparatorio",
+    preparatorio.preparatorioResidenciasEscolha,
+    "Residência em Nutrição e concursos: apostilas com o que mais cai, provas anteriores e simulados corrigidos pelos professores.",
+  ),
 ];

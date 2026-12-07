@@ -103,15 +103,17 @@ export type Course = {
    * "feeding": pratinho infantil com carinha, toque de chef e colher infantil em traço fino, maçã e coração de vidro.
    * "onco": laço da conscientização, mãos acolhendo um coração e hélice de DNA em traço fino, laço e coração de vidro.
    * "quality": lupa sobre uma gota, placa de Petri e tubo de ensaio em traço fino, escudo com check e gota de vidro.
+   * "exam": folha de gabarito, caderno com marca-texto e lápis em traço fino, símbolo de % e selo de aprovado de vidro.
    * "management": prancheta com checklist, cloche de serviço e termômetro de alimentos em traço fino, gráfico de barras e cloche de vidro.
    * "mentoring": bússola, balão de conversa e caderno com o plano de carreira em traço fino, estrela e balão de vidro.
    */
-  theme?: "herbs" | "clinical" | "sport" | "maternal" | "onco" | "woman" | "feeding" | "management" | "quality" | "mentoring";
+  theme?: "herbs" | "clinical" | "sport" | "maternal" | "onco" | "woman" | "feeding" | "management" | "quality" | "mentoring" | "exam";
   /**
    * "mba": textos no masculino ("Reconhecido pelo MEC", "condições do MBA"). Padrão: pós-graduação.
    * "mentoria": Mentoria NutMed (não é pós: sem MEC, título com o lettering fino em ciano das artes da mentoria).
+   * "preparatorio": curso livre preparatório; sem selo do MEC e sem faixa do laboratório; o hero usa o campo `prep` (PrepLanding).
    */
-  program?: "mba" | "mentoria";
+  program?: "mba" | "mentoria" | "preparatorio";
   /** Data de início para o selo de vidro do CTA final, ex.: "13 de março" */
   startLabel?: string;
   /** Foto de fundo (desfocada) do CTA final */
@@ -172,11 +174,27 @@ export type Course = {
   features: Feature[];
   modes: { icon: IconName; title: string }[];
   pendingNotes: string[];
+  /**
+   * Seções extras do preparatório no layout das pós (mesma identidade): faixa de resultados no lugar da faixa de temas,
+   * trilha de estudo em 4 passos e bônus em formato de vale-bolsa (o ticket dos posts da NutMED).
+   */
+  prep?: {
+    /** Título do hero em três partes: a do meio leva o grifo de marca-texto. */
+    headline: [string, string, string];
+    /** Frases da faixa de resultados logo abaixo do hero. */
+    proof: string[];
+    steps: { icon: IconName; title: string; text: string }[];
+    bonus: { big: string; label: string; title: string; text: string; items: string[] };
+    /** Legenda da ilustração das apostilas, ex.: "Apostilas impressas entregues em cada módulo". */
+    apostilaNote: string;
+  };
 };
 
 /** Endereço antigo de um curso (antes da divisão em presencial e EAD): vira uma página de escolha. */
 export type CourseChooser = {
   slug: string;
+  /** "preparatorio": textos do preparatório no lugar de "pós" (kicker, título e botões). */
+  program?: "preparatorio";
   theme?: Course["theme"];
   title: string;
   highlight: string;

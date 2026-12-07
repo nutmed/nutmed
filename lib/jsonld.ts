@@ -15,7 +15,9 @@ export function courseJsonLd(course: Course) {
     "@context": "https://schema.org",
     "@type": "Course",
     name:
-      course.program === "mentoria"
+      course.program === "preparatorio"
+        ? `${course.hero.title} ${course.hero.highlight} (${presencial ? "presencial" : "EAD"})`
+        : course.program === "mentoria"
         ? `Mentoria NutMed: ${course.hero.highlight}`
         : course.program === "mba"
         ? `${course.hero.title} ${course.hero.highlight} (EAD)`
@@ -23,7 +25,8 @@ export function courseJsonLd(course: Course) {
     description: course.seo.description,
     url: `${SITE_URL}/${course.slug}`,
     inLanguage: "pt-BR",
-    educationalCredentialAwarded: course.program === "mentoria" ? "Certificado de 30 horas" : "Pós-graduação lato sensu",
+    educationalCredentialAwarded:
+      course.program === "mentoria" ? "Certificado de 30 horas" : course.program === "preparatorio" ? "Certificado de conclusão" : "Pós-graduação lato sensu",
     audience: { "@type": "EducationalAudience", educationalRole: "Nutricionistas" },
     provider: ORGANIZATION,
     hasCourseInstance: [

@@ -9,6 +9,7 @@ import * as terapia from "@/content/pos-terapia-alimentar";
 import * as mbaUan from "@/content/mba-gestao-de-uan";
 import * as mbaQualidade from "@/content/mba-gestao-da-qualidade";
 import * as mentoria from "@/content/mentoria-nutricionistas";
+import * as preparatorio from "@/content/preparatorio-residencias";
 import { simposioMaternoInfantil } from "@/content/simposio-materno-infantil";
 import { projetoTrainee, type TraineePage } from "@/content/projeto-trainee";
 
@@ -36,6 +37,9 @@ export const courses: Course[] = [
   mbaQualidade.mbaGestaoDaQualidade,
   // Mentoria NutMed: do diploma à carreira clínica (não é pós; online ao vivo + encontro final presencial).
   mentoria.mentoriaNutricionistas,
+  // Preparatório para Concursos e Residências (curso livre): presencial 3 em 1 e EAD.
+  preparatorio.preparatorioResidenciasPresencial,
+  preparatorio.preparatorioResidenciasEad,
 ];
 
 export const choosers: CourseChooser[] = [
@@ -44,6 +48,7 @@ export const choosers: CourseChooser[] = [
   esportiva.posNutricaoEsportivaEscolha,
   materno.posNutricaoMaternoInfantilEscolha,
   onco.posNutricaoOncologiaEscolha,
+  preparatorio.preparatorioResidenciasEscolha,
 ];
 
 // LPs de eventos (simpósios etc.): também entram no sitemap e ganham /og/<slug>.jpg.
