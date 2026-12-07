@@ -4,6 +4,7 @@ import { SITE_URL } from "@/lib/site";
 import Icon from "./Icon";
 import LeadForm from "./LeadForm";
 import Reveal from "./Reveal";
+import { PracticeBadge } from "./CourseLanding";
 
 // LP do Projeto Trainee com a identidade clara das artes do Trainee (pedido da Juliana, 07/12/2026):
 // fundo claro com grão, luzes desfocadas bem suaves (rosa, violeta, ciano, verde), "PROJETO TRAINEE" numa caixa
@@ -11,9 +12,9 @@ import Reveal from "./Reveal";
 // Formato curto de captação: formulário no início e no fim, sem preço, data de início, depoimentos ou FAQ.
 // Estilos em components/trainee.css (prefixo .tr-), importados por app/projeto-trainee/page.tsx.
 
-function TitleBox({ page, as: Tag = "h1", small = false }: { page: TraineePage; as?: "h1" | "h2"; small?: boolean }) {
+function TitleBox({ page, as: Tag = "h1", small = false, onColor = false }: { page: TraineePage; as?: "h1" | "h2"; small?: boolean; onColor?: boolean }) {
   return (
-    <div className={`tr-title${small ? " tr-title--small" : ""}`}>
+    <div className={`tr-title${small ? " tr-title--small" : ""}${onColor ? " tr-title--on-color" : ""}`}>
       <span className="tr-title__glow" aria-hidden="true" />
       <Tag className="tr-title__name">
         <span className="tr-title__a">Projeto</span>
@@ -127,8 +128,11 @@ export default function TraineeLanding({ page, showPending = false }: { page: Tr
               </div>
 
               <div className="tr-hero__media">
-                <div className="tr-photo">
-                  <Image src={page.hero.image} alt={page.hero.imageAlt} fill sizes="(min-width: 992px) 340px, 90vw" priority />
+                <div className="tr-photo-wrap">
+                  <div className="tr-photo">
+                    <Image src={page.hero.image} alt={page.hero.imageAlt} fill sizes="(min-width: 992px) 340px, 90vw" priority />
+                  </div>
+                  <PracticeBadge badge={page.badge} />
                 </div>
                 <Facts page={page} />
               </div>
@@ -148,14 +152,33 @@ export default function TraineeLanding({ page, showPending = false }: { page: Tr
           </div>
         </section>
 
-        {/* PARA QUEM É */}
+        {/* FAIXA ANIMADA DE TEMAS */}
+        <div className="tr-marquee" aria-label="Temas praticados no Trainee">
+          <div className="tr-marquee__track">
+            {[0, 1].map((k) => (
+              <span className="tr-marquee__group" key={k} aria-hidden={k === 1}>
+                {page.topics.map((t) => (
+                  <span className="tr-marquee__item" key={t}>
+                    {t}
+                    <i aria-hidden="true" />
+                  </span>
+                ))}
+              </span>
+            ))}
+          </div>
+        </div>
+
+        {/* PARA QUEM É: as duas colunas dentro de um bloco branco */}
         <section className="tr-sec tr-paper" id="para-quem">
           <div className="container">
-            <div className="row g-4 g-lg-5 align-items-center">
+            <div className="tr-panel row g-4 g-lg-5 align-items-center mx-0">
               <div className="col-lg-5" data-reveal>
                 <Kicker>Para quem é</Kicker>
                 <h2 className="tr-h2">{page.audience.title}</h2>
                 <p className="tr-lead">{page.audience.intro}</p>
+                <div className="tr-panel__photo">
+                  <Image src={page.audience.image} alt={page.audience.imageAlt} fill sizes="(min-width: 992px) 440px, 90vw" />
+                </div>
               </div>
               <div className="col-lg-7" data-reveal>
                 <ul className="tr-list">
@@ -172,7 +195,8 @@ export default function TraineeLanding({ page, showPending = false }: { page: Tr
         </section>
 
         {/* COMO FUNCIONA */}
-        <section className="tr-sec tr-bg tr-bg--soft" id="como-funciona">
+        <section className="tr-sec tr-lilac" id="como-funciona">
+          <span className="tr-glow tr-glow--pink tr-glow--corner-l" aria-hidden="true" />
           <span className="tr-glow tr-glow--cyan tr-glow--corner" aria-hidden="true" />
           <div className="container">
             <div className="tr-head" data-reveal>
@@ -181,7 +205,7 @@ export default function TraineeLanding({ page, showPending = false }: { page: Tr
             </div>
             <ol className="tr-steps">
               {page.steps.map((s, i) => (
-                <li key={s.title} data-reveal>
+                <li key={s.title} data-reveal style={{ transitionDelay: `${i * 0.12}s` }}>
                   <span className="tr-steps__n" aria-hidden="true">
                     {i + 1}
                   </span>
@@ -200,7 +224,7 @@ export default function TraineeLanding({ page, showPending = false }: { page: Tr
         {/* CLÍNICA-ESCOLA: vídeo da supervisora + estrutura + fotos reais */}
         <section className="tr-sec tr-paper" id="clinica-escola">
           <div className="container">
-            <div className="row g-4 g-lg-5 align-items-center">
+            <div className="tr-panel row g-4 g-lg-5 align-items-center mx-0">
               <div className="col-lg-5 order-lg-2" data-reveal>
                 <Kicker>Clínica-Escola</Kicker>
                 <h2 className="tr-h2">{page.clinic.title}</h2>
@@ -239,41 +263,46 @@ export default function TraineeLanding({ page, showPending = false }: { page: Tr
           </div>
         </section>
 
-        {/* DIFERENCIAIS: lista com linhas finas, sem retângulos */}
+        {/* DIFERENCIAIS: bloco lilás com foto + lista em bloco branco */}
         <section className="tr-sec tr-bg" id="diferenciais">
           <span className="tr-glow tr-glow--pink tr-glow--corner-l" aria-hidden="true" />
           <span className="tr-glow tr-glow--green tr-glow--corner" aria-hidden="true" />
           <div className="container">
-            <div className="tr-head" data-reveal>
-              <Kicker>Diferenciais</Kicker>
-              <h2 className="tr-h2">Prática de verdade, com quem vive o consultório</h2>
+            <div className="tr-split">
+              <div className="tr-split__color" data-reveal>
+                <Kicker>Diferenciais</Kicker>
+                <h2 className="tr-h2">Prática de verdade, com quem vive o consultório</h2>
+                <div className="tr-split__photo">
+                  <Image src={page.featuresImage.src} alt={page.featuresImage.alt} fill sizes="(min-width: 992px) 420px, 90vw" />
+                </div>
+              </div>
+              <ul className="tr-features" data-reveal>
+                {page.features.map((f) => (
+                  <li key={f.title}>
+                    <span className="tr-features__ic" aria-hidden="true">
+                      <Icon name={f.icon} size={22} />
+                    </span>
+                    <div>
+                      <h3>{f.title}</h3>
+                      <p>{f.text}</p>
+                    </div>
+                  </li>
+                ))}
+              </ul>
             </div>
-            <ul className="tr-features">
-              {page.features.map((f) => (
-                <li key={f.title} data-reveal>
-                  <span className="tr-features__ic" aria-hidden="true">
-                    <Icon name={f.icon} size={22} />
-                  </span>
-                  <div>
-                    <h3>{f.title}</h3>
-                    <p>{f.text}</p>
-                  </div>
-                </li>
-              ))}
-            </ul>
           </div>
         </section>
 
         {/* CTA FINAL */}
         <section className="tr-sec tr-final tr-bg" id="contato-final">
-          <span className="tr-glow tr-glow--violet" aria-hidden="true" />
-          <span className="tr-glow tr-glow--cyan" aria-hidden="true" />
           <div className="container">
-            <div className="row g-4 g-lg-5 align-items-center">
+            <div className="tr-cta row g-4 g-lg-5 align-items-center mx-0">
+              <span className="tr-glow tr-glow--pink" aria-hidden="true" />
+              <span className="tr-glow tr-glow--cyan" aria-hidden="true" />
               <div className="col-lg-6" data-reveal>
                 <div className="tr-final__head">
                   <span className="tr-pill">Vagas limitadas</span>
-                  <TitleBox page={page} as="h2" small />
+                  <TitleBox page={page} as="h2" small onColor />
                 </div>
                 <ul className="tr-final__facts">
                   <li>

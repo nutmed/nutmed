@@ -743,3 +743,348 @@
     min-width: 72px;
   }
 }
+
+/* ---------- Rodada 2 (Juliana, 07/12/2026): blocos de destaque, cor e movimento ---------- */
+
+/* Luzes andando devagar ao fundo (bem suaves) */
+.tr-glow {
+  animation: tr-drift 18s ease-in-out infinite alternate;
+}
+.tr-glow--violet,
+.tr-glow--green {
+  animation-duration: 23s;
+  animation-direction: alternate-reverse;
+}
+@keyframes tr-drift {
+  0% {
+    transform: translate(0, 0) scale(1);
+  }
+  50% {
+    transform: translate(40px, -24px) scale(1.08);
+  }
+  100% {
+    transform: translate(-30px, 30px) scale(0.96);
+  }
+}
+
+/* Luz que passa pela caixa do nome */
+.tr-title::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(110deg, transparent 30%, rgba(255, 255, 255, 0.55) 48%, transparent 62%);
+  background-size: 250% 100%;
+  animation: tr-shine 6s ease-in-out infinite;
+}
+@keyframes tr-shine {
+  0%,
+  55% {
+    background-position: 130% 0;
+  }
+  100% {
+    background-position: -60% 0;
+  }
+}
+
+/* Selo em flor sobre a foto do hero */
+.tr-photo-wrap {
+  position: relative;
+}
+.tr-photo-wrap .practice-badge {
+  position: absolute;
+  right: -26px;
+  bottom: -22px;
+  z-index: 3;
+  display: grid;
+  place-items: center;
+}
+.tr-photo-wrap .practice-badge > svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.tr-photo-wrap .practice-badge .practice-badge__shape {
+  fill: #d93a9b;
+}
+.tr-photo:hover img,
+.tr-panel__photo:hover img,
+.tr-split__photo:hover img {
+  transform: scale(1.05);
+}
+.tr-photo img,
+.tr-panel__photo img,
+.tr-split__photo img,
+.tr-gallery__item img {
+  transition: transform 1.2s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+/* Faixa animada de temas: lilás das artes */
+.tr-marquee {
+  overflow: hidden;
+  background: linear-gradient(90deg, #5b57b8, #6a63d0 50%, #5f5abf);
+  color: #fff;
+  padding: 16px 0;
+  position: relative;
+}
+.tr-marquee__track {
+  display: flex;
+  width: max-content;
+  animation: marquee 38s linear infinite;
+}
+.tr-marquee__group {
+  display: flex;
+}
+.tr-marquee__item {
+  display: inline-flex;
+  align-items: center;
+  gap: 26px;
+  padding-right: 26px;
+  font-family: var(--font-title), sans-serif;
+  font-weight: 600;
+  font-size: 15px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.tr-marquee__item i {
+  width: 22px;
+  height: 4px;
+  border-radius: 2px;
+  background: var(--tr-rain);
+}
+
+/* Bloco de destaque: as duas colunas sobre um fundo branco arredondado */
+.tr-panel {
+  background: rgba(255, 255, 255, 0.82);
+  border: 1px solid #fff;
+  border-radius: 36px;
+  padding: 48px 40px;
+  box-shadow: 0 30px 70px rgba(36, 18, 79, 0.08);
+}
+.tr-panel > * {
+  padding-left: 0;
+  padding-right: 0;
+}
+@media (min-width: 992px) {
+  .tr-panel > .col-lg-5 {
+    padding-right: 28px;
+  }
+}
+.tr-panel__photo {
+  position: relative;
+  aspect-ratio: 16 / 10;
+  border-radius: 24px;
+  overflow: hidden;
+  margin-top: 26px;
+}
+.tr-panel__photo img {
+  object-fit: cover;
+  object-position: 40% 40%;
+}
+
+/* "Como funciona" em lilás, como a versão lilás da arte */
+.tr-lilac {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background: linear-gradient(165deg, #6a63d0 0%, #5b57b8 55%, #5f5abf 100%);
+  color: rgba(255, 255, 255, 0.9);
+}
+.tr-lilac::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='240' height='240'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .9 0'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>");
+  background-size: 240px 240px;
+  mix-blend-mode: overlay;
+  opacity: 0.5;
+}
+.tr-lilac > .container {
+  position: relative;
+  z-index: 1;
+}
+.tr-lilac .tr-glow {
+  opacity: 0.4;
+}
+.tr-lilac h2,
+.tr-lilac h3 {
+  color: #fff;
+}
+.tr-lilac .tr-kicker,
+.tr-lilac .tr-steps em {
+  color: #eeeaff;
+}
+.tr-lilac .tr-steps__n {
+  background: rgba(255, 255, 255, 0.16);
+  border: 2px solid rgba(255, 255, 255, 0.85);
+  color: #fff;
+  box-shadow: 0 0 24px rgba(255, 255, 255, 0.25);
+}
+.tr-lilac .tr-steps p {
+  color: rgba(255, 255, 255, 0.86);
+}
+.tr-lilac .tr-steps::before {
+  opacity: 0.9;
+}
+.tr-lilac .tr-steps__when {
+  color: #fff;
+}
+.tr-lilac .tr-steps__when svg {
+  color: #eeeaff;
+}
+.tr-lilac .tr-steps li:hover .tr-steps__n {
+  background: #fff;
+  color: var(--tr-violet);
+}
+.tr-steps__n {
+  transition: background 0.3s, color 0.3s;
+}
+
+/* Diferenciais: bloco lilás com foto + lista em bloco branco */
+.tr-split {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  border-radius: 36px;
+  overflow: hidden;
+  background: rgba(255, 255, 255, 0.85);
+  box-shadow: 0 30px 70px rgba(36, 18, 79, 0.1);
+}
+.tr-split__color {
+  background: linear-gradient(165deg, #6a63d0 0%, #5b57b8 100%);
+  color: #fff;
+  padding: 44px 36px;
+  display: flex;
+  flex-direction: column;
+}
+.tr-split__color .tr-kicker {
+  color: #eeeaff;
+}
+.tr-split__color h2 {
+  color: #fff;
+}
+.tr-split__photo {
+  position: relative;
+  flex: 1;
+  min-height: 220px;
+  border-radius: 22px;
+  overflow: hidden;
+  margin-top: 18px;
+}
+.tr-split__photo img {
+  object-fit: cover;
+}
+.tr-split .tr-features {
+  grid-template-columns: minmax(0, 1fr);
+  padding: 22px 40px;
+  margin: 0;
+  max-width: none;
+}
+.tr-split .tr-features li:first-child {
+  border-top: 0;
+}
+.tr-split .tr-features__ic {
+  background: var(--tr-lilac);
+  box-shadow: none;
+}
+
+/* CTA final: bloco lilás com luzes, caixa do nome em branco */
+.tr-final {
+  padding-top: 24px;
+}
+.tr-cta {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  border-radius: 40px;
+  padding: 56px 48px;
+  background: linear-gradient(150deg, #6a63d0 0%, #5b57b8 60%, #4c3fae 100%);
+  color: #fff;
+  box-shadow: 0 40px 80px rgba(60, 40, 160, 0.25);
+}
+.tr-cta > .tr-glow {
+  opacity: 0.45;
+}
+.tr-cta > [class*="col-"] {
+  position: relative;
+  z-index: 1;
+}
+.tr-cta .tr-pill {
+  color: #fff;
+}
+.tr-title--on-color {
+  border-color: #fff;
+}
+.tr-title--on-color .tr-title__a,
+.tr-title--on-color .tr-title__kicker {
+  color: #fff;
+}
+.tr-title--on-color .tr-title__b {
+  background: linear-gradient(90deg, #fff, #e9e3ff);
+  -webkit-background-clip: text;
+  background-clip: text;
+}
+.tr-title--on-color .tr-title__glow {
+  opacity: 0.9;
+}
+.tr-cta .tr-final__facts li {
+  color: #fff;
+  border-top-color: rgba(255, 255, 255, 0.28);
+}
+.tr-cta .tr-final__facts svg {
+  color: #eeeaff;
+}
+
+@media (max-width: 991.98px) {
+  .tr-split {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .tr-split__photo {
+    flex: none;
+    aspect-ratio: 16 / 10;
+  }
+}
+@media (max-width: 575.98px) {
+  .tr-panel {
+    padding: 30px 22px;
+    border-radius: 28px;
+  }
+  .tr-split__color {
+    padding: 32px 22px;
+  }
+  .tr-split .tr-features {
+    padding: 8px 22px;
+  }
+  .tr-cta {
+    padding: 34px 20px;
+    border-radius: 30px;
+  }
+  .tr-photo-wrap .practice-badge {
+    right: -6px;
+    bottom: -20px;
+    width: 116px;
+    height: 116px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .tr-glow,
+  .tr-title::after,
+  .tr-marquee__track {
+    animation: none;
+  }
+}
+/* Blocos com colunas do Bootstrap: sem o respiro vertical das calhas (o padding do bloco cuida disso) */
+.tr-panel,
+.tr-cta {
+  --bs-gutter-y: 0;
+  row-gap: 32px;
+}
+@media (min-width: 992px) {
+  .tr-panel > .col-lg-5.order-lg-2 {
+    padding-right: 0;
+    padding-left: 36px;
+  }
+}

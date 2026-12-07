@@ -25,7 +25,11 @@ export type TraineePage = {
   supervisors: string[];
   /** Dia da semana e local (sem data de início). */
   schedule: { days: string; hours: string; place: string };
-  audience: { title: string; intro: string; bullets: string[] };
+  /** Faixa animada de temas logo depois do hero. */
+  topics: string[];
+  audience: { title: string; intro: string; bullets: string[]; image: string; imageAlt: string };
+  /** Selo em flor (pontas arredondadas) sobre a foto do hero. */
+  badge: { ring: string; strong: string; text: string; label: string };
   steps: { tag: string; title: string; text: string }[];
   clinic: {
     title: string;
@@ -36,6 +40,8 @@ export type TraineePage = {
     gallery: { src: string; alt: string }[];
   };
   features: { icon: IconName; title: string; text: string }[];
+  /** Foto do bloco colorido dos diferenciais. */
+  featuresImage: { src: string; alt: string };
   pendingNotes: string[];
 };
 
@@ -67,6 +73,17 @@ export const projetoTrainee: TraineePage = {
   ],
   supervisors: ["Fernanda Osso", "Tamiris Rachid"],
   schedule: { days: "Terças-feiras, quinzenais", hours: "8h30 às 17h30", place: "Clínica-Escola NutMed · Centro do Rio" },
+  topics: [
+    "Acolhimento e vínculo",
+    "Anamnese nutricional",
+    "Antropometria",
+    "Bioimpedância",
+    "Exames laboratoriais",
+    "Plano alimentar",
+    "Webdiet",
+    "Discussão de caso",
+    "Conduta nutricional",
+  ],
   audience: {
     title: "Para quem quer atender em consultório com segurança",
     intro:
@@ -78,7 +95,11 @@ export const projetoTrainee: TraineePage = {
       "Definir metas e orientações que o paciente consegue seguir",
       "Discutir cada caso com quem tem anos de consultório",
     ],
+    // Magnific 33417238 (free), original em NutMED\fotos-trainee.
+    image: "/img/trainee/consulta-anotacoes.jpg",
+    imageAlt: "Nutricionista sorrindo enquanto anota a consulta, com a paciente de costas",
   },
+  badge: { ring: "PRÁTICA SUPERVISIONADA • CLÍNICA-ESCOLA •", strong: "50h", text: "de prática", label: "50 horas de prática supervisionada" },
   steps: [
     {
       tag: "Encontro 1",
@@ -142,6 +163,7 @@ export const projetoTrainee: TraineePage = {
       text: "Treinamento no software usado nas consultas da Clínica-Escola.",
     },
   ],
+  featuresImage: { src: "/img/clinica-escola/consulta-5.jpg", alt: "Atendimento supervisionado na Clínica-Escola NutMed" },
   pendingNotes: [
     "Supervisão: arte/carrossel citam Fernanda Osso e Tamiris Rachid; o site cita só Tamiris (turma 2027).",
     "Data de início (23/03/2027, terças 8h30-17h30) fica fora da LP pela regra das LPs; confirmar se o Trainee entra na exceção.",

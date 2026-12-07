@@ -26,7 +26,7 @@ function SectionTitle({ kicker, title, intro, light, center = true }: { kicker?:
 // Selo no modelo do selo de desconto dos posts: estrela recortada fúcsia, texto em volta girando devagar.
 const DEFAULT_BADGE = { ring: "AULAS PRÁTICAS • CLÍNICA ESCOLA • NUTMED •", strong: "Pacientes", text: "reais", label: "Aulas práticas com pacientes reais" };
 
-function PracticeBadge({ badge = DEFAULT_BADGE }: { badge?: typeof DEFAULT_BADGE }) {
+export function PracticeBadge({ badge = DEFAULT_BADGE }: { badge?: typeof DEFAULT_BADGE }) {
   return (
     <span className="practice-badge" aria-label={badge.label}>
       <svg className="practice-badge__shape" viewBox="0 0 100 100" aria-hidden="true">
