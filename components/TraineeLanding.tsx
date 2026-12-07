@@ -1,3 +1,4 @@
+import type { CSSProperties } from "react";
 import Image from "next/image";
 import type { TraineePage } from "@/content/projeto-trainee";
 import { SITE_URL } from "@/lib/site";
@@ -168,19 +169,21 @@ export default function TraineeLanding({ page, showPending = false }: { page: Tr
           </div>
         </div>
 
-        {/* PARA QUEM É: as duas colunas dentro de um bloco branco */}
+        {/* PARA QUEM É: seção aberta, sem bloco (variação entre as seções) */}
         <section className="tr-sec tr-paper" id="para-quem">
           <div className="container">
-            <div className="tr-panel row g-4 g-lg-5 align-items-center mx-0">
+            <div className="row g-5 align-items-center">
               <div className="col-lg-5" data-reveal>
+                <div className="tr-open-photo">
+                  <div className="tr-open-photo__img">
+                    <Image src={page.audience.image} alt={page.audience.imageAlt} fill sizes="(min-width: 992px) 460px, 90vw" />
+                  </div>
+                </div>
+              </div>
+              <div className="col-lg-7 ps-lg-5" data-reveal>
                 <Kicker>Para quem é</Kicker>
                 <h2 className="tr-h2">{page.audience.title}</h2>
                 <p className="tr-lead">{page.audience.intro}</p>
-                <div className="tr-panel__photo">
-                  <Image src={page.audience.image} alt={page.audience.imageAlt} fill sizes="(min-width: 992px) 440px, 90vw" />
-                </div>
-              </div>
-              <div className="col-lg-7" data-reveal>
                 <ul className="tr-list">
                   {page.audience.bullets.map((b) => (
                     <li key={b}>
@@ -263,12 +266,12 @@ export default function TraineeLanding({ page, showPending = false }: { page: Tr
           </div>
         </section>
 
-        {/* DIFERENCIAIS: bloco lilás com foto + lista em bloco branco */}
+        {/* DIFERENCIAIS: seção aberta, sem bloco */}
         <section className="tr-sec tr-bg" id="diferenciais">
           <span className="tr-glow tr-glow--pink tr-glow--corner-l" aria-hidden="true" />
           <span className="tr-glow tr-glow--green tr-glow--corner" aria-hidden="true" />
           <div className="container">
-            <div className="tr-split">
+            <div className="tr-split tr-split--open">
               <div className="tr-split__color" data-reveal>
                 <Kicker>Diferenciais</Kicker>
                 <h2 className="tr-h2">Prática de verdade, com quem vive o consultório</h2>
@@ -276,9 +279,9 @@ export default function TraineeLanding({ page, showPending = false }: { page: Tr
                   <Image src={page.featuresImage.src} alt={page.featuresImage.alt} fill sizes="(min-width: 992px) 420px, 90vw" />
                 </div>
               </div>
-              <ul className="tr-features" data-reveal>
-                {page.features.map((f) => (
-                  <li key={f.title}>
+              <ul className="tr-features">
+                {page.features.map((f, i) => (
+                  <li key={f.title} style={{ ["--i" as string]: i } as CSSProperties}>
                     <span className="tr-features__ic" aria-hidden="true">
                       <Icon name={f.icon} size={22} />
                     </span>

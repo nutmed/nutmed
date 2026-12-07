@@ -25,6 +25,7 @@
   position: relative;
   isolation: isolate;
   overflow: hidden;
+  overflow: clip; /* clip (e não hidden) para os cards empilháveis ficarem fixos na rolagem */
 }
 .tr-bg::after,
 .tr-paper::after {
@@ -1116,5 +1117,128 @@
     width: 2px;
     height: auto;
     background: linear-gradient(180deg, #e27be0, #8a5cff 40%, #2dd4e6 80%, #6cc24a);
+  }
+}
+
+/* Variação (Juliana): nem toda seção em bloco. Para quem é e Diferenciais ficam abertas */
+.tr-open-photo {
+  position: relative;
+  padding: 0 18px 18px 0;
+}
+.tr-open-photo::before {
+  content: "";
+  position: absolute;
+  inset: 18px 0 0 18px;
+  border-radius: 30px;
+  padding: 2px;
+  background: var(--tr-rain);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  opacity: 0.8;
+}
+.tr-open-photo__img {
+  position: relative;
+  aspect-ratio: 4 / 4.4;
+  border-radius: 28px;
+  overflow: hidden;
+  box-shadow: 0 24px 60px rgba(20, 15, 70, 0.14);
+}
+.tr-open-photo__img img {
+  object-fit: cover;
+  object-position: 40% 40%;
+  transition: transform 1.2s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.tr-open-photo:hover img {
+  transform: scale(1.05);
+}
+.tr-split--open {
+  background: none;
+  box-shadow: none;
+  border-radius: 0;
+  overflow: visible;
+  gap: 48px;
+}
+.tr-split--open .tr-split__color {
+  background: none;
+  color: inherit;
+  padding: 0;
+}
+.tr-split--open .tr-split__color .tr-kicker {
+  color: var(--tr-violet);
+}
+.tr-split--open .tr-split__color h2 {
+  color: var(--tr-ink, #1f1250);
+}
+.tr-split--open .tr-features {
+  padding: 0;
+}
+.tr-split--open .tr-features__ic {
+  background: #fff;
+  box-shadow: 0 8px 20px rgba(36, 18, 79, 0.08);
+}
+@media (max-width: 991.98px) {
+  .tr-split--open {
+    gap: 28px;
+  }
+  .tr-split--open .tr-split__color,
+  .tr-split--open .tr-features {
+    padding: 0;
+  }
+  .tr-open-photo__img {
+    aspect-ratio: 16 / 11;
+  }
+}
+
+/* Diferenciais em CARDS EMPILHÁVEIS (Juliana): cada card fixa no topo e o próximo sobe por cima */
+.tr-split--open {
+  align-items: start;
+}
+.tr-split--open .tr-split__color {
+  position: sticky;
+  top: 110px;
+}
+.tr-split--open .tr-features li {
+  position: sticky;
+  top: calc(104px + var(--i, 0) * 16px);
+  background: #fff;
+  border: 1px solid rgba(107, 63, 217, 0.1);
+  border-top: 0;
+  border-radius: 26px;
+  padding: 30px 32px;
+  margin-bottom: 26px;
+  box-shadow: 0 -10px 40px rgba(36, 18, 79, 0.08), 0 18px 40px rgba(36, 18, 79, 0.06);
+  min-height: 150px;
+  align-items: flex-start;
+}
+.tr-split--open .tr-features li::before {
+  content: "";
+  position: absolute;
+  left: 32px;
+  right: 32px;
+  top: 0;
+  height: 3px;
+  border-radius: 0 0 3px 3px;
+  background: var(--tr-rain);
+}
+.tr-split--open .tr-features li:last-child {
+  margin-bottom: 0;
+}
+.tr-split--open .tr-features__ic {
+  background: var(--tr-lilac);
+  box-shadow: none;
+}
+.tr-split--open .tr-features h3 {
+  font-size: 21px;
+}
+@media (max-width: 991.98px) {
+  .tr-split--open .tr-split__color {
+    position: static;
+  }
+  .tr-split--open .tr-features li {
+    top: calc(84px + var(--i, 0) * 12px);
+    padding: 24px 22px;
+    min-height: 0;
+    margin-bottom: 18px;
   }
 }
