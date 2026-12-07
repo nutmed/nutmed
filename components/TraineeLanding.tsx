@@ -5,6 +5,7 @@ import { SITE_URL } from "@/lib/site";
 import Icon from "./Icon";
 import LeadForm from "./LeadForm";
 import Reveal from "./Reveal";
+import ClinicPlan from "./ClinicPlan";
 import { PracticeBadge } from "./CourseLanding";
 
 // LP do Projeto Trainee com a identidade clara das artes do Trainee (pedido da Juliana, 07/12/2026):
@@ -238,6 +239,11 @@ export default function TraineeLanding({ page, showPending = false }: { page: Tr
                 </div>
               </div>
             </div>
+            <ClinicPlan
+              kicker="Por dentro da Clínica-Escola"
+              title="Prática real, com paciente de verdade"
+              intro="Enquanto você atende no consultório, a turma acompanha pelo espelho e discute o caso na sala ao lado."
+            />
           </div>
         </section>
 

@@ -6,6 +6,7 @@ import Botanical from "./Botanical";
 import Reveal from "./Reveal";
 import GlassLeaf from "./GlassLeaf";
 import PhotoCarousel from "./PhotoCarousel";
+import ClinicPlan from "./ClinicPlan";
 import OtherCourses from "./OtherCourses";
 
 // Formato curto de captação: desperta interesse e leva ao formulário.
@@ -371,6 +372,11 @@ export default function CourseLanding({ course, campaign, showPending = false }:
                   </a>
                 </div>
               </div>
+              <ClinicPlan
+                kicker="Por dentro da Clínica Escola"
+                title="Prática real, com paciente de verdade"
+                intro="Enquanto você atende no consultório, a turma acompanha pelo espelho e discute o caso na sala ao lado."
+              />
               {course.clinic.gallery && (
                 <div data-reveal>
                   <PhotoCarousel photos={course.clinic.gallery} label="Fotos da Clínica Escola NutMed" />

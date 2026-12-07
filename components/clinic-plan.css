@@ -1,0 +1,46 @@
+/* Planta da Clínica-Escola com hotspots (ClinicPlan.tsx) */
+.cplan{--cp-ink:#2B2766;--cp-muted:#5E5A86;--cp-v:#6B3FD9;--cp-p:#4F56A7;position:relative;margin-top:56px;padding:clamp(24px,4vw,48px) clamp(12px,3vw,40px) 28px;border-radius:32px;background:radial-gradient(45% 45% at 0 0,#e27be026,transparent 70%),radial-gradient(45% 50% at 100% 0,#8a5cff24,transparent 70%),radial-gradient(45% 45% at 100% 100%,#2dd4e61f,transparent 70%),#F6F4FB;color:var(--cp-ink)}
+.cplan__head{max-width:720px;margin:0 auto 28px;text-align:center}
+.cplan__kicker{display:inline-flex;align-items:center;gap:8px;background:#fff;border:1px solid #D9D3F1;border-radius:99px;padding:6px 14px;font:700 12px/1.2 Montserrat,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--cp-v)}
+.cplan__kicker:before{content:"";width:7px;height:7px;border-radius:50%;background:var(--cp-v)}
+.cplan__head h3{font:800 clamp(24px,3vw,34px)/1.15 Montserrat,sans-serif;color:var(--cp-ink);margin:14px 0 10px}
+.cplan__head p{margin:0;color:var(--cp-muted);font-size:clamp(15px,1.5vw,17px)}
+.cplan__plan{position:relative}
+.cplan__plan img{display:block;width:100%;height:auto}
+.cplan__plan--m{display:none;max-width:460px;margin:0 auto}
+@media (max-width:767.98px){.cplan__plan--d{display:none}.cplan__plan--m{display:block}}
+.cplan__hs{position:absolute;z-index:2;width:34px;height:34px;margin:-17px 0 0 -17px;padding:0;border-radius:50%;border:3px solid #fff;background:var(--cp-v);color:#fff;font:800 15px/1 Montserrat,sans-serif;cursor:pointer;box-shadow:0 4px 10px #2b276640;transition:transform .2s,background .2s}
+.cplan__hs span{position:relative;z-index:1}
+.cplan__hs:before,.cplan__hs:after{content:"";position:absolute;inset:-3px;border-radius:50%;border:2px solid var(--cp-v);opacity:0;animation:cplan-pulse 2.4s ease-out infinite}
+.cplan__hs:after{animation-delay:1.2s}
+.cplan__hs:hover,.cplan__hs.is-on{transform:scale(1.15);background:var(--cp-p)}
+.cplan__hs.is-on:before,.cplan__hs.is-on:after{border-color:var(--cp-p)}
+.cplan__hs:focus-visible{outline:3px solid #F47C3C;outline-offset:3px}
+@keyframes cplan-pulse{0%{transform:scale(1);opacity:.6}100%{transform:scale(2.3);opacity:0}}
+@keyframes cplan-pulse-m{0%{transform:scale(1);opacity:.55}100%{transform:scale(1.7);opacity:0}}
+@media (max-width:767.98px){.cplan__hs{width:28px;height:28px;margin:-14px 0 0 -14px;font-size:13px;border-width:2.5px}.cplan__hs:before,.cplan__hs:after{animation-name:cplan-pulse-m}}
+.cplan__card{position:absolute;z-index:5;width:290px;padding:15px 18px;border-radius:18px;background:#fff;box-shadow:0 18px 40px #2b276629,0 2px 6px #2b27661a;opacity:0;transform:translateY(8px) scale(.97);transition:opacity .28s,transform .28s;pointer-events:none;text-align:left}
+.cplan__card.is-show{opacity:1;transform:none}
+.cplan__card strong{display:flex;align-items:center;gap:10px;margin-bottom:6px;font:700 17px/1.25 Montserrat,sans-serif;color:var(--cp-ink)}
+.cplan__card strong i{flex:none;width:26px;height:26px;border-radius:50%;background:#EDE8FB;color:var(--cp-v);font:800 13px/26px Montserrat,sans-serif;font-style:normal;text-align:center}
+.cplan__card p{margin:0;font-size:15px;line-height:1.45;color:var(--cp-muted)}
+.cplan__ar{position:absolute;width:16px;height:16px;background:#fff;transform:rotate(45deg);border-radius:3px}
+.cplan__card.is-up .cplan__ar{bottom:-7px}.cplan__card.is-down .cplan__ar{top:-7px}
+@media (max-width:767.98px){.cplan__card{width:min(270px,78vw);padding:13px 15px}.cplan__card strong{font-size:15px}.cplan__card p{font-size:14px}}
+.cplan__dots{display:flex;justify-content:center;gap:4px;margin-top:22px}
+.cplan__dots button{width:24px;height:24px;padding:0;border:0;background:none;cursor:pointer;display:grid;place-items:center}
+.cplan__dots button:before{content:"";width:9px;height:9px;border-radius:9px;background:#D9D3F1;transition:width .3s,background .3s}
+.cplan__dots button.is-on:before{width:26px;background:var(--cp-v)}
+.cplan__addr{margin:10px 0 0;text-align:center;font-weight:600;font-size:14px;color:#958EC4}
+@media (prefers-reduced-motion:reduce){.cplan__hs:before,.cplan__hs:after{animation:none}.cplan__card{transition:none}}
+
+/* Celular: números fixos + legenda embaixo */
+.cplan__hs--static{display:grid;place-items:center;box-sizing:border-box;cursor:default;pointer-events:none}
+.cplan__hs--static:before,.cplan__hs--static:after{animation:none;display:none}
+.cplan__legend{display:none;list-style:none;margin:26px 0 0;padding:0;text-align:left}
+.cplan__legend li{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-top:1px solid #E4E0F5}
+.cplan__legend li:first-child{border-top:0}
+.cplan__legend i{flex:none;width:28px;height:28px;border-radius:50%;background:var(--cp-v);color:#fff;font:800 13px/28px Montserrat,sans-serif;font-style:normal;text-align:center;box-shadow:0 0 0 3px #fff,0 3px 8px #2b276633}
+.cplan__legend strong{display:block;font:700 16px/1.3 Montserrat,sans-serif;color:var(--cp-ink);margin:3px 0 3px}
+.cplan__legend p{margin:0;font-size:15px;line-height:1.45;color:var(--cp-muted)}
+@media (max-width:767.98px){.cplan__legend{display:block}.cplan__dots{display:none}.cplan__head p .cplan__tap{display:none}}
