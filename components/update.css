@@ -533,6 +533,7 @@
 .up-teacher__photo img {
   object-fit: cover;
 }
+.up-teacher__role { margin: 6px 0 0; color: var(--muted, #5B5470); font-weight: 600; }
 .up-teacher h2 {
   font-size: 28px !important;
 }

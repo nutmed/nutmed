@@ -225,11 +225,15 @@ export default function UpdateLanding({ course, campaign }: { course: Course; ca
                 <div>
                   <Kicker>Quem ensina</Kicker>
                   <h2>{t.name}</h2>
-                  <ul className="up-dash up-dash--inline">
-                    {t.bio.map((b) => (
-                      <li key={b}>{b}</li>
-                    ))}
-                  </ul>
+                  {t.bio.length > 0 ? (
+                    <ul className="up-dash up-dash--inline">
+                      {t.bio.map((b) => (
+                        <li key={b}>{b}</li>
+                      ))}
+                    </ul>
+                  ) : (
+                    <p className="up-teacher__role">{t.role}</p>
+                  )}
                 </div>
               </div>
             </div>

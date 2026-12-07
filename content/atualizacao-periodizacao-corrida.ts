@@ -15,7 +15,8 @@ export const atualizacaoPeriodizacaoCorrida: Course = {
   ctaImage: "/img/turma-evento-provisoria.jpg",
   tape: S.TAPE,
   rdConversionId: "Atualização Periodização Nutricional do Atleta de Corrida",
-  // startLabel: "Sábado, dd de mês", // data da próxima turma: aguardando a NutMED
+  startLabel: "Sábado, 27/02/2027", // próxima turma (planilha da NutMED, via Juliana 07/12/2026)
+  coordinator: { name: "Letícia Penedo", role: "Professora do curso", bio: [] },
   featuresGrid: true,
   seo: {
     title: "Periodização Nutricional do Atleta de Corrida | Curso de atualização | NutMed",
@@ -26,7 +27,7 @@ export const atualizacaoPeriodizacaoCorrida: Course = {
     kicker: "Curso de atualização presencial",
     title: "Periodização Nutricional",
     highlight: "do Atleta de Corrida",
-    footer: "Dos 5 km à ultramaratona · Presencial ou ao vivo",
+    footer: "Sábado, 27/02/2027 · Presencial ou ao vivo",
     image: "/img/og/periodizacao-corrida-og.jpg",
   },
   badge: {
