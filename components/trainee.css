@@ -1242,3 +1242,18 @@
     margin-bottom: 18px;
   }
 }
+
+/* Como funciona centralizado (Juliana): número no meio da coluna, linha entre os círculos */
+@media (min-width: 992px) {
+  .tr-steps li {
+    text-align: center;
+  }
+  .tr-steps__n {
+    margin-left: auto;
+    margin-right: auto;
+  }
+  .tr-steps li:not(:last-child)::after {
+    left: calc(50% + 39px);
+    right: calc(-50% + 3px);
+  }
+}

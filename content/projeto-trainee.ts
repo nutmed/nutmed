@@ -96,7 +96,7 @@ export const projetoTrainee: TraineePage = {
       "Discutir cada caso com quem tem anos de consultório",
     ],
     // Magnific 33417238 (free), original em NutMED\fotos-trainee.
-    image: "/img/trainee/consulta-anotacoes.jpg",
+    image: "/img/trainee/consulta-anotacoes-d.jpg",
     imageAlt: "Nutricionista sorrindo enquanto anota a consulta, com a paciente de costas",
   },
   badge: { ring: "PRÁTICA SUPERVISIONADA • CLÍNICA-ESCOLA •", strong: "50h", text: "de prática", label: "50 horas de prática supervisionada" },
