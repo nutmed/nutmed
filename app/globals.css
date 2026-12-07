@@ -2169,6 +2169,19 @@ a {
 .coord-photo img {
   object-fit: cover;
 }
+/* Sem foto (ex.: professora de curso de atualização): iniciais sobre o degradê da marca. */
+.coord-photo--initials {
+  display: grid;
+  place-items: center;
+  background: linear-gradient(135deg, var(--nm-secondary), var(--nm-primary));
+}
+.coord-photo--initials span {
+  font-family: var(--font-title), sans-serif;
+  font-size: 44px;
+  font-weight: 700;
+  color: #fff;
+  letter-spacing: 0.04em;
+}
 .coord-card h3 {
   font-size: 24px;
   line-height: 1.25;
@@ -3973,6 +3986,156 @@ a {
     padding: 7px 14px;
   }
 }
+
+/* ---------- Versão clara (look: "light"), cursos de atualização ----------
+   Lilás claro das artes novas (12/2026): fundo #F4F0FB com luzes lilás e rosadas bem suaves, texto #24124F,
+   destaque violeta #6B3FD9, botão laranja de sempre. */
+.lp-light {
+  --lt-ink: #24124f;
+  --lt-ac: #6b3fd9;
+  --lt-soft: #ede6fb;
+  --lt-line: #e2d9f5;
+}
+.lp-light .lp-header {
+  background: rgba(250, 248, 254, 0.92);
+  border-bottom-color: var(--lt-line);
+}
+.lp-light .hero,
+.lp-light .post-bg {
+  color: var(--lt-ink);
+  background:
+    radial-gradient(55% 55% at 0% 0%, #e4dbfa 0%, rgba(228, 219, 250, 0) 70%),
+    radial-gradient(50% 50% at 100% 100%, #f6dcef 0%, rgba(246, 220, 239, 0) 72%),
+    linear-gradient(165deg, #f8f6fc 0%, #f1ecfa 55%, #ece5f8 100%);
+}
+.lp-light .post-bg {
+  background:
+    radial-gradient(50% 55% at 100% 0%, #f3d9ee 0%, rgba(243, 217, 238, 0) 70%),
+    radial-gradient(55% 55% at 0% 100%, #ddd3f7 0%, rgba(221, 211, 247, 0) 72%),
+    linear-gradient(195deg, #f7f4fc 0%, #eee8f9 100%);
+}
+.lp-light .grain::after {
+  mix-blend-mode: multiply;
+}
+.lp-light .cobrand,
+.lp-light .hero-modality {
+  color: var(--lt-ac);
+}
+.lp-light .hero-kicker,
+.lp-light .hero-modality b {
+  color: var(--lt-ink);
+}
+.lp-light .hero-sub {
+  color: #3d3357;
+}
+.lp-light .glass-card {
+  background: rgba(255, 255, 255, 0.88);
+  border-color: #fff;
+  box-shadow: 0 18px 40px rgba(75, 35, 160, 0.12);
+  color: var(--lt-ink);
+}
+.lp-light .hero-card h1,
+.lp-light .feature-card h3,
+.lp-light .glass-card--small h3 {
+  color: var(--lt-ink);
+}
+.lp-light .hero-card h1 span {
+  color: var(--lt-ac);
+  font-weight: 700;
+}
+.lp-light .feature-card p,
+.lp-light .glass-card--small p {
+  color: #4a4163;
+}
+.lp-light .hero-chips li {
+  background: #fff;
+  border-color: var(--lt-line);
+  color: var(--lt-ink);
+}
+.lp-light .hero-chips li svg,
+.lp-light .hero-modes svg {
+  color: var(--lt-ac);
+}
+.lp-light .hero-modes {
+  color: var(--lt-ink);
+}
+.lp-light .feature-icon {
+  background: var(--lt-soft);
+  color: var(--lt-ac);
+}
+.lp-light .deco,
+.lp-light .botanical {
+  color: rgba(107, 63, 217, 0.35);
+}
+.lp-light .section-title--light h2 {
+  color: var(--lt-ink);
+}
+.lp-light .section-title--light p {
+  color: #4a4163;
+}
+.lp-light .section-title--light .kicker {
+  color: #fff;
+  background: linear-gradient(90deg, var(--lt-ac) 0%, #8f6be6 45%, rgba(143, 107, 230, 0) 100%);
+}
+.lp-light .cta-photo::after {
+  background:
+    linear-gradient(180deg, rgba(244, 240, 251, 0.35) 0%, rgba(244, 240, 251, 0.75) 100%),
+    linear-gradient(120deg, rgba(228, 219, 250, 0.7) 0%, rgba(246, 220, 239, 0.5) 100%);
+}
+.lp-light .cta-final {
+  background: #ece5f8;
+}
+.lp-light .glass-stage__proof {
+  color: var(--lt-ink);
+}
+.lp-light .lp-footer img {
+  filter: none;
+}
+.lp-light .hero-badges {
+  background: rgba(255, 255, 255, 0.7);
+  border-color: var(--lt-line);
+}
+
+/* Cursos de atualização: "Curso de" pequeno + "atualização" em itálico serifado (pedido da Juliana, 2026-12-07). */
+.hero-kicker--upd {
+  text-transform: none;
+  letter-spacing: 0;
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 0 14px;
+}
+.hero-kicker--upd small {
+  font-family: var(--font-title), sans-serif;
+  font-size: 0.4em;
+  font-weight: 600;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+}
+.hero-kicker--upd em {
+  font-family: var(--font-script), Georgia, serif;
+  font-style: italic;
+  font-weight: 500;
+  font-size: 1.32em;
+  line-height: 0.95;
+  letter-spacing: -0.01em;
+}
+.lp-light .hero-kicker--upd em {
+  background: linear-gradient(90deg, #6b3fd9, #b04fc4);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  padding-right: 0.08em;
+}
+.hero-kicker--upd {
+  margin-bottom: 26px;
+}
+@media (max-width: 991.98px) {
+  .hero-kicker--upd {
+    margin-bottom: 16px;
+  }
+}
+
 
 /* Seções extras do catálogo (ex.: Projeto Trainee) logo abaixo da grade das pós: sem respiro duplo. */
 .catalog--extra {

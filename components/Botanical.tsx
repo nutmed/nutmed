@@ -12,6 +12,9 @@
 // Com theme="feeding" (Terapia Alimentar): sprig → pratinho infantil com divisórias e carinha sorrindo,
 // leaf → toque de chef (aulas práticas no laboratório), rosemary → colher infantil.
 
+// Com theme="supplement" (atualização em Suplementação em Pediatria): sprig → frasco conta-gotas com rótulo,
+// leaf → cápsulas soltas com gotas, rosemary → colher dosadora.
+
 // Com theme="management" (MBA em Gestão de Negócios de Alimentação e Nutrição): sprig → prancheta com checklist,
 // leaf → cloche de serviço sobre a bandeja, rosemary → termômetro de alimentos (espeto).
 // Com theme="quality" (MBA em Gestão da Qualidade e Segurança de Alimentos): sprig → lupa sobre uma gota (análise),
@@ -21,7 +24,7 @@
 // Com theme="mentoring" (Mentoria NutMed: do diploma à carreira clínica): sprig → bússola (direção de carreira),
 // leaf → balões de conversa (mentora por perto), rosemary → caderno espiral com o plano de carreira.
 
-type Props = { className?: string; variant?: "sprig" | "leaf" | "rosemary"; theme?: "herbs" | "clinical" | "sport" | "maternal" | "onco" | "woman" | "feeding" | "management" | "quality" | "mentoring" | "exam" };
+type Props = { className?: string; variant?: "sprig" | "leaf" | "rosemary"; theme?: "herbs" | "clinical" | "sport" | "maternal" | "onco" | "woman" | "feeding" | "management" | "quality" | "mentoring" | "exam" | "supplement" };
 
 export default function Botanical({ className = "", variant = "sprig", theme = "herbs" }: Props) {
   if (theme === "exam") {
@@ -159,6 +162,44 @@ export default function Botanical({ className = "", variant = "sprig", theme = "
         <path d="M76 108l10 10 18-22M120 110h70M76 168l10 10 18-22M120 170h70M120 230h56" />
         <rect x="74" y="216" width="26" height="26" rx="6" />
         <path d="M120 284h40" />
+      </svg>
+    );
+  }
+  if (theme === "supplement") {
+    if (variant === "leaf") {
+      return (
+        <svg className={`botanical ${className}`} viewBox="0 0 200 260" fill="none" aria-hidden="true">
+          <g transform="rotate(-28 80 120)">
+            <rect x="40" y="96" width="96" height="44" rx="22" />
+            <path d="M88 96v44" />
+          </g>
+          <g transform="rotate(22 140 190)">
+            <rect x="104" y="170" width="76" height="36" rx="18" />
+            <path d="M142 170v36" />
+          </g>
+          <path d="M60 196c0 10-8 18-16 18s-16-8-16-18c0-12 16-30 16-30s16 18 16 30Z" />
+          <path d="M166 70c0 8-6 14-12 14s-12-6-12-14c0-9 12-22 12-22s12 13 12 22Z" />
+        </svg>
+      );
+    }
+    if (variant === "rosemary") {
+      return (
+        <svg className={`botanical ${className}`} viewBox="0 0 120 320" fill="none" aria-hidden="true">
+          <path d="M30 40c0-10 14-18 30-18s30 8 30 18v20c0 16-14 26-30 26S30 76 30 60V40Z" />
+          <path d="M30 46h60" />
+          <path d="M54 86h12v200c0 8-3 14-6 14s-6-6-6-14V86Z" />
+          <path d="M60 120v20M60 160v20M60 200v20" />
+        </svg>
+      );
+    }
+    return (
+      <svg className={`botanical ${className}`} viewBox="0 0 260 340" fill="none" aria-hidden="true">
+        <path d="M112 34h36v30h-36z" />
+        <path d="M118 64h24v24h-24z" />
+        <path d="M128 16c0-6 4-10 2-14M132 16v18" />
+        <path d="M94 88h72c14 0 24 10 24 24v168c0 16-12 28-28 28H98c-16 0-28-12-28-28V112c0-14 10-24 24-24Z" />
+        <rect x="88" y="150" width="84" height="86" rx="12" />
+        <path d="M130 172c0 0 18 20 18 32 0 10-8 18-18 18s-18-8-18-18c0-12 18-32 18-32Z" />
       </svg>
     );
   }

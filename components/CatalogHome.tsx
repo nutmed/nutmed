@@ -42,7 +42,7 @@ function Card({ item }: { item: CatalogItem }) {
             ))
           ) : (
             <a href={item.href} className="btn-nm btn-nm--sm btn-nm--accent" data-cta={`catalogo-${item.key}`} data-keep-query>
-              {item.cta ?? `Conhecer ${item.group === "mba" ? "o MBA" : item.group === "pratica" ? "o projeto" : item.group === "preparatorio" ? "o preparatório" : "a pós"}`} <Icon name="arrow" size={16} />
+              {item.cta ?? `Conhecer ${item.group === "mba" ? "o MBA" : item.group === "pratica" ? "o projeto" : item.group === "preparatorio" ? "o preparatório" : item.group === "atualizacao" ? "o curso" : "a pós"}`} <Icon name="arrow" size={16} />
             </a>
           )}
         </div>
@@ -55,6 +55,7 @@ const EXTRA_GROUPS: { group: CatalogItem["group"]; id: string; kicker: string; t
   { group: "pratica", id: "pratica", kicker: "Prática supervisionada", title: "Atendimento com pacientes reais" },
   { group: "mentoria", id: "mentoria", kicker: "Mentoria", title: "Do diploma à carreira clínica" },
   { group: "preparatorio", id: "preparatorio", kicker: "Preparatório", title: "Concursos e residências" },
+  { group: "atualizacao", id: "atualizacao", kicker: "Cursos curtos", title: "Cursos de atualização" },
 ];
 
 export default function CatalogHome() {

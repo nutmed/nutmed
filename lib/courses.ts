@@ -7,6 +7,7 @@ import * as onco from "@/content/pos-nutricao-oncologia";
 import * as mulher from "@/content/pos-nutricao-saude-da-mulher";
 import * as terapia from "@/content/pos-terapia-alimentar";
 import * as mbaUan from "@/content/mba-gestao-de-uan";
+import * as updPeriodizacao from "@/content/atualizacao-periodizacao-corrida";
 import * as mbaQualidade from "@/content/mba-gestao-da-qualidade";
 import * as mentoria from "@/content/mentoria-nutricionistas";
 import * as preparatorio from "@/content/preparatorio-residencias";
@@ -40,6 +41,8 @@ export const courses: Course[] = [
   // Preparatório para Concursos e Residências (curso livre): presencial 3 em 1 e EAD.
   preparatorio.preparatorioResidenciasPresencial,
   preparatorio.preparatorioResidenciasEad,
+  // Cursos de atualização PRESENCIAIS (não são pós; as online não têm LP, decisão da NutMED 2026-12-07).
+  updPeriodizacao.atualizacaoPeriodizacaoCorrida,
 ];
 
 export const choosers: CourseChooser[] = [

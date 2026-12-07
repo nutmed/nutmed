@@ -11,6 +11,7 @@ import * as mbaQualidade from "@/content/mba-gestao-da-qualidade";
 import { projetoTrainee } from "@/content/projeto-trainee";
 import * as mentoria from "@/content/mentoria-nutricionistas";
 import * as preparatorio from "@/content/preparatorio-residencias";
+import * as updPeriodizacao from "@/content/atualizacao-periodizacao-corrida";
 
 // Catálogo da home (materiais.nutmed.com.br/): um card por curso que já tem LP.
 // Cursos com presencial e EAD levam para a página de escolha e mostram um botão para cada LP.
@@ -18,7 +19,7 @@ import * as preparatorio from "@/content/preparatorio-residencias";
 export type CatalogItem = {
   key: string;
   /** "pos" e "mba" ficam na grade principal; os outros grupos ganham seção própria na home (CatalogHome). */
-  group: "pos" | "mba" | "pratica" | "mentoria" | "preparatorio";
+  group: "pos" | "mba" | "pratica" | "mentoria" | "preparatorio" | "atualizacao";
   title: string;
   highlight: string;
   blurb: string;
@@ -31,7 +32,14 @@ export type CatalogItem = {
   cta?: string;
 };
 
-const label = (c: Course) => (c.modality === "presencial" ? "Presencial 3 em 1" : "EAD");
+const label = (c: Course) =>
+  c.program === "atualizacao"
+    ? c.modality === "presencial"
+      ? "Presencial ou online"
+      : "Online"
+    : c.modality === "presencial"
+      ? "Presencial 3 em 1"
+      : "EAD";
 const opts = (...cs: Course[]) =>
   cs.map((c) => ({ label: label(c), href: `/${c.slug}`, modality: c.modality ?? "presencial" }));
 
@@ -52,7 +60,7 @@ function fromChooser(key: string, ch: CourseChooser, blurb: string): CatalogItem
 function fromCourse(key: string, c: Course, blurb: string, title?: { title: string; highlight: string }): CatalogItem {
   return {
     key,
-    group: c.program === "mba" ? "mba" : "pos",
+    group: c.program === "mba" ? "mba" : c.program === "atualizacao" ? "atualizacao" : "pos",
     title: title?.title ?? c.hero.title,
     highlight: title?.highlight ?? c.hero.highlight,
     blurb,
@@ -138,5 +146,11 @@ export const catalog: CatalogItem[] = [
     "preparatorio",
     preparatorio.preparatorioResidenciasEscolha,
     "Residência em Nutrição e concursos: apostilas com o que mais cai, provas anteriores e simulados corrigidos pelos professores.",
+  ),
+  // Cursos de atualização presenciais: seção "Cursos de atualização" da home.
+  fromCourse(
+    "atualizacao-periodizacao",
+    updPeriodizacao.atualizacaoPeriodizacaoCorrida,
+    "Presencial ou ao vivo: periodização nutricional do corredor, da curta distância ao ultramaratonista, com casos clínicos.",
   ),
 ];

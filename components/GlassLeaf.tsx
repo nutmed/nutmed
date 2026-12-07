@@ -11,7 +11,7 @@
 // shape="star" (estrela, como nos selos das artes da mentoria) e shape="bubble" (balão de conversa) são as versões da Mentoria NutMed.
 // shape="cross" e shape="heart" são as versões de saúde (cruz e coração com batimento) para LPs clínicas.
 
-export default function GlassLeaf({ id, className = "", shape = "leaf" }: { id: string; className?: string; shape?: "leaf" | "cross" | "heart" | "dumbbell" | "bolt" | "drop" | "ribbon" | "venus" | "flower" | "apple" | "chart" | "cloche" | "shield" | "star" | "bubble" }) {
+export default function GlassLeaf({ id, className = "", shape = "leaf" }: { id: string; className?: string; shape?: "leaf" | "cross" | "heart" | "dumbbell" | "bolt" | "drop" | "ribbon" | "venus" | "flower" | "apple" | "chart" | "cloche" | "shield" | "star" | "bubble" | "capsule" }) {
   return (
     <svg className={`glass-leaf ${className}`} viewBox="0 0 120 160" aria-hidden="true">
       <defs>
@@ -82,6 +82,13 @@ export default function GlassLeaf({ id, className = "", shape = "leaf" }: { id: 
           <path d="M40 78l14 14 28-30" fill="none" stroke="#fff" strokeOpacity=".85" strokeWidth="7" strokeLinecap="round" strokeLinejoin="round" />
           <ellipse cx="34" cy="52" rx="5" ry="14" fill="#fff" opacity=".4" transform="rotate(-14 34 52)" />
         </>
+      )}
+      {shape === "capsule" && (
+        <g transform="rotate(-35 60 80)">
+          <path d="M60 22a26 26 0 0 1 26 26v32H34V48a26 26 0 0 1 26-26Z" fill="#fff" fillOpacity=".55" stroke={`url(#${id}-s)`} strokeWidth="2.5" />
+          <path d="M34 80h52v32a26 26 0 0 1-52 0V80Z" fill={`url(#${id}-f)`} stroke={`url(#${id}-s)`} strokeWidth="2.5" />
+          <ellipse cx="46" cy="56" rx="5" ry="16" fill="#fff" opacity=".5" />
+        </g>
       )}
       {shape === "apple" && (
         <>

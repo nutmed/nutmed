@@ -55,8 +55,8 @@ export type Coordinator = {
   role: string;
   /** Currículo em tópicos curtos. */
   bio: string[];
-  /** Foto quadrada em /public (ex.: /img/coord/jamile-nogueira-2026.jpg). */
-  photo: string;
+  /** Foto quadrada em /public (ex.: /img/coord/jamile-nogueira-2026.jpg). Sem foto, mostra as iniciais. */
+  photo?: string;
 };
 
 export type Modality = "presencial" | "ead";
@@ -104,16 +104,23 @@ export type Course = {
    * "onco": laço da conscientização, mãos acolhendo um coração e hélice de DNA em traço fino, laço e coração de vidro.
    * "quality": lupa sobre uma gota, placa de Petri e tubo de ensaio em traço fino, escudo com check e gota de vidro.
    * "exam": folha de gabarito, caderno com marca-texto e lápis em traço fino, símbolo de % e selo de aprovado de vidro.
+   * "supplement": frasco conta-gotas, cápsulas com gotas e colher dosadora em traço fino, cápsula e gota de vidro.
    * "management": prancheta com checklist, cloche de serviço e termômetro de alimentos em traço fino, gráfico de barras e cloche de vidro.
    * "mentoring": bússola, balão de conversa e caderno com o plano de carreira em traço fino, estrela e balão de vidro.
    */
-  theme?: "herbs" | "clinical" | "sport" | "maternal" | "onco" | "woman" | "feeding" | "management" | "quality" | "mentoring" | "exam";
+  theme?: "herbs" | "clinical" | "sport" | "maternal" | "onco" | "woman" | "feeding" | "management" | "quality" | "mentoring" | "exam" | "supplement";
   /**
    * "mba": textos no masculino ("Reconhecido pelo MEC", "condições do MBA"). Padrão: pós-graduação.
    * "mentoria": Mentoria NutMed (não é pós: sem MEC, título com o lettering fino em ciano das artes da mentoria).
+   * "atualizacao": curso curto de atualização (não é pós): sem selo MEC, sem Laboratório no topo, kicker do hero = hero.eyebrow.
    * "preparatorio": curso livre preparatório; sem selo do MEC e sem faixa do laboratório; o hero usa o campo `prep` (PrepLanding).
    */
-  program?: "mba" | "mentoria" | "preparatorio";
+  program?: "mba" | "mentoria" | "preparatorio" | "atualizacao";
+  /**
+   * "light": versão clara (lilás claro das artes novas de 12/2026), usada nas LPs de atualização para
+   * diferenciar das pós. Padrão: roxo escuro.
+   */
+  look?: "light";
   /** Data de início para o selo de vidro do CTA final, ex.: "13 de março" */
   startLabel?: string;
   /** Foto de fundo (desfocada) do CTA final */
@@ -146,7 +153,7 @@ export type Course = {
   // Mentoria: a jornada encontro a encontro (escada do diploma à carreira clínica).
   journey?: { title: string; text: string; place?: string }[];
   /** Círculo de vidro do CTA final: tipo de pós e nome curto do curso. */
-  cta?: { pill: string; title: string; highlight: string };
+  cta?: { pill: string; title: string; highlight: string; /** Linha abaixo do título (sem data). Padrão: "Reconhecida pelo MEC". */ note?: string };
   hero: {
     eyebrow: string;
     /** Linha acima do card do título, ex.: Modalidade **3** em 1. Sem ela, mostra "Modalidade 3 em 1". */
@@ -158,12 +165,22 @@ export type Course = {
     seals: string[];
     image?: string;
     imageAlt?: string;
+    /** Enquadramento da foto quando ela é cortada (CSS object-position), ex.: "85% 50%". */
+    imagePosition?: string;
   };
   stats: Stat[];
   /** Faixa animada de temas logo abaixo dos números. */
   topics?: string[];
   audience: { title: string; intro: string; bullets: string[] };
-  hook?: { kicker: string; title: string; text: string; icon?: IconName; stat?: Stat };
+  hook?: {
+    kicker: string;
+    title: string;
+    text: string;
+    icon?: IconName;
+    stat?: Stat;
+    /** Infográfico em linha (ex.: distâncias de prova 5 km → Ultra) no lugar do número grande. */
+    scale?: { steps: string[]; label: string };
+  };
   modules: { title: string; intro: string; groups: ModuleGroup[] };
   /** Modalidades lado a lado (ex.: presencial e online). Aparece depois do conteúdo; no celular vira lista. */
   formats?: {

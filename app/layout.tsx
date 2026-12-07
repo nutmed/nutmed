@@ -36,6 +36,14 @@ const italiana = localFont({
   variable: "--font-lettering",
   display: "swap",
   preload: false,
+});
+// Itálico decorativo (títulos estilizados, ex.: "Curso de atualização").
+const playfair = localFont({
+  src: "./fonts/playfair-display-latin-wght-italic.woff2",
+  weight: "400 900",
+  style: "italic",
+  variable: "--font-script",
+  display: "swap",
   fallback: ["Georgia", "serif"],
 });
 
@@ -59,7 +67,7 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="pt-BR" className={`${montserrat.variable} ${openSans.variable} ${italiana.variable}`}>
+    <html lang="pt-BR" className={`${montserrat.variable} ${openSans.variable} ${italiana.variable} ${playfair.variable}`}>
       <body>
         {GTM_ID && (
           <>

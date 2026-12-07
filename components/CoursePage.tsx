@@ -1,6 +1,7 @@
 import CourseLanding from "@/components/CourseLanding";
 import MentoriaLanding from "@/components/MentoriaLanding";
 import PrepLanding from "@/components/PrepLanding";
+import UpdateLanding from "@/components/UpdateLanding";
 import { activeCampaign } from "@/lib/campaign";
 import { courseJsonLd } from "@/lib/jsonld";
 import type { Course } from "@/content/types";
@@ -12,7 +13,9 @@ export default function CoursePage({ course }: { course: Course }) {
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(courseJsonLd(course)) }} />
-      {course.program === "mentoria" ? (
+      {course.program === "atualizacao" ? (
+        <UpdateLanding course={course} campaign={activeCampaign(course)} />
+      ) : course.program === "mentoria" ? (
         <MentoriaLanding course={course} campaign={activeCampaign(course)} />
       ) : course.prep ? (
         <PrepLanding course={course} />
