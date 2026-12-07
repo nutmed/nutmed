@@ -3945,3 +3945,11 @@ a {
 .catalog-hero__title strong {
   font-weight: 800;
 }
+
+/* Celular: respiro lateral nas seções (o "Para quem é" ficava colado à esquerda) */
+@media (max-width: 767px) {
+  .sec > .container {
+    padding-left: 24px;
+    padding-right: 24px;
+  }
+}
