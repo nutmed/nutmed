@@ -24,7 +24,8 @@ export type TraineePage = {
   facts: { value: string; unit?: string; label: string }[];
   supervisors: string[];
   /** Dia da semana e local (sem data de início). */
-  schedule: { days: string; hours: string; place: string };
+  /** Início da próxima turma (curso presencial mostra a data: NutMED, 07/12/2026). */
+  schedule: { start: string; startIso: string; days: string; hours: string; place: string };
   /** Faixa animada de temas logo depois do hero. */
   topics: string[];
   audience: { title: string; intro: string; bullets: string[]; image: string; imageAlt: string };
@@ -52,12 +53,12 @@ export const projetoTrainee: TraineePage = {
   seo: {
     title: "Projeto Trainee: Atendimento em Nutrição Clínica | NutMed",
     description:
-      "Treinamento prático supervisionado com pacientes reais na Clínica-Escola NutMed: 50h com certificado, 6 encontros. Para nutricionistas e formandos.",
+      "Treinamento prático supervisionado com pacientes reais na Clínica-Escola NutMed: início 23/03/2027, 50h com certificado, 6 encontros. Para nutricionistas e formandos.",
   },
   og: {
     image: "/img/og/trainee-og.jpg",
     kicker: "Treinamento prático supervisionado",
-    footer: "50h com certificado · Clínica-Escola NutMed · Rio de Janeiro",
+    footer: "Início 23/03/2027 · 50h com certificado · Clínica-Escola",
   },
   hero: {
     kicker: "Treinamento prático supervisionado",
@@ -72,7 +73,7 @@ export const projetoTrainee: TraineePage = {
     { value: "3", label: "meses de programa" },
   ],
   supervisors: ["Fernanda Osso", "Tamiris Rachid"],
-  schedule: { days: "Terças-feiras, quinzenais", hours: "8h30 às 17h30", place: "Clínica-Escola NutMed · Centro do Rio" },
+  schedule: { start: "23/03/2027", startIso: "2027-03-23", days: "Terças-feiras, quinzenais", hours: "8h30 às 17h30", place: "Clínica-Escola NutMed · Centro do Rio" },
   topics: [
     "Acolhimento e vínculo",
     "Anamnese nutricional",

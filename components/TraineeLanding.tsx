@@ -79,6 +79,7 @@ function jsonLd(page: TraineePage) {
     hasCourseInstance: {
       "@type": "CourseInstance",
       courseMode: "onsite",
+      startDate: page.schedule.startIso,
       location: {
         "@type": "Place",
         name: "Clínica-Escola NutMed",
@@ -126,6 +127,21 @@ export default function TraineeLanding({ page, showPending = false }: { page: Tr
                 <span className="tr-pill">Clínica-Escola NutMed</span>
                 <TitleBox page={page} />
                 <p className="tr-hero__sub">{page.hero.subtitle}</p>
+                <div className="tr-start">
+                  <span className="tr-start__ic" aria-hidden="true">
+                    <Icon name="calendar" size={22} />
+                  </span>
+                  <span>
+                    <em>Próxima turma</em>
+                    <strong>Início {page.schedule.start}</strong>
+                  </span>
+                  <span className="tr-start__sep" aria-hidden="true" />
+                  <span className="tr-start__when">
+                    Terças quinzenais
+                    <br />
+                    {page.schedule.hours}
+                  </span>
+                </div>
               </div>
 
               <div className="tr-hero__media">
@@ -146,7 +162,7 @@ export default function TraineeLanding({ page, showPending = false }: { page: Tr
                   subtitle="Deixe seu contato e nossa equipe envia as informações da próxima turma."
                 />
                 <p className="tr-hero__when">
-                  <Icon name="calendar" size={18} /> {page.schedule.days} · {page.schedule.hours}
+                  <Icon name="calendar" size={18} /> Início {page.schedule.start} · {page.schedule.days} · {page.schedule.hours}
                 </p>
               </div>
             </div>
@@ -219,7 +235,7 @@ export default function TraineeLanding({ page, showPending = false }: { page: Tr
               ))}
             </ol>
             <p className="tr-steps__when" data-reveal>
-              <Icon name="clock" size={18} /> {page.schedule.days}, das {page.schedule.hours} · {page.schedule.place}
+              <Icon name="clock" size={18} /> Início {page.schedule.start} · {page.schedule.days}, das {page.schedule.hours} · {page.schedule.place}
             </p>
           </div>
         </section>
@@ -309,7 +325,7 @@ export default function TraineeLanding({ page, showPending = false }: { page: Tr
                 </div>
                 <ul className="tr-final__facts">
                   <li>
-                    <Icon name="calendar" size={20} /> {page.schedule.days}, das {page.schedule.hours}
+                    <Icon name="calendar" size={20} /> Início {page.schedule.start} · {page.schedule.days}, das {page.schedule.hours}
                   </li>
                   <li>
                     <Icon name="pin" size={20} /> {page.schedule.place}
