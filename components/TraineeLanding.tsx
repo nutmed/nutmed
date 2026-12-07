@@ -27,37 +27,6 @@ function TitleBox({ page, as: Tag = "h1", small = false, onColor = false }: { pa
   );
 }
 
-function Facts({ page }: { page: TraineePage }) {
-  return (
-    <ul className="tr-facts">
-      {page.facts.map((f) => (
-        <li key={f.label}>
-          <b>
-            {f.value}
-            {f.unit && <small>{f.unit}</small>}
-            <i aria-hidden="true" />
-          </b>
-          <span>{f.label}</span>
-        </li>
-      ))}
-      <li className="tr-facts__sup">
-        <span className="tr-facts__ic" aria-hidden="true">
-          <Icon name="users" size={24} />
-        </span>
-        <span>
-          <em>Supervisão</em>
-          <strong>
-            {page.supervisors.slice(0, -1).join(", ")}
-            {page.supervisors.length > 1 && <br />}
-            {page.supervisors.length > 1 ? "e " : ""}
-            {page.supervisors[page.supervisors.length - 1]}
-          </strong>
-        </span>
-      </li>
-    </ul>
-  );
-}
-
 function Kicker({ children }: { children: React.ReactNode }) {
   return (
     <span className="tr-kicker">
@@ -125,7 +94,10 @@ export default function TraineeLanding({ page, showPending = false }: { page: Tr
             <div className="tr-hero__grid">
               <div className="tr-hero__head rise">
                 <span className="tr-pill">Clínica-Escola NutMed</span>
-                <TitleBox page={page} />
+                <div className="tr-title-wrap">
+                  <TitleBox page={page} />
+                  <PracticeBadge badge={page.badge} />
+                </div>
                 <p className="tr-hero__sub">{page.hero.subtitle}</p>
                 <div className="tr-start">
                   <span className="tr-start__ic" aria-hidden="true">
@@ -144,16 +116,6 @@ export default function TraineeLanding({ page, showPending = false }: { page: Tr
                 </div>
               </div>
 
-              <div className="tr-hero__media">
-                <div className="tr-photo-wrap">
-                  <div className="tr-photo">
-                    <Image src={page.hero.image} alt={page.hero.imageAlt} fill sizes="(min-width: 992px) 340px, 90vw" priority />
-                  </div>
-                  <PracticeBadge badge={page.badge} />
-                </div>
-                <Facts page={page} />
-              </div>
-
               <div className="tr-hero__form">
                 <LeadForm
                   {...formProps}
@@ -161,9 +123,6 @@ export default function TraineeLanding({ page, showPending = false }: { page: Tr
                   title="Quero participar do Trainee"
                   subtitle="Deixe seu contato e nossa equipe envia as informações da próxima turma."
                 />
-                <p className="tr-hero__when">
-                  <Icon name="calendar" size={18} /> Início {page.schedule.start} · {page.schedule.days} · {page.schedule.hours}
-                </p>
               </div>
             </div>
           </div>
@@ -222,6 +181,26 @@ export default function TraineeLanding({ page, showPending = false }: { page: Tr
               <Kicker>Como funciona</Kicker>
               <h2 className="tr-h2">Do treinamento ao consultório, em 6 encontros</h2>
             </div>
+            <ul className="tr-numbers" data-reveal>
+              {page.facts.map((f) => (
+                <li key={f.label}>
+                  <b>
+                    {f.value}
+                    {f.unit && <small>{f.unit}</small>}
+                  </b>
+                  <span>{f.label}</span>
+                </li>
+              ))}
+              <li className="tr-numbers__sup">
+                <span className="tr-numbers__ic" aria-hidden="true">
+                  <Icon name="users" size={22} />
+                </span>
+                <span>
+                  <em>Supervisão</em>
+                  {page.supervisors.join(" e ")}
+                </span>
+              </li>
+            </ul>
             <ol className="tr-steps">
               {page.steps.map((s, i) => (
                 <li key={s.title} data-reveal style={{ transitionDelay: `${i * 0.12}s` }}>

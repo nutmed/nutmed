@@ -1403,3 +1403,139 @@
     font-size: 12.5px;
   }
 }
+
+/* Hero enxuto (Juliana, 15h52): nome + frase + data + formulário. Números foram para "Como funciona" */
+.tr-hero__grid {
+  grid-template-areas: "head form";
+  align-items: center;
+}
+.tr-title-wrap {
+  position: relative;
+}
+.tr-title-wrap .practice-badge {
+  position: absolute;
+  right: -34px;
+  top: -40px;
+  z-index: 3;
+  display: grid;
+  place-items: center;
+  width: 128px;
+  height: 128px;
+  transform: rotate(10deg);
+}
+.tr-title-wrap .practice-badge > svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.tr-title-wrap .practice-badge .practice-badge__shape {
+  fill: #d93a9b;
+}
+.tr-hero {
+  padding: 64px 0 72px;
+}
+
+/* Números do programa em linha, dentro do lilás */
+.tr-numbers {
+  list-style: none;
+  margin: 0 auto 56px;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 0.8fr)) minmax(0, 1.4fr);
+  max-width: 1000px;
+  border: 1.5px solid rgba(255, 255, 255, 0.35);
+  border-radius: 24px;
+  background: rgba(255, 255, 255, 0.08);
+}
+.tr-numbers li {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 20px 24px;
+  color: #fff;
+}
+.tr-numbers li + li {
+  border-left: 1.5px solid rgba(255, 255, 255, 0.25);
+}
+.tr-numbers b {
+  font-family: var(--font-title), sans-serif;
+  font-size: 40px;
+  font-weight: 800;
+  line-height: 1;
+  color: #fff;
+}
+.tr-numbers b small {
+  font-size: 0.5em;
+  margin-left: 2px;
+}
+.tr-numbers span {
+  font-weight: 600;
+  font-size: 14.5px;
+  line-height: 1.3;
+  color: rgba(255, 255, 255, 0.92);
+}
+.tr-numbers__ic {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.16);
+  display: grid;
+  place-items: center;
+  flex: none;
+}
+.tr-numbers em {
+  display: block;
+  font-style: normal;
+  font-family: var(--font-title), sans-serif;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #eeeaff;
+}
+@media (max-width: 991.98px) {
+  .tr-hero__grid {
+    grid-template-areas: "head" "form";
+  }
+  .tr-hero {
+    padding: 36px 0 48px;
+  }
+  .tr-title-wrap .practice-badge {
+    right: -10px;
+    top: -34px;
+    width: 96px;
+    height: 96px;
+  }
+  .tr-numbers {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    margin-bottom: 40px;
+  }
+  .tr-numbers li {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 6px;
+    padding: 16px 14px;
+  }
+  .tr-numbers b {
+    font-size: 32px;
+  }
+  .tr-numbers span {
+    font-size: 13px;
+  }
+  .tr-numbers li.tr-numbers__sup {
+    grid-column: 1 / -1;
+    flex-direction: row;
+    align-items: center;
+    border-left: 0;
+    border-top: 1.5px solid rgba(255, 255, 255, 0.25);
+  }
+}
+@media (max-width: 575.98px) {
+  .tr-title-wrap .practice-badge {
+    right: -12px;
+    top: -30px;
+    width: 84px;
+    height: 84px;
+  }
+}
