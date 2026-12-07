@@ -28,7 +28,7 @@ export const atualizacaoDiabetes360: Course = {
     title: "Nutrição em",
     highlight: "Diabetes 360º",
     footer: "Sábado, 20/03/2027 · Presencial ou ao vivo",
-    image: "/img/atualizacao-diabetes-360-capa.jpg",
+    image: "/img/og/diabetes-360-og.jpg",
   },
   badge: {
     ring: "ATUALIZAÇÃO • DIABETES • NUTMED •",
