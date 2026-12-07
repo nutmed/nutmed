@@ -932,3 +932,15 @@
     font-size: 13.5px;
   }
 }
+
+/* Compra direta (preço + checkout do site) */
+.up-buy { display: flex; align-items: center; gap: 20px; flex-wrap: wrap; margin-top: 22px; padding-top: 20px; border-top: 1px solid rgba(107, 63, 217, 0.18); }
+.up-buy__price { display: flex; flex-direction: column; line-height: 1.1; }
+.up-buy__price small { font-size: 11px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: #6b3fd9; }
+.up-buy__price strong { font-family: var(--font-heading, Montserrat), sans-serif; font-size: 34px; font-weight: 800; color: #24124f; letter-spacing: -0.02em; }
+.up-buy__price span { font-size: 13px; color: #5b5470; margin-top: 2px; }
+.up-buy--dark { border-top-color: rgba(255, 255, 255, 0.25); }
+.up-buy--dark .up-buy__price small { color: #ffd1f0; }
+.up-buy--dark .up-buy__price strong { color: #fff; }
+.up-buy--dark .up-buy__price span { color: rgba(255, 255, 255, 0.8); }
+@media (max-width: 575px) { .up-buy__btn { width: 100%; justify-content: center; } }

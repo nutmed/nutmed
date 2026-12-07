@@ -4,6 +4,7 @@ import Icon from "./Icon";
 import LeadForm from "./LeadForm";
 import Reveal from "./Reveal";
 import OtherCourses from "./OtherCourses";
+import BuyBox from "./BuyBox";
 import "./update.css";
 
 // LP dos CURSOS DE ATUALIZAÇÃO: visual próprio, editorial e claro (pedido da Juliana, 2026-12-07:
@@ -131,7 +132,22 @@ export default function UpdateLanding({ course, campaign }: { course: Course; ca
               <div className="up-panel__text">
                 <Kicker>Inscrições abertas</Kicker>
                 <h2>{course.startLabel ? `Próxima turma: ${course.startLabel}` : "Receba a próxima turma"}</h2>
-                <p>Deixe seus dados e a equipe NutMed fala com você pelo WhatsApp com a próxima turma, os valores e as condições.</p>
+                <p>
+                  {course.purchase
+                    ? "Garanta sua vaga direto pelo site ou deixe seus dados para a equipe NutMed falar com você pelo WhatsApp."
+                    : "Deixe seus dados e a equipe NutMed fala com você pelo WhatsApp com a próxima turma, os valores e as condições."}
+                </p>
+                {course.purchase && (
+                  <BuyBox
+                    courseName={course.rdConversionId}
+                    price={course.purchase.price}
+                    value={course.purchase.value}
+                    note={course.purchase.note}
+                    checkoutUrl={course.purchase.checkoutUrl}
+                    tone="light"
+                    ctaId="compra-topo"
+                  />
+                )}
               </div>
               <div className="up-panel__form">
                 <LeadForm {...formProps} formId="form-hero" />
@@ -280,6 +296,17 @@ export default function UpdateLanding({ course, campaign }: { course: Course; ca
                       </li>
                     ))}
                   </ul>
+                  {course.purchase && (
+                  <BuyBox
+                    courseName={course.rdConversionId}
+                    price={course.purchase.price}
+                    value={course.purchase.value}
+                    note={course.purchase.note}
+                    checkoutUrl={course.purchase.checkoutUrl}
+                    tone="dark"
+                    ctaId="compra-final"
+                  />
+                )}
                 </div>
                 <div id="contato-final">
                   <LeadForm {...formProps} formId="form-final" title="Quero falar com a NutMed" subtitle="Receba a próxima turma, os valores e as condições do curso." />

@@ -123,6 +123,11 @@ export type Course = {
   look?: "light";
   /** Data de início para o selo de vidro do CTA final, ex.: "13 de março" */
   startLabel?: string;
+  /**
+   * Compra direta (só onde a NutMED pediu preço na LP: atualizações presenciais, 2026-12-07).
+   * Mostra o investimento e o botão de compra. Sem checkoutUrl, o botão leva ao formulário.
+   */
+  purchase?: { price: string; value: number; note?: string; checkoutUrl?: string };
   /** Foto de fundo (desfocada) do CTA final */
   ctaImage?: string;
   /** Identificador da conversão no RD Station (aparece no histórico do lead). */
