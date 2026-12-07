@@ -278,7 +278,7 @@
 }
 .tr-photo img {
   object-fit: cover;
-  object-position: 30% 25%;
+  object-position: 44% 30%;
 }
 
 /* Números em lista, com tracinho degradê e linhas finas */
@@ -1086,5 +1086,35 @@
   .tr-panel > .col-lg-5.order-lg-2 {
     padding-right: 0;
     padding-left: 36px;
+  }
+}
+
+/* Linha dos encontros: interrompida em volta de cada círculo (Juliana) */
+.tr-steps::before {
+  display: none;
+}
+.tr-steps li:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  top: 26px;
+  left: 64px;
+  right: -26px;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--tr-rain);
+  opacity: 0.55;
+}
+.tr-lilac .tr-steps li:not(:last-child)::after {
+  opacity: 0.9;
+}
+@media (max-width: 991.98px) {
+  .tr-steps li:not(:last-child)::after {
+    top: 64px;
+    bottom: -16px;
+    left: 26px;
+    right: auto;
+    width: 2px;
+    height: auto;
+    background: linear-gradient(180deg, #e27be0, #8a5cff 40%, #2dd4e6 80%, #6cc24a);
   }
 }

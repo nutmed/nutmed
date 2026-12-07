@@ -63,8 +63,8 @@ export const projetoTrainee: TraineePage = {
     kicker: "Treinamento prático supervisionado",
     subtitle:
       "Experiência real de consultório em Nutrição Clínica, com pacientes reais na Clínica-Escola NutMed e supervisão de docentes em cada atendimento.",
-    image: "/img/clinica-nutricionista.jpg",
-    imageAlt: "Nutricionista sorrindo à mesa do consultório, com prancheta e fita métrica",
+    image: "/img/trainee/hero-nutricionista.jpg",
+    imageAlt: "Nutricionista de jaleco sorrindo à mesa do consultório, com notebook",
   },
   facts: [
     { value: "50", unit: "h", label: "de prática com certificado" },
