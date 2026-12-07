@@ -2407,10 +2407,10 @@ a {
   text-transform: none;
 }
 
-/* Kicker em título alinhado à esquerda: o texto do selo começa na mesma linha do título
-   (pedido da Juliana, 01/12/2026). A faixa avança para a esquerda o mesmo tanto do padding. */
+/* Kicker em título alinhado à esquerda: o selo inteiro (a faixa) começa na mesma linha do título
+   (pedido da Juliana, 07/12/2026; antes só o texto do selo ficava alinhado). */
 .section-title:not(.text-center) .kicker {
-  margin-left: -20px;
+  margin-left: 0;
 }
 .section-title--light:not(.text-center) .kicker {
   background: linear-gradient(90deg, rgba(255, 255, 255, 0.26) 0%, rgba(255, 255, 255, 0.22) 40%, rgba(255, 255, 255, 0.1) 75%, rgba(255, 255, 255, 0) 100%);
@@ -3951,5 +3951,25 @@ a {
   .sec > .container {
     padding-left: 24px;
     padding-right: 24px;
+  }
+}
+
+/* Celular: selos de título alinhados à esquerda começam na margem do conteúdo, alinhados ao título e à lista (Juliana, 06/12/2026). */
+@media (max-width: 991.98px) {
+  .section-title:not(.text-center) .kicker {
+    padding-left: 16px;
+  }
+}
+@media (max-width: 575.98px) {
+  /* Card grande dos diferenciais com a mesma margem interna dos cards menores. */
+  .feature-card .glass-card__text {
+    padding: 24px 18px;
+  }
+  /* Selo do card "gancho" (ex.: HOSPITAL · AMBULATÓRIO · CONSULTÓRIO) cabendo melhor. */
+  .hook-kicker {
+    font-size: 12px;
+    letter-spacing: 0.04em;
+    line-height: 1.35;
+    padding: 7px 14px;
   }
 }
