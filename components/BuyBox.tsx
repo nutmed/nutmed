@@ -10,7 +10,7 @@ type Props = {
   note?: string;
   checkoutUrl?: string;
   /** "light" sobre fundo claro, "dark" sobre o bloco violeta. */
-  tone?: "light" | "dark";
+  tone?: "light" | "dark" | "card";
   ctaId: string;
 };
 

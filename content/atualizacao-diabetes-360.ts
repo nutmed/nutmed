@@ -92,7 +92,7 @@ export const atualizacaoDiabetes360: Course = {
   },
   modules: {
     title: "O que você vai aprender",
-    intro: "Um sábado de curso, das 8h30 às 17h30. O programa completo você recebe da nossa equipe.",
+    intro: "Um sábado de curso, das 8h30 às 17h30.",
     groups: [
       { icon: "file", title: "Fundamentos e individualização", summary: "Fisiopatologia do DM1 e DM2, diretrizes atuais e plano alimentar individualizado.", items: [] },
       { icon: "chart", title: "Diabetes tipo 1 e tecnologias", summary: "Contagem de carboidratos, insulinoterapia e relatórios de monitorização contínua da glicose.", items: [] },

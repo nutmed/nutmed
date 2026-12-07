@@ -93,7 +93,7 @@ export const atualizacaoPeriodizacaoCorrida: Course = {
   },
   modules: {
     title: "O que você vai aprender",
-    intro: "Um sábado de curso, das 8h30 às 17h30. O programa completo você recebe da nossa equipe.",
+    intro: "Um sábado de curso, das 8h30 às 17h30.",
     groups: [
       { icon: "pulse", title: "Avaliação clínica funcional", summary: "Teia de Nutrição Funcional e rastreamento metabólico do corredor.", items: [] },
       { icon: "chart", title: "Avaliação bioquímica e antropométrica", summary: "Exames e composição corporal para embasar a conduta.", items: [] },

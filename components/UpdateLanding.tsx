@@ -41,6 +41,21 @@ export default function UpdateLanding({ course, campaign }: { course: Course; ca
   const fullName = `${course.hero.title} ${course.hero.highlight}`;
   const formProps = { courseSlug: course.slug, courseName: fullName, conversionId: course.rdConversionId, campaign: campaign?.slug };
   const t = course.coordinator;
+  // Com checkout no site, a página vende direto: sem formulário, só preço + "Comprar agora".
+  const direct = !!course.purchase?.checkoutUrl;
+  const ctaLabel = direct ? "Garantir minha vaga" : "Quero saber mais";
+  const buy = (tone: "light" | "dark" | "card", ctaId: string) =>
+    course.purchase ? (
+      <BuyBox
+        courseName={course.rdConversionId}
+        price={course.purchase.price}
+        value={course.purchase.value}
+        note={course.purchase.note}
+        checkoutUrl={course.purchase.checkoutUrl}
+        tone={tone}
+        ctaId={ctaId}
+      />
+    ) : null;
 
   return (
     <div className="lp-light up">
@@ -51,7 +66,7 @@ export default function UpdateLanding({ course, campaign }: { course: Course; ca
             <Image src="/img/nutmed-logo.svg" alt="NutMed" width={104} height={65} priority />
           </a>
           <a href="#inscricao" className="btn-nm btn-nm--accent btn-nm--sm">
-            Quero saber mais
+            {ctaLabel}
           </a>
         </div>
       </header>
@@ -118,7 +133,7 @@ export default function UpdateLanding({ course, campaign }: { course: Course; ca
                 </div>
                 )}
                 <a href="#inscricao" className="btn-nm btn-nm--accent" data-cta="hero-form">
-                  Quero saber mais <Icon name="arrow" size={18} />
+                  {ctaLabel} <Icon name="arrow" size={18} />
                 </a>
               </div>
             </div>
@@ -133,24 +148,16 @@ export default function UpdateLanding({ course, campaign }: { course: Course; ca
                 <Kicker>Inscrições abertas</Kicker>
                 <h2>{course.startLabel ? `Próxima turma: ${course.startLabel}` : "Receba a próxima turma"}</h2>
                 <p>
-                  {course.purchase
-                    ? "Garanta sua vaga direto pelo site ou deixe seus dados para a equipe NutMed falar com você pelo WhatsApp."
-                    : "Deixe seus dados e a equipe NutMed fala com você pelo WhatsApp com a próxima turma, os valores e as condições."}
+                  {direct
+                    ? "Garanta sua vaga direto pelo site da NutMed, com pagamento no checkout seguro."
+                    : course.purchase
+                      ? "Garanta sua vaga ou deixe seus dados para a equipe NutMed falar com você pelo WhatsApp."
+                      : "Deixe seus dados e a equipe NutMed fala com você pelo WhatsApp com a próxima turma, os valores e as condições."}
                 </p>
-                {course.purchase && (
-                  <BuyBox
-                    courseName={course.rdConversionId}
-                    price={course.purchase.price}
-                    value={course.purchase.value}
-                    note={course.purchase.note}
-                    checkoutUrl={course.purchase.checkoutUrl}
-                    tone="light"
-                    ctaId="compra-topo"
-                  />
-                )}
+                {!direct && buy("light", "compra-topo")}
               </div>
               <div className="up-panel__form">
-                <LeadForm {...formProps} formId="form-hero" />
+                {direct ? buy("card", "compra-topo") : <LeadForm {...formProps} formId="form-hero" />}
               </div>
             </div>
           </div>
@@ -174,7 +181,7 @@ export default function UpdateLanding({ course, campaign }: { course: Course; ca
                   </div>
                 )}
                 <a href="#contato-final" className="up-link" data-cta="conteudo-form-final">
-                  Quero saber mais <Icon name="arrow" size={18} />
+                  {ctaLabel} <Icon name="arrow" size={18} />
                 </a>
               </div>
               <ol className="up-steps">
@@ -296,20 +303,18 @@ export default function UpdateLanding({ course, campaign }: { course: Course; ca
                       </li>
                     ))}
                   </ul>
-                  {course.purchase && (
-                  <BuyBox
-                    courseName={course.rdConversionId}
-                    price={course.purchase.price}
-                    value={course.purchase.value}
-                    note={course.purchase.note}
-                    checkoutUrl={course.purchase.checkoutUrl}
-                    tone="dark"
-                    ctaId="compra-final"
-                  />
-                )}
+                  {!direct && buy("dark", "compra-final")}
                 </div>
                 <div id="contato-final">
-                  <LeadForm {...formProps} formId="form-final" title="Quero falar com a NutMed" subtitle="Receba a próxima turma, os valores e as condições do curso." />
+                  {direct ? (
+                    <div className="up-buycard">
+                      <h3>Garanta sua vaga</h3>
+                      <p>{course.startLabel ? `Próxima turma: ${course.startLabel}` : "Próxima turma"}</p>
+                      {buy("card", "compra-final")}
+                    </div>
+                  ) : (
+                    <LeadForm {...formProps} formId="form-final" title="Quero falar com a NutMed" subtitle="Receba a próxima turma, os valores e as condições do curso." />
+                  )}
                 </div>
               </div>
             </div>
