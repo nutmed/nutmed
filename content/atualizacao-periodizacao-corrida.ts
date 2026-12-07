@@ -16,7 +16,16 @@ export const atualizacaoPeriodizacaoCorrida: Course = {
   tape: S.TAPE,
   rdConversionId: "Atualização Periodização Nutricional do Atleta de Corrida",
   startLabel: "Sábado, 27/02/2027", // próxima turma (planilha da NutMED, via Juliana 07/12/2026)
-  coordinator: { name: "Letícia Penedo", role: "Professora do curso", bio: [] },
+  coordinator: {
+    name: "Letícia Penedo",
+    role: "Professora do curso",
+    bio: [
+      "Nutricionista pela UFF e mestre em Neuroimunologia pela UFF",
+      "Doutora em Ciência dos Alimentos pela UFRJ",
+      "Pós-doutora em Ciência do Exercício pela UFF",
+      "Especialista em Nutrição Esportiva Funcional e em Fitoterapia",
+    ],
+  },
   featuresGrid: true,
   seo: {
     title: "Periodização Nutricional do Atleta de Corrida | Curso de atualização | NutMed",
@@ -45,10 +54,10 @@ export const atualizacaoPeriodizacaoCorrida: Course = {
     subtitle:
       "Do corredor de curtas distâncias ao ultramaratonista: avaliação antropométrica, dietética e bioquímica, recursos ergogênicos e condutas personalizadas a partir de casos clínicos.",
     chips: [
-      { icon: "calendar", label: "Um sábado de curso" },
+      { icon: "calendar", label: "Sábado, das 8h30 às 17h30" },
       { icon: "pin", label: "Na sede, no Centro do Rio" },
       { icon: "live", label: "Ou ao vivo, online" },
-      { icon: "file", label: "Certificado de participação" },
+      { icon: "play", label: "Aula gravada por 30 dias" },
     ],
     seals: [],
     image: "/img/atualizacao-periodizacao-corrida-capa.jpg",
@@ -57,8 +66,8 @@ export const atualizacaoPeriodizacaoCorrida: Course = {
   },
   stats: [
     { value: "5 km", label: "à ultramaratona" },
-    { value: "3", label: "eixos de avaliação" },
-    { value: "1 dia", label: "presencial ou ao vivo" },
+    { value: "8h", label: "presencial ou ao vivo" },
+    { value: "30 dias", label: "de acesso à aula gravada" },
     S.STAT_ALUNOS,
   ],
   topics: ["Corrida de rua", "Ultramaratona", "Periodização", "Antropometria", "Avaliação dietética", "Exames bioquímicos", "Ergogênicos", "Hidratação", "Casos clínicos"],
@@ -83,28 +92,24 @@ export const atualizacaoPeriodizacaoCorrida: Course = {
   },
   modules: {
     title: "O que você vai aprender",
-    intro: "Um dia de curso, da avaliação à conduta. O programa completo você recebe da nossa equipe.",
+    intro: "Um sábado de curso, das 8h30 às 17h30. O programa completo você recebe da nossa equipe.",
     groups: [
-      { icon: "pulse", title: "O corredor no consultório", summary: "Perfil do público, demandas de cada distância e o rastreamento nutricional.", items: [] },
-      { icon: "chart", title: "Avaliação completa", summary: "Metodologias atuais de avaliação antropométrica, dietética e bioquímica.", items: [] },
-      { icon: "bolt", title: "Recursos ergogênicos", summary: "As recomendações mais recentes e os ergogênicos disponíveis no mercado.", items: [] },
-      { icon: "calendar", title: "Periodização", summary: "Estratégias nutricionais ao longo do ciclo de treino e da prova.", items: [] },
-      { icon: "chat", title: "Casos clínicos", summary: "Condutas personalizadas da curta distância ao ultramaratonista.", items: [] },
+      { icon: "pulse", title: "Avaliação clínica funcional", summary: "Teia de Nutrição Funcional e rastreamento metabólico do corredor.", items: [] },
+      { icon: "chart", title: "Avaliação bioquímica e antropométrica", summary: "Exames e composição corporal para embasar a conduta.", items: [] },
+      { icon: "bolt", title: "Fisiologia e bioenergética da corrida", summary: "Como o corpo produz energia em cada tipo de prova.", items: [] },
+      { icon: "calendar", title: "Periodização no endurance", summary: "Periodização nutricional, dos ergogênicos e da hidratação.", items: [] },
+      { icon: "chat", title: "Casos clínicos", summary: "Estratégias para prova curta, meia maratona, maratona e ultramaratona.", items: [] },
     ],
   },
   features: [
-    { icon: "chat", title: "Casos clínicos", text: "Toda a conduta é construída a partir de casos reais de corredores." },
-    { icon: "bolt", title: "Atualizado", text: "As recomendações e os ergogênicos mais recentes para o atleta de corrida." },
-    { icon: "live", title: "Presencial ou ao vivo", text: "Na sede da NutMed, no Centro do Rio, ou com transmissão ao vivo." },
-    { icon: "file", title: "Certificado", text: "Certificado de participação para nutricionistas e estudantes de nutrição." },
+    { icon: "chat", title: "Casos clínicos", text: "Quatro casos: prova curta, meia maratona, maratona e ultramaratona." },
+    { icon: "bolt", title: "Atualizado", text: "Periodização dos ergogênicos e da hidratação no endurance." },
+    { icon: "live", title: "Presencial ou ao vivo", text: "Na sede da NutMed, no Centro do Rio, ou com transmissão ao vivo. Aula gravada por 30 dias." },
+    { icon: "users", title: "Professora doutora", text: "Letícia Penedo, doutora pela UFRJ e pós-doutora em Ciência do Exercício pela UFF." },
   ],
   modes: [
     { icon: "users", title: "Presencial" },
     { icon: "live", title: "Ao vivo online" },
   ],
-  pendingNotes: [
-    "Data da próxima turma (o pop-up do site mostra sábado, 11 de abril, da turma de 2026)",
-    "Quem dá o curso e a carga horária (o site não informa)",
-    "Foto de capa: Magnific free 4166809, baixar a licença",
-  ],
+  pendingNotes: ["Foto da professora Letícia Penedo (por enquanto, iniciais)", "Foto de capa: Magnific free 4166809, baixar a licença"],
 };

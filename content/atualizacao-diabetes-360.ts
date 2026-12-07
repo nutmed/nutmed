@@ -1,11 +1,10 @@
 import type { Course } from "./types";
 import * as S from "./shared";
 
-// Fonte: planilha de cronograma da NutMED (print da Juliana, 07/12/2026): "NUTRIÇÃO EM DIABETES 360º: estratégias
-// nutricionais na prática...", sábado 20/03, área Clínica, confirmado. O curso NÃO existe no site; nome completo,
-// professora, carga horária e programa ainda não vieram. Os blocos de conteúdo abaixo são PROVISÓRIOS, montados a
-// partir do nome do curso (ver pendingNotes). Curso de ATUALIZAÇÃO presencial (com transmissão ao vivo, como a
-// Periodização): mostra a data da próxima turma. Sem preço e sem selo MEC.
+// Fonte: ementa da NutMED enviada pela Juliana (07/12/2026): "Nutrição em Diabetes 360°: estratégias nutricionais
+// na prática clínica", sábado 20/03 (a ementa diz 2026; a próxima turma é 20/03/2027, sábado), 8h30 às 17h30,
+// presencial na sede com transmissão ao vivo, aula gravada por 30 dias. Professora Ana Carolina Almeida.
+// Sem preço (fica com o comercial) e sem selo MEC.
 
 export const atualizacaoDiabetes360: Course = {
   slug: "atualizacao-nutricao-em-diabetes-360",
@@ -17,16 +16,26 @@ export const atualizacaoDiabetes360: Course = {
   tape: S.TAPE,
   rdConversionId: "Atualização Nutrição em Diabetes 360",
   startLabel: "Sábado, 20/03/2027", // próxima turma (planilha da NutMED, via Juliana 07/12/2026)
+  coordinator: {
+    name: "Ana Carolina Almeida",
+    role: "Professora do curso",
+    bio: [
+      "Nutricionista pela UFRJ",
+      "Pós-graduada em Doenças Crônicas Não Transmissíveis pelo Hospital Israelita Albert Einstein",
+      "Educadora em diabetes certificada pela ADJ/IDF/SBD",
+      "Membro do departamento de nutrição da Sociedade Brasileira de Diabetes (SBD)",
+    ],
+  },
   featuresGrid: true,
   seo: {
-    title: "Nutrição em Diabetes 360º | Curso de atualização | NutMed",
+    title: "Nutrição em Diabetes 360° | Curso de atualização | NutMed",
     description:
-      "Curso de atualização presencial para nutricionistas: estratégias nutricionais na prática para o paciente com diabetes, da avaliação à conduta, com casos clínicos.",
+      "Curso de atualização presencial para nutricionistas: diabetes tipo 1 e tipo 2, contagem de carboidratos, monitorização contínua da glicose, GLP-1 e casos clínicos.",
   },
   og: {
     kicker: "Curso de atualização presencial",
     title: "Nutrição em",
-    highlight: "Diabetes 360º",
+    highlight: "Diabetes 360°",
     footer: "Sábado, 20/03/2027 · Presencial ou ao vivo",
     image: "/img/og/diabetes-360-og.jpg",
   },
@@ -37,18 +46,18 @@ export const atualizacaoDiabetes360: Course = {
     label: "Aula presencial com transmissão ao vivo",
   },
   featuresTitle: "Um sábado inteiro dedicado ao paciente com diabetes",
-  cta: { pill: "Curso de atualização", title: "Nutrição em", highlight: "Diabetes 360º", note: "Presencial ou ao vivo online" },
+  cta: { pill: "Curso de atualização", title: "Nutrição em", highlight: "Diabetes 360°", note: "Presencial ou ao vivo online" },
   hero: {
     eyebrow: "Curso de atualização",
     title: "Nutrição em",
-    highlight: "Diabetes 360º",
+    highlight: "Diabetes 360°",
     subtitle:
-      "Estratégias nutricionais na prática para o paciente com diabetes: uma visão completa, da avaliação ao plano alimentar e ao acompanhamento, a partir de casos clínicos.",
+      "Estratégias nutricionais na prática clínica: do plano alimentar individualizado e da contagem de carboidratos à monitorização contínua da glicose e às novas terapias, como GLP-1.",
     chips: [
-      { icon: "calendar", label: "Um sábado de curso" },
+      { icon: "calendar", label: "Sábado, das 8h30 às 17h30" },
       { icon: "pin", label: "Na sede, no Centro do Rio" },
       { icon: "live", label: "Ou ao vivo, online" },
-      { icon: "chat", label: "Casos clínicos" },
+      { icon: "play", label: "Aula gravada por 30 dias" },
     ],
     seals: [],
     image: "/img/atualizacao-diabetes-360-capa.jpg",
@@ -56,55 +65,50 @@ export const atualizacaoDiabetes360: Course = {
     imageAlt: "Mulher medindo a glicemia em casa, com o aplicativo de controle no celular",
   },
   stats: [
-    { value: "360º", label: "do paciente com diabetes" },
-    { value: "1 dia", label: "presencial ou ao vivo" },
-    { value: "Prática", label: "a partir de casos clínicos" },
+    { value: "DM1 e DM2", label: "no mesmo curso" },
+    { value: "8h", label: "presencial ou ao vivo" },
+    { value: "30 dias", label: "de acesso à aula gravada" },
     S.STAT_ALUNOS,
   ],
-  topics: ["Diabetes", "Avaliação", "Plano alimentar", "Casos clínicos"],
+  topics: ["Diabetes tipo 1", "Diabetes tipo 2", "Contagem de carboidratos", "Monitorização contínua da glicose", "GLP-1", "Casos clínicos"],
   audience: {
-    title: "Para nutricionistas que atendem pacientes com diabetes",
+    title: "Para nutricionistas que atendem pessoas com diabetes",
     intro:
-      "O diabetes está entre as condições mais presentes no consultório. Para nutricionistas que querem olhar o paciente por inteiro e sair com estratégias para aplicar já na próxima consulta.",
+      "Novas evidências e tecnologias mudam o cuidado com o diabetes o tempo todo. Para nutricionistas e estudantes de Nutrição que querem transformar ciência em estratégias nutricionais efetivas no consultório.",
     bullets: [
-      "Avaliar o paciente com diabetes de forma completa",
-      "Interpretar os exames que orientam a conduta nutricional",
-      "Montar estratégias alimentares individualizadas e possíveis de seguir",
-      "Acompanhar o paciente e ajustar a conduta ao longo do tratamento",
+      "Individualizar o plano alimentar no diabetes tipo 1 e tipo 2",
+      "Integrar a contagem de carboidratos à insulinoterapia",
+      "Interpretar relatórios de monitorização contínua da glicose",
+      "Conduzir a nutrição de pacientes em uso de GLP-1 e GIP/GLP-1",
     ],
   },
   hook: {
     icon: "pulse",
-    kicker: "Avaliação · estratégia · acompanhamento",
-    title: "O paciente inteiro, não só a glicemia",
-    text: "Diabetes 360º é olhar além do número do exame: rotina, alimentação, comportamento e evolução do paciente. O curso junta essas peças numa conduta nutricional prática, discutida em casos clínicos.",
-    stat: { value: "360º", label: "do diagnóstico ao acompanhamento" },
+    kicker: "Ciência · raciocínio clínico · conduta",
+    title: "Mais que atualização: decisão clínica",
+    text: "O curso desenvolve o raciocínio clínico para diferentes perfis de pacientes, considerando necessidades metabólicas, condições clínicas, preferências alimentares e os desafios de adesão ao tratamento.",
+    stat: { value: "360°", label: "do DM1 e DM2 às novas terapias" },
   },
   modules: {
     title: "O que você vai aprender",
-    intro: "Um dia de curso, da avaliação à conduta. O programa completo você recebe da nossa equipe.",
+    intro: "Um sábado de curso, das 8h30 às 17h30. O programa completo você recebe da nossa equipe.",
     groups: [
-      { icon: "pulse", title: "O paciente com diabetes", summary: "Quem chega ao consultório e o que muda na conduta em cada caso.", items: [] },
-      { icon: "chart", title: "Avaliação e exames", summary: "Avaliação nutricional e os exames que orientam as decisões.", items: [] },
-      { icon: "file", title: "Estratégias nutricionais", summary: "Plano alimentar individualizado, aplicável à rotina do paciente.", items: [] },
-      { icon: "calendar", title: "Acompanhamento", summary: "Adesão, ajustes da conduta e evolução ao longo do tratamento.", items: [] },
-      { icon: "chat", title: "Casos clínicos", summary: "Condutas discutidas a partir de casos da prática.", items: [] },
+      { icon: "file", title: "Fundamentos e individualização", summary: "Fisiopatologia do DM1 e DM2, diretrizes atuais e plano alimentar individualizado.", items: [] },
+      { icon: "chart", title: "Diabetes tipo 1 e tecnologias", summary: "Contagem de carboidratos, insulinoterapia e relatórios de monitorização contínua da glicose.", items: [] },
+      { icon: "pulse", title: "Diabetes tipo 2 e controle metabólico", summary: "Controle glicêmico e risco cardiometabólico, com obesidade, dislipidemia, hipertensão e doença renal.", items: [] },
+      { icon: "bolt", title: "Novas terapias", summary: "GLP-1 e GIP/GLP-1: apetite, proteína, massa muscular e manejo dos efeitos adversos.", items: [] },
+      { icon: "chat", title: "Casos clínicos", summary: "Tomada de decisão nutricional a partir de casos da prática.", items: [] },
     ],
   },
   features: [
-    { icon: "chat", title: "Casos clínicos", text: "A conduta é construída a partir de casos da prática do consultório." },
-    { icon: "pulse", title: "Visão 360º", text: "Avaliação, estratégia e acompanhamento do paciente com diabetes num só curso." },
-    { icon: "live", title: "Presencial ou ao vivo", text: "Na sede da NutMed, no Centro do Rio, ou com transmissão ao vivo." },
-    { icon: "file", title: "Para aplicar já", text: "Estratégias para levar direto para a próxima consulta." },
+    { icon: "chat", title: "Casos clínicos", text: "Raciocínio clínico e tomada de decisão diante de diferentes perfis de pacientes." },
+    { icon: "chart", title: "Tecnologia na prática", text: "Relatórios de monitorização contínua: tempo no alvo, abaixo do alvo e padrões glicêmicos." },
+    { icon: "live", title: "Presencial ou ao vivo", text: "Na sede da NutMed, no Centro do Rio, ou com transmissão ao vivo. Aula gravada por 30 dias." },
+    { icon: "users", title: "Professora da SBD", text: "Ana Carolina Almeida, educadora em diabetes e membro do departamento de nutrição da SBD." },
   ],
   modes: [
     { icon: "users", title: "Presencial" },
     { icon: "live", title: "Ao vivo online" },
   ],
-  pendingNotes: [
-    "Nome completo do curso (a planilha corta em 'estratégias nutricionais na prática...')",
-    "Professora/professor, carga horária e programa (o curso não está no site): blocos de conteúdo são provisórios",
-    "Confirmar se é presencial com transmissão ao vivo, como a Periodização",
-    "Foto de capa: mulher medindo a glicemia (Magnific, enviada pela Juliana 07/12)",
-  ],
+  pendingNotes: ["Foto da professora Ana Carolina Almeida (por enquanto, iniciais)"],
 };
