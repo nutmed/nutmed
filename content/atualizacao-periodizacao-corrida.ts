@@ -17,7 +17,7 @@ export const atualizacaoPeriodizacaoCorrida: Course = {
   rdConversionId: "Atualização Periodização Nutricional do Atleta de Corrida",
   startLabel: "Sábado, 27/02/2027", // próxima turma (planilha da NutMED, via Juliana 07/12/2026)
   coordinator: {
-    name: "Letícia Penedo",
+    name: "Dra. Letícia Penedo",
     role: "Professora do curso",
     bio: [
       "Nutricionista pela UFF e mestre em Neuroimunologia pela UFF",
@@ -25,13 +25,14 @@ export const atualizacaoPeriodizacaoCorrida: Course = {
       "Pós-doutora em Ciência do Exercício pela UFF",
       "Especialista em Nutrição Esportiva Funcional e em Fitoterapia",
     ],
+    photo: "/img/coord/leticia-penedo.jpg", // foto enviada pela NutMED (Drive, 08/12/2026)
   },
   featuresGrid: true,
   purchase: { price: "R$ 300", value: 300, note: "Presencial ou ao vivo · aula gravada por 30 dias", checkoutUrl: "https://nutmed.com.br/cursos/periodizacao-nutricional/" }, // página do produto no site (link enviado pela Juliana 07/12); a compra é feita lá
   seo: {
     title: "Periodização Nutricional do Atleta de Corrida | Curso de atualização | NutMed",
     description:
-      "Curso de atualização presencial para nutricionistas: periodização nutricional do corredor, da curta distância ao ultramaratonista, com avaliação, ergogênicos e casos clínicos.",
+      "Atualização presencial para nutricionistas e estudantes de nutrição: periodização do corredor, da curta distância à ultra, com casos clínicos.",
   },
   og: {
     kicker: "Curso de atualização presencial",
@@ -55,6 +56,7 @@ export const atualizacaoPeriodizacaoCorrida: Course = {
     subtitle:
       "Do corredor de curtas distâncias ao ultramaratonista: avaliação antropométrica, dietética e bioquímica, recursos ergogênicos e condutas personalizadas a partir de casos clínicos.",
     chips: [
+      { icon: "users", label: "Para nutricionistas e estudantes de nutrição" },
       { icon: "calendar", label: "Sábado, das 8h30 às 17h30" },
       { icon: "pin", label: "Na sede, no Centro do Rio" },
       { icon: "live", label: "Ou ao vivo, online" },
@@ -73,7 +75,7 @@ export const atualizacaoPeriodizacaoCorrida: Course = {
   ],
   topics: ["Corrida de rua", "Ultramaratona", "Periodização", "Antropometria", "Avaliação dietética", "Exames bioquímicos", "Ergogênicos", "Hidratação", "Casos clínicos"],
   audience: {
-    title: "Para nutricionistas que atendem corredores",
+    title: "Para nutricionistas e estudantes de nutrição",
     intro:
       "A corrida cresceu muito depois da pandemia e, com ela, a procura por acompanhamento nutricional especializado. Para nutricionistas e estudantes de nutrição que querem atender esse público com segurança.",
     bullets: [

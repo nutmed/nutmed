@@ -4,7 +4,7 @@ import * as S from "./shared";
 // Fontes: nutmed.com.br/cursos/pos-graduacao-nutricao-clinica-e-metabolismo/ (EAD) e
 // /cursos/pos-graduacao-presencial-em-nutricao-clinica/ (presencial 3 em 1).
 // Desde 12/2026 cada modalidade tem a sua LP (pedido da NutMED, para não misturar informações).
-// Coordenação: o site não informa; pendente com a NutMED.
+// Coordenação: Profa. Dra. Fernanda Osso Porto (currículo e foto enviados pela NutMED em 08/12/2026).
 
 const NAME = { title: "Pós em Nutrição Clínica", highlight: "Ambulatorial e Hospitalar" };
 
@@ -12,6 +12,18 @@ const base = {
   theme: "clinical",
   ctaImage: "/img/turma-evento-provisoria.jpg",
   tape: S.TAPE,
+  coordinator: {
+    name: "Profa. Dra. Fernanda Osso Porto",
+    role: "Coordenadora da pós",
+    bio: [
+      "Nutricionista clínica graduada pela UFRJ, com expertise no atendimento a pacientes com diabetes",
+      "Pós-doutorado pelo Instituto de Nutrição da UFRJ; doutora e mestre em Fisiopatologia Clínica e Experimental pela UERJ",
+      "Pós-graduada em Medicina Ortomolecular pela UVA",
+      "CEO e docente da NutMed",
+    ],
+    photo: "/img/coord/fernanda-osso.jpg",
+  },
+  facultyNote: S.FACULTY_NOTE,
   topics: [
     "Terapia enteral e parenteral",
     "Paciente crítico",

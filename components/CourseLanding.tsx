@@ -372,14 +372,16 @@ export default function CourseLanding({ course, campaign, showPending = false }:
                   </a>
                 </div>
               </div>
+              {course.clinic.plan !== false && (
               <ClinicPlan
                 kicker="Por dentro da Clínica Escola"
                 title="Prática real, com paciente de verdade"
                 intro="Enquanto você atende no consultório, a turma acompanha pelo espelho e discute o caso na sala ao lado."
               />
+              )}
               {course.clinic.gallery && (
                 <div data-reveal>
-                  <PhotoCarousel photos={course.clinic.gallery} label="Fotos da Clínica Escola NutMed" />
+                  <PhotoCarousel photos={course.clinic.gallery} label={course.clinic.plan === false ? "Fotos das aulas práticas na NutMed" : "Fotos da Clínica Escola NutMed"} />
                 </div>
               )}
             </div>

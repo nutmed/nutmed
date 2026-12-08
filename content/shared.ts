@@ -121,3 +121,29 @@ export function clinicaEscola(pacientes: string, extra?: string, primeira?: stri
     gallery: first ? [first, ...FOTOS_CLINICA.filter((f) => f !== first)] : FOTOS_CLINICA,
   };
 }
+
+/**
+ * Bloco de aulas práticas SEM citar atendimento a pacientes reais (pedido da NutMED, 08/12/2026, para
+ * Terapia Alimentar e Oncologia: nem sempre é possível atender pelo perfil dos pacientes).
+ * Sem vídeo/planta da Clínica Escola; fotos só de aulas práticas e turmas.
+ */
+export const BADGE_AULAS_PRATICAS = {
+  ring: "AULAS PRÁTICAS • PÓS PRESENCIAL • NUTMED •",
+  strong: "Aulas",
+  text: "práticas",
+  label: "Pós presencial com aulas práticas",
+};
+
+export function aulasPraticas(lab: string = LAB_TD): NonNullable<Course["clinic"]> {
+  const fotos = ["aula-avaliacao", "aula-composicao-2", "turma-1", "aula-bioimpedancia"];
+  return {
+    kicker: "Aulas práticas",
+    title: "A teoria vira prática na sede da NutMed",
+    text: "Na pós presencial, você tem aulas práticas na sede da NutMed, no Centro do Rio, com acompanhamento dos docentes. Tudo já incluído na sua pós, sem custo extra.",
+    bullets: ["Aulas práticas incluídas na pós, sem custo extra", "Acompanhamento dos docentes", lab],
+    image: `${CE}turma-2.jpg`,
+    imageAlt: "Turma da pós presencial reunida depois de uma aula prática na NutMed",
+    gallery: fotos.map((n) => FOTOS_CLINICA.find((f) => f.src === `${CE}${n}.jpg`)!),
+    plan: false,
+  };
+}

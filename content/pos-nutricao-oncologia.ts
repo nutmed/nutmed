@@ -132,7 +132,9 @@ export const posNutricaoOncologiaPresencial: Course = {
   slug: "pos-nutricao-oncologia-presencial",
   modality: "presencial",
   startLabel: "27/04/2027",
-  clinic: S.clinicaEscola("pacientes reais"),
+  // Sem atendimento a pacientes reais (pedido da NutMED, 08/12/2026): só aulas práticas, sem detalhar.
+  clinic: S.aulasPraticas(),
+  badge: S.BADGE_AULAS_PRATICAS,
   rdConversionId: "Pós Nutrição em Oncologia - Presencial",
   seo: {
     title: "Pós Presencial em Nutrição em Oncologia | NutMed",
@@ -146,7 +148,7 @@ export const posNutricaoOncologiaPresencial: Course = {
     footer: "Início 27/04/2027 · 3 em 1 · Reconhecida pelo MEC",
     image: "/img/og/oncologia-og.jpg",
   },
-  featuresTitle: "Prática na Clínica Escola e docentes atuantes no INCA",
+  featuresTitle: "Aulas práticas e docentes atuantes no INCA",
   cta: { pill: "Pós-graduação presencial", title: "Nutrição", highlight: "em Oncologia" },
   hero: {
     eyebrow: "Pós-graduação presencial",
@@ -168,12 +170,12 @@ export const posNutricaoOncologiaPresencial: Course = {
     { value: "INCA", label: "no corpo docente" },
     S.STAT_ALUNOS,
   ],
-  audience: { ...audience, bullets: [...audience.bullets, "Atender pacientes reais na Clínica Escola, com supervisão de docente"] },
+  audience,
   hook: {
     icon: "heart",
     kicker: "Prevenção · tratamento · cuidado",
     title: "A nutrição faz diferença em cada fase do tratamento",
-    text: "A pós cobre toda a jornada do paciente oncológico, com base em evidência e na rotina de quem atende. Na sede da NutMed, com atendimento a pacientes reais na Clínica Escola e Laboratório de Técnica Dietética aplicada à oncologia.",
+    text: "A pós cobre toda a jornada do paciente oncológico, com base em evidência e na rotina de quem atende. Na sede da NutMed, com aulas práticas.",
     stat: { value: "360h", label: "em encontros quinzenais" },
   },
   features: [docentes, S.TRES_EM_UM, S.NUTRIPAPO, S.MATERIAL_PRESENCIAL],

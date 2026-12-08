@@ -17,21 +17,24 @@ export const atualizacaoDiabetes360: Course = {
   rdConversionId: "Atualização Nutrição em Diabetes 360",
   startLabel: "Sábado, 20/03/2027", // próxima turma (planilha da NutMED, via Juliana 07/12/2026)
   coordinator: {
-    name: "Ana Carolina Almeida",
+    name: "Dra. Ana Carolina Almeida",
     role: "Professora do curso",
     bio: [
       "Nutricionista pela UFRJ",
       "Pós-graduada em Doenças Crônicas Não Transmissíveis pelo Hospital Israelita Albert Einstein",
-      "Educadora em diabetes certificada pela ADJ/IDF/SBD",
-      "Membro do departamento de nutrição da Sociedade Brasileira de Diabetes (SBD)",
+      "Certificada pela ADJ/IDF/SBD em Educação em Diabetes",
+      "Pós-graduanda em Nutrição Esportiva e em Medicina Ayurvédica pela Plenitude Educação",
+      "Formada em Medicina Ayurvédica",
+      "Coach Nutricional certificada pela Professional Nutrition Coaching",
     ],
+    photo: "/img/coord/ana-carolina-almeida.jpg", // foto enviada pela NutMED (Drive, 08/12/2026)
   },
   featuresGrid: true,
   purchase: { price: "R$ 300", value: 300, note: "Presencial ou ao vivo · aula gravada por 30 dias" }, // checkoutUrl: a NutMED vai criar o produto no site; puxar o link para cá
   seo: {
     title: "Nutrição em Diabetes 360° | Curso de atualização | NutMed",
     description:
-      "Curso de atualização presencial para nutricionistas: diabetes tipo 1 e tipo 2, contagem de carboidratos, monitorização contínua da glicose, GLP-1 e casos clínicos.",
+      "Atualização presencial para nutricionistas e estudantes de nutrição: DM1 e DM2, contagem de carboidratos, CGM, GLP-1 e casos clínicos.",
   },
   og: {
     kicker: "Curso de atualização presencial",
@@ -55,6 +58,7 @@ export const atualizacaoDiabetes360: Course = {
     subtitle:
       "Estratégias nutricionais na prática clínica: do plano alimentar individualizado e da contagem de carboidratos à monitorização contínua da glicose e às novas terapias, como GLP-1.",
     chips: [
+      { icon: "users", label: "Para nutricionistas e estudantes de nutrição" },
       { icon: "calendar", label: "Sábado, das 8h30 às 17h30" },
       { icon: "pin", label: "Na sede, no Centro do Rio" },
       { icon: "live", label: "Ou ao vivo, online" },
@@ -73,9 +77,9 @@ export const atualizacaoDiabetes360: Course = {
   ],
   topics: ["Diabetes tipo 1", "Diabetes tipo 2", "Contagem de carboidratos", "Monitorização contínua da glicose", "GLP-1", "Casos clínicos"],
   audience: {
-    title: "Para nutricionistas que atendem pessoas com diabetes",
+    title: "Para nutricionistas e estudantes de nutrição",
     intro:
-      "Novas evidências e tecnologias mudam o cuidado com o diabetes o tempo todo. Para nutricionistas e estudantes de Nutrição que querem transformar ciência em estratégias nutricionais efetivas no consultório.",
+      "Novas evidências e tecnologias mudam o cuidado com o diabetes o tempo todo. Para nutricionistas e estudantes de nutrição que querem transformar ciência em estratégias nutricionais efetivas no consultório.",
     bullets: [
       "Individualizar o plano alimentar no diabetes tipo 1 e tipo 2",
       "Integrar a contagem de carboidratos à insulinoterapia",

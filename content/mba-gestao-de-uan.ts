@@ -4,7 +4,7 @@ import * as S from "./shared";
 // Fonte: nutmed.com.br/cursos/mba-em-gestao-de-negocios-de-alimentacao-e-nutricao/ ("MBA em Gestão de Negócios de
 // Alimentação e Nutrição – EAD"), lida em 01/12/2026. A equipe chama de "MBA em Gestão de UAN".
 // Curso SÓ EAD (confirmado pela NutMed em 12/2026): uma única LP, sem versão presencial e sem página de escolha.
-// O site não informa a coordenação: a Profa. Marta Moeckel Amaral aparece em destaque como docente.
+// Coordenação: Profa. Marta Moeckel Amaral, a mesma do MBA de Qualidade (confirmado pela NutMED em 08/12/2026).
 
 const NAME = { title: "MBA em Gestão de Negócios", highlight: "de Alimentação e Nutrição" };
 
@@ -19,7 +19,7 @@ export const mbaGestaoDeUan: Course = {
   rdConversionId: "MBA Gestão de Negócios de Alimentação e Nutrição - EAD",
   coordinator: {
     name: "Profa. Dra. Marta Moeckel Amaral",
-    role: "Docente do MBA",
+    role: "Coordenadora do MBA",
     bio: [
       "Coordenadora do Serviço de Nutrição e Dietética do Instituto de Psiquiatria da UFRJ e consultora em alimentação coletiva",
       "Doutora pela UFRJ e mestre em Engenharia de Produção pela COPPE/UFRJ",
@@ -28,7 +28,7 @@ export const mbaGestaoDeUan: Course = {
     photo: "/img/coord/marta-moeckel.jpg",
   },
   facultyNote:
-    "Além da docente em destaque, o MBA conta com nutricionistas, administradores e economistas com experiência em alimentação coletiva, qualidade, gestão e finanças.",
+    "Além da coordenadora, o MBA conta com nutricionistas, administradores e economistas com experiência em alimentação coletiva, qualidade, gestão e finanças.",
   featuresGrid: true,
   seo: {
     title: "MBA EAD em Gestão de Negócios de Alimentação e Nutrição | NutMed",

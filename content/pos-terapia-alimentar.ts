@@ -28,11 +28,13 @@ export const posTerapiaAlimentar: Course = {
   },
   facultyNote: S.FACULTY_NOTE,
   featuresGrid: true,
-  clinic: S.clinicaEscola("crianças com dificuldades alimentares e suas famílias", undefined, "pediatria", LAB_TERAPIA),
+  // Sem atendimento a pacientes reais (pedido da NutMED, 08/12/2026): só aulas práticas, sem detalhar.
+  clinic: S.aulasPraticas(LAB_TERAPIA),
+  badge: S.BADGE_AULAS_PRATICAS,
   seo: {
     title: "Pós-graduação em Terapia Alimentar | NutMed",
     description:
-      "Pós presencial 3 em 1 para nutricionistas no Rio, início em 17/07/2027: seletividade e dificuldades alimentares na infância, com prática na Clínica Escola. Reconhecida pelo MEC.",
+      "Pós presencial 3 em 1 para nutricionistas no Rio, início em 17/07/2027: seletividade e dificuldades alimentares na infância, com aulas práticas. Reconhecida pelo MEC.",
   },
   og: {
     kicker: "Pós-graduação presencial",
@@ -41,14 +43,14 @@ export const posTerapiaAlimentar: Course = {
     footer: "Início 17/07/2027 · 3 em 1 · Reconhecida pelo MEC",
     image: "/img/og/terapia-alimentar-og.jpg",
   },
-  featuresTitle: "Prática na Clínica Escola e docentes de várias áreas",
+  featuresTitle: "Aulas práticas e docentes de várias áreas",
   cta: { pill: "Pós-graduação presencial", title: "Pós em", highlight: "Terapia Alimentar" },
   hero: {
     eyebrow: "Pós-graduação presencial",
     title: "Pós em",
     highlight: "Terapia Alimentar",
     subtitle:
-      "Aprenda a avaliar e conduzir a seletividade e as dificuldades alimentares na infância, do perfil sensorial à cozinha terapêutica, com prática com pacientes reais desde a pós.",
+      "Aprenda a avaliar e conduzir a seletividade e as dificuldades alimentares na infância, do perfil sensorial à cozinha terapêutica, com aulas práticas.",
     chips: [
       { icon: "calendar", label: "Início 17/07/2027" },
       { icon: "clock", label: "Sábados quinzenais, 8h30 às 17h30" },
@@ -85,14 +87,14 @@ export const posTerapiaAlimentar: Course = {
       "Avaliar o perfil sensorial e a motricidade oral e entender como afetam a alimentação",
       "Planejar sessões de terapia alimentar com food chaining e técnicas de manejo comportamental",
       "Adaptar receitas e texturas na cozinha para uso terapêutico",
-      "Orientar pais e cuidadores e atender crianças reais na Clínica Escola, com supervisão de docente",
+      "Orientar pais e cuidadores com segurança",
     ],
   },
   hook: {
     icon: "apple",
     kicker: "Seletividade · sensorial · comportamento · cozinha",
     title: "Uma pós para quem quer ajudar a criança a comer melhor",
-    text: "A dificuldade alimentar raramente tem uma causa só. Por isso a pós reúne nutrição, fonoaudiologia, terapia ocupacional e gastronomia para olhar a criança por inteiro, do desenvolvimento ao comportamento da família. Na sede da NutMed, com atendimento na Clínica Escola e aulas práticas no Laboratório de Técnica Dietética.",
+    text: "A dificuldade alimentar raramente tem uma causa só. Por isso a pós reúne nutrição, fonoaudiologia, terapia ocupacional e gastronomia para olhar a criança por inteiro, do desenvolvimento ao comportamento da família. Na sede da NutMed, com aulas práticas.",
     stat: { value: "460h", label: "em encontros quinzenais" },
   },
   modules: {
@@ -156,7 +158,7 @@ export const posTerapiaAlimentar: Course = {
         items: [
           "Food chaining e get permission, da teoria à prática",
           "Planejamento e organização da sessão de terapia alimentar",
-          "Estruturação do consultório e prática na Clínica Escola NutMed",
+          "Estruturação do consultório",
         ],
       },
     ],

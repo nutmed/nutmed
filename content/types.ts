@@ -91,6 +91,8 @@ export type Course = {
     imageMobile?: string;
     /** Fotos reais da Clínica Escola, em mosaico abaixo (4 fica melhor). */
     gallery?: { src: string; alt: string }[];
+    /** false esconde a planta da Clínica-Escola (cursos sem atendimento a pacientes, ex.: Terapia Alimentar e Oncologia). */
+    plan?: boolean;
   };
   /** Frase sobre o restante do corpo docente, abaixo da coordenação. */
   facultyNote?: string;

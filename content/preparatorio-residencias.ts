@@ -152,7 +152,7 @@ export const preparatorioResidenciasPresencial: Course = {
       { icon: "calendar", label: "Início em 29/03/2027 · 5 meses" },
       { icon: "clock", label: "Segundas e quartas, 17h30 às 20h30" },
       { icon: "pin", label: "Centro do Rio, perto do metrô" },
-      { icon: "star", label: "Simulados com bolsa de 100%" },
+      { icon: "star", label: "Vale-bolsa 100% para 1º nos simulados" },
     ],
     seals: ["Certificado"],
     image: IMAGE,
@@ -164,7 +164,7 @@ export const preparatorioResidenciasPresencial: Course = {
     { value: "2005", label: "aprovando nas residências" },
     S.STAT_ALUNOS,
   ],
-  topics: [...PROOF, "Simulados corrigidos pelos professores", "Bolsa de 100% para a maior média"],
+  topics: [...PROOF, "Simulados corrigidos pelos professores", "Vale-bolsa 100% para 1º nos simulados"],
   audience: { ...audience, bullets: [...audience.bullets, "Estudar em turma, na sede da NutMed, com acesso ao EAD para rever as aulas"] },
   hook: {
     icon: "star",
@@ -178,7 +178,7 @@ export const preparatorioResidenciasPresencial: Course = {
   prep: {
     headline: ["Sua vaga na", "residência ou no concurso público", "começa aqui"],
     apostilaNote: "Apostilas impressas, entregues no início de cada módulo e incluídas no curso",
-    proof: [...PROOF, "Simulados corrigidos pelos professores", "Bolsa de 100% para a maior média"],
+    proof: [...PROOF, "Simulados corrigidos pelos professores", "Vale-bolsa 100% para 1º nos simulados"],
     steps: [
       { icon: "users", title: "Aula", text: "Na sede, ao vivo ou gravada: você escolhe como assistir e revê quando quiser." },
       { icon: "file", title: "Apostila", text: "Resumo da matéria impresso, com os pontos mais cobrados destacados." },
@@ -188,8 +188,8 @@ export const preparatorioResidenciasPresencial: Course = {
     bonus: {
       label: "Vale-bolsa",
       big: "100%",
-      title: "de bolsa em um curso à escolha, inclusive pós",
-      text: "A maior média nos simulados ganha bolsa integral",
+      title: "para 1º nos simulados, em um curso à escolha, inclusive pós",
+      text: "Para quem ficar em 1º nos simulados",
       items: [
         "Acesso ao mesmo curso em EAD para rever as aulas",
         "Provas de residências anteriores com gabarito",
