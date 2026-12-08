@@ -157,8 +157,8 @@ export const posNutricaoClinicaPresencial: Course = {
       { icon: "pin", label: "Centro do Rio de Janeiro" },
     ],
     seals: ["Reconhecida pelo MEC"],
-    image: "/img/nutricao-clinica-hospital.jpg",
-    imageAlt: "Nutricionista levando a refeição a uma paciente em ambiente de saúde",
+    image: "/img/nutricao-clinica-tablet.jpg",
+    imageAlt: "Nutricionista de jaleco mostrando o plano no tablet a uma paciente",
   },
   stats: [
     { value: "3 em 1", label: "presencial, ao vivo e gravada" },
@@ -205,8 +205,8 @@ export const posNutricaoClinicaEad: Course = {
     subtitle: `${subtitle} EAD, no seu ritmo.`,
     chips: [...S.EAD_CHIPS, { icon: "clinic", label: "Hospital, ambulatório e consultório" }],
     seals: ["Reconhecida pelo MEC"],
-    image: "/img/nutricao-clinica-hospital.jpg",
-    imageAlt: "Nutricionista levando a refeição a uma paciente em ambiente de saúde",
+    image: "/img/nutricao-clinica-tablet.jpg",
+    imageAlt: "Nutricionista de jaleco mostrando o plano no tablet a uma paciente",
   },
   stats: [
     { value: "EAD", label: "no seu ritmo, de onde estiver" },
@@ -232,8 +232,8 @@ export const posNutricaoClinicaEscolha: CourseChooser = {
   title: NAME.title,
   highlight: NAME.highlight,
   intro: "Escolha como você quer fazer a sua pós: presencial 3 em 1 no Centro do Rio ou EAD.",
-  image: "/img/nutricao-clinica-hospital.jpg",
-  imageAlt: "Nutricionista levando a refeição a uma paciente em ambiente de saúde",
+  image: "/img/nutricao-clinica-tablet.jpg",
+  imageAlt: "Nutricionista de jaleco mostrando o plano no tablet a uma paciente",
   seo: {
     title: "Pós em Nutrição Clínica Ambulatorial e Hospitalar | NutMed",
     description: "Pós para nutricionistas, presencial 3 em 1 no Rio ou EAD, do hospital ao consultório. Reconhecida pelo MEC.",
