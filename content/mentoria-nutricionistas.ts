@@ -1,5 +1,6 @@
 import type { Course } from "./types";
 import * as S from "./shared";
+import { DEPOIMENTOS_MENTORIA } from "./testimonials";
 
 // Fonte: nutmed.com.br/cursos/mentoria-nutricionistas/ ("Mentoria NutMed: do diploma à carreira clínica 2.7"), lida em 07/12/2026.
 // Não é pós-graduação: 2 meses, 7 encontros online ao vivo (1 por semana, gravados) + 1 encontro final presencial na sede,
@@ -9,6 +10,7 @@ import * as S from "./shared";
 const NAME = { title: "Mentoria", highlight: "do diploma à carreira clínica" };
 
 export const mentoriaNutricionistas: Course = {
+  testimonials: DEPOIMENTOS_MENTORIA,
   slug: "mentoria-nutricionistas",
   program: "mentoria",
   theme: "mentoring",

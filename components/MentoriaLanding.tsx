@@ -5,6 +5,7 @@ import LeadForm from "./LeadForm";
 import Reveal from "./Reveal";
 import OtherCourses from "./OtherCourses";
 import "./mentoria.css";
+import Testimonials from "./Testimonials";
 
 // LP da Mentoria NutMed com layout próprio (pedido da Juliana, 07/12/2026: "muito próximo do design de pós").
 // Identidade das artes da mentoria: azul-índigo, lettering fino ciano (Italiana), linhas de luz subindo, ingresso.
@@ -223,6 +224,25 @@ export default function MentoriaLanding({ course, campaign }: { course: Course; 
             </ul>
           </div>
         </section>
+
+        {/* DEPOIMENTOS EM VÍDEO (NutMED, 08/12/2026) */}
+        {course.testimonials && (
+          <section className="mt-testimonials paper grain" id="depoimentos">
+            <div className="container position-relative">
+              <Testimonials
+                items={course.testimonials.items}
+                page={course.slug}
+                heading={
+                  <div className={`mt-testimonials__title ${course.testimonials.items.length > 1 ? "text-center mx-auto" : ""}`} data-reveal>
+                    {course.testimonials.kicker && <span className="mt-kicker">{course.testimonials.kicker}</span>}
+                    <h2>{course.testimonials.title}</h2>
+                    {course.testimonials.intro && <p className="mt-lead">{course.testimonials.intro}</p>}
+                  </div>
+                }
+              />
+            </div>
+          </section>
+        )}
 
         {/* CTA FINAL: ingresso */}
         <section className="mt-final">

@@ -59,6 +59,11 @@ export type Coordinator = {
   photo?: string;
 };
 
+/** Vídeo de depoimento (prova social), vertical 9:16, comprimido para a web (540x960). */
+export type Testimonial = { video: string; poster: string; name?: string; role?: string; duration?: string };
+/** Seção de depoimentos em vídeo (pedido da NutMED, 08/12/2026): só quando houver vídeo real de aluno. */
+export type TestimonialsBlock = { kicker?: string; title: string; intro?: string; items: Testimonial[] };
+
 export type Modality = "presencial" | "ead";
 
 export type Course = {
@@ -158,6 +163,8 @@ export type Course = {
   /** Mostra todos os diferenciais como cards iguais lado a lado (4 em linha no desktop). */
   featuresGrid?: boolean;
   // Mentoria: a jornada encontro a encontro (escada do diploma à carreira clínica).
+  /** Depoimentos em vídeo, antes do CTA final. */
+  testimonials?: TestimonialsBlock;
   journey?: { title: string; text: string; place?: string }[];
   /** Círculo de vidro do CTA final: tipo de pós e nome curto do curso. */
   cta?: { pill: string; title: string; highlight: string; /** Linha abaixo do título (sem data). Padrão: "Reconhecida pelo MEC". */ note?: string };

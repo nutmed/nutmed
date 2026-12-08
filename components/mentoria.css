@@ -734,3 +734,16 @@
   font-size: 16px;
   color: #fff;
 }
+
+/* Depoimentos em vídeo (NutMED, 08/12/2026): continua o fundo claro dos diferenciais, antes do ingresso final. */
+.mt-testimonials {
+  position: relative;
+  padding: 24px 0 84px;
+}
+.mt-testimonials__title {
+  max-width: 640px;
+  margin-bottom: 34px;
+}
+.mt-testimonials__title h2 {
+  margin: 8px 0 0;
+}

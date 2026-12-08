@@ -1,5 +1,6 @@
 import type { Course, CourseChooser } from "./types";
 import * as S from "./shared";
+import { DEPOIMENTOS_PREPARATORIO } from "./testimonials";
 
 // Fontes lidas em 07/12/2026:
 // - Presencial: nutmed.com.br/cursos/preparatorio-presencial-residencia/ (modalidade 3 em 1, segundas e quartas
@@ -121,6 +122,7 @@ const DUVIDAS = {
 } as const;
 
 export const preparatorioResidenciasPresencial: Course = {
+  testimonials: DEPOIMENTOS_PREPARATORIO,
   slug: "preparatorio-residencias-presencial",
   modality: "presencial",
   program: "preparatorio",
@@ -207,6 +209,7 @@ export const preparatorioResidenciasPresencial: Course = {
 };
 
 export const preparatorioResidenciasEad: Course = {
+  testimonials: DEPOIMENTOS_PREPARATORIO,
   slug: "preparatorio-residencias-ead",
   modality: "ead",
   program: "preparatorio",

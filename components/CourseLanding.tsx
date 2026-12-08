@@ -8,6 +8,7 @@ import GlassLeaf from "./GlassLeaf";
 import PhotoCarousel from "./PhotoCarousel";
 import ClinicPlan from "./ClinicPlan";
 import OtherCourses from "./OtherCourses";
+import Testimonials from "./Testimonials";
 
 // Formato curto de captação: desperta interesse e leva ao formulário.
 // Preço, grade completa, professores e dúvidas ficam com o comercial.
@@ -491,6 +492,19 @@ export default function CourseLanding({ course, campaign, showPending = false }:
             </div>
           </div>
         </section>
+
+        {/* DEPOIMENTOS EM VÍDEO (só quando houver vídeo real de aluno; NutMED, 08/12/2026) */}
+        {course.testimonials && (
+          <section className="sec paper grain" id="depoimentos">
+            <div className="container position-relative">
+              <Testimonials
+                items={course.testimonials.items}
+                page={course.slug}
+                heading={<SectionTitle kicker={course.testimonials.kicker} title={course.testimonials.title} intro={course.testimonials.intro} center={course.testimonials.items.length > 1} />}
+              />
+            </div>
+          </section>
+        )}
 
         {/* CTA FINAL: foto desfocada + círculo de vidro, como a capa dos posts */}
         <section className="sec cta-final grain" id="turma-2027">

@@ -1606,3 +1606,9 @@
   aspect-ratio: 16 / 10;
   min-height: 0;
 }
+
+/* Depoimentos em vídeo (NutMED, 08/12/2026) */
+.tr-testimonials__title {
+  max-width: 640px;
+  margin-bottom: 34px;
+}

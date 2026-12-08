@@ -4,6 +4,7 @@ import Icon from "./Icon";
 import LeadForm from "./LeadForm";
 import Reveal from "./Reveal";
 import OtherCourses from "./OtherCourses";
+import Testimonials from "./Testimonials";
 
 // LP do Preparatório para Concursos e Residências. Pedido da Juliana (07/12/2026): não pode ser igual às pós,
 // mas também não pode fugir da identidade da NutMED. Solução: roxo, grão e vidros da NutMED + linguagem de apostila
@@ -288,6 +289,19 @@ export default function PrepLanding({ course }: { course: Course }) {
             </div>
           </div>
         </section>
+
+        {/* DEPOIMENTOS EM VÍDEO (prova social de aprovação; NutMED, 08/12/2026) */}
+        {course.testimonials && (
+          <section className="prep-sec paper grain" id="depoimentos">
+            <div className="container position-relative">
+              <Testimonials
+                items={course.testimonials.items}
+                page={course.slug}
+                heading={<Title kicker={course.testimonials.kicker ?? "Depoimentos"} title={course.testimonials.title} intro={course.testimonials.intro} center={course.testimonials.items.length > 1} />}
+              />
+            </div>
+          </section>
+        )}
 
         {/* CTA FINAL */}
         <section className="prep-sec hero prep-final grain" id="contato-final">

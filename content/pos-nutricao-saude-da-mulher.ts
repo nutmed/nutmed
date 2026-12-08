@@ -1,5 +1,6 @@
 import type { Course } from "./types";
 import * as S from "./shared";
+import { DEPOIMENTOS_SAUDE_DA_MULHER } from "./testimonials";
 
 // Fonte: nutmed.com.br/cursos/nutricao-em-saude-da-mulher/ ("Pós-graduação em Nutrição em Saúde da Mulher,
 // Emagrecimento e Estética"), lida em 01/12/2026.
@@ -8,6 +9,7 @@ import * as S from "./shared";
 const LAB_MULHER = "Aulas práticas no Laboratório de Técnica Dietética";
 
 export const posNutricaoSaudeDaMulher: Course = {
+  testimonials: DEPOIMENTOS_SAUDE_DA_MULHER,
   slug: "pos-nutricao-saude-da-mulher",
   modality: "presencial",
   startLabel: "15/05/2027",

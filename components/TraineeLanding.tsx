@@ -7,6 +7,7 @@ import LeadForm from "./LeadForm";
 import Reveal from "./Reveal";
 import ClinicPlan from "./ClinicPlan";
 import { PracticeBadge } from "./CourseLanding";
+import Testimonials from "./Testimonials";
 
 // LP do Projeto Trainee com a identidade clara das artes do Trainee (pedido da Juliana, 07/12/2026):
 // fundo claro com grão, luzes desfocadas bem suaves (rosa, violeta, ciano, verde), "PROJETO TRAINEE" numa caixa
@@ -296,6 +297,25 @@ export default function TraineeLanding({ page, showPending = false }: { page: Tr
             </div>
           </div>
         </section>
+
+        {/* DEPOIMENTOS EM VÍDEO (NutMED, 08/12/2026) */}
+        {page.testimonials && (
+          <section className="tr-sec tr-paper" id="depoimentos">
+            <div className="container">
+              <Testimonials
+                items={page.testimonials.items}
+                page={page.slug}
+                heading={
+                  <div className={`tr-testimonials__title ${page.testimonials.items.length > 1 ? "text-center mx-auto" : ""}`} data-reveal>
+                    {page.testimonials.kicker && <Kicker>{page.testimonials.kicker}</Kicker>}
+                    <h2 className="tr-h2">{page.testimonials.title}</h2>
+                    {page.testimonials.intro && <p className="tr-lead">{page.testimonials.intro}</p>}
+                  </div>
+                }
+              />
+            </div>
+          </section>
+        )}
 
         {/* CTA FINAL */}
         <section className="tr-sec tr-final tr-bg" id="contato-final">

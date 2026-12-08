@@ -1,8 +1,9 @@
-import type { IconName } from "./types";
+import type { TestimonialsBlock, IconName } from "./types";
+import { DEPOIMENTOS_TRAINEE } from "./testimonials";
 
 // Fonte: nutmed.com.br/cursos/projeto-trainee/ (lida em 07/12/2026) + carrossel do Instagram enviado pela Juliana
 // (07/12/2026) e a arte clara do Trainee (artes-claras/trainee). Sem preço, sem data de início (regra das LPs),
-// sem depoimentos e sem FAQ. O participante paga o programa: nada de prometer emprego, vaga ou salário.
+// sem FAQ. Depoimento só em vídeo real de aluno (NutMED, 08/12/2026). O participante paga o programa: nada de prometer emprego, vaga ou salário.
 // Supervisão: o carrossel e a arte citam Fernanda Osso e Tamiris Rachid; o site cita só a Tamiris na turma de 2027.
 
 /** LP do Projeto Trainee: identidade clara das artes (fundo claro, luzes rosa/violeta/ciano/verde, caixa de título com linha branca). */
@@ -44,9 +45,12 @@ export type TraineePage = {
   /** Foto do bloco colorido dos diferenciais. */
   featuresImage: { src: string; alt: string };
   pendingNotes: string[];
+  /** Depoimentos em vídeo, antes do CTA final. */
+  testimonials?: TestimonialsBlock;
 };
 
 export const projetoTrainee: TraineePage = {
+  testimonials: DEPOIMENTOS_TRAINEE,
   slug: "projeto-trainee",
   name: "Projeto Trainee: Atendimento em Nutrição Clínica",
   rdConversionId: "Projeto Trainee - Atendimento em Nutrição Clínica",
