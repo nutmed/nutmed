@@ -42,7 +42,7 @@ export default function UpdateLanding({ course, campaign }: { course: Course; ca
   const formProps = { courseSlug: course.slug, courseName: fullName, conversionId: course.rdConversionId, campaign: campaign?.slug };
   const t = course.coordinator;
   // Com checkout no site, a página vende direto: sem formulário, só preço + "Comprar agora".
-  const direct = !!course.purchase?.checkoutUrl;
+  const direct = !!course.purchase;
   const ctaLabel = direct ? "Garantir minha vaga" : "Quero saber mais";
   const buy = (tone: "light" | "dark" | "card", ctaId: string) =>
     course.purchase ? (
@@ -132,9 +132,6 @@ export default function UpdateLanding({ course, campaign }: { course: Course; ca
                   )}
                 </div>
                 )}
-                <a href="#inscricao" className="btn-nm btn-nm--accent" data-cta="hero-form">
-                  {ctaLabel} <Icon name="arrow" size={18} />
-                </a>
               </div>
             </div>
           </div>
@@ -293,7 +290,7 @@ export default function UpdateLanding({ course, campaign }: { course: Course; ca
                 <div className="up-final__text" data-reveal>
                   <Stylized light />
                   <h2>
-                    {glue(course.cta?.title ?? course.hero.title)} <strong>{course.cta?.highlight ?? course.hero.highlight}</strong>
+                    <span className="up-final__t">{glue(course.cta?.title ?? course.hero.title)}</span> <strong>{course.cta?.highlight ?? course.hero.highlight}</strong>
                   </h2>
                   <ul className="up-stats">
                     {course.stats.map((s) => (

@@ -27,7 +27,7 @@ export const atualizacaoDiabetes360: Course = {
     ],
   },
   featuresGrid: true,
-  purchase: { price: "R$ 300", value: 300, note: "Presencial ou ao vivo · aula gravada por 30 dias" }, // checkoutUrl: entra quando o produto existir no site da NutMed
+  purchase: { price: "R$ 300", value: 300, note: "Presencial ou ao vivo · aula gravada por 30 dias" }, // checkoutUrl: a NutMED vai criar o produto no site; puxar o link para cá
   seo: {
     title: "Nutrição em Diabetes 360° | Curso de atualização | NutMed",
     description:

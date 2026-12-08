@@ -36,9 +36,10 @@ export default function BuyBox({ courseName, price, value, note, checkoutUrl, to
           Comprar agora <Icon name="arrow" size={18} />
         </a>
       ) : (
-        <a href="#inscricao" className="btn-nm btn-nm--accent up-buy__btn" data-cta={ctaId}>
-          Garantir minha vaga <Icon name="arrow" size={18} />
-        </a>
+        // Produto ainda não criado no site: botão fica visível, mas desativado até entrar o checkoutUrl.
+        <span className="btn-nm btn-nm--accent up-buy__btn up-buy__btn--off" aria-disabled="true">
+          Comprar agora <Icon name="arrow" size={18} />
+        </span>
       )}
     </div>
   );

@@ -27,7 +27,7 @@ export const atualizacaoPeriodizacaoCorrida: Course = {
     ],
   },
   featuresGrid: true,
-  purchase: { price: "R$ 300", value: 300, note: "Presencial ou ao vivo · aula gravada por 30 dias", checkoutUrl: "https://nutmed.com.br/checkout/?add-to-cart=12551" }, // produto WooCommerce 12551 (nutmed.com.br/cursos/periodizacao-nutricional/)
+  purchase: { price: "R$ 300", value: 300, note: "Presencial ou ao vivo · aula gravada por 30 dias", checkoutUrl: "https://nutmed.com.br/cursos/periodizacao-nutricional/" }, // página do produto no site (link enviado pela Juliana 07/12); a compra é feita lá
   seo: {
     title: "Periodização Nutricional do Atleta de Corrida | Curso de atualização | NutMed",
     description:
