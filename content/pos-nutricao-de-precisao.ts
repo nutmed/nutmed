@@ -1,5 +1,6 @@
 import type { Course, CourseChooser } from "./types";
 import * as S from "./shared";
+import { DEPOIMENTOS_PRECISAO } from "./testimonials";
 
 // Fontes: nutmed.com.br/cursos/pos-graduacao-presencial-nutricao-funcional/ (presencial) e
 // /cursos/pos-graduacao-online-em-nutricao-clinica-ortomolecular-nutricao-funcional-e-fitoterapia/ (EAD).
@@ -125,6 +126,7 @@ const audienceBullets = [
 ];
 
 export const posNutricaoDePrecisaoPresencial: Course = {
+  testimonials: DEPOIMENTOS_PRECISAO,
   ...base,
   slug: "pos-nutricao-de-precisao-presencial",
   modality: "presencial",
@@ -177,6 +179,7 @@ export const posNutricaoDePrecisaoPresencial: Course = {
 };
 
 export const posNutricaoDePrecisaoEad: Course = {
+  testimonials: DEPOIMENTOS_PRECISAO,
   ...base,
   slug: "pos-nutricao-de-precisao-ead",
   modality: "ead",
