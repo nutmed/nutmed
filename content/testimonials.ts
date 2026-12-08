@@ -36,8 +36,10 @@ export const DEPOIMENTOS_PREPARATORIO: TestimonialsBlock = {
 export const DEPOIMENTOS_SAUDE_DA_MULHER: TestimonialsBlock = {
   kicker: "Quem viveu, conta",
   title: "Quem fez a pós conta como foi",
-  intro: "A Monique conta como foi a experiência na pós em Saúde da Mulher da NutMed.",
-  items: [v("saudemulher-monique-lace", { name: "Monique Lace", role: "Pós em Saúde da Mulher", duration: "1:09" })],
+  items: [
+    v("saudemulher-debora", { name: "Débora Lima", role: "Aluna da pós", duration: "1:00" }),
+    v("saudemulher-monique-lace", { name: "Monique Lace", role: "Pós em Saúde da Mulher", duration: "1:09" }),
+  ],
 };
 
 export const DEPOIMENTOS_PRECISAO: TestimonialsBlock = {
