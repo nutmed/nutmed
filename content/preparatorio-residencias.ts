@@ -100,6 +100,7 @@ const SEDE = {
 } as const;
 
 const PROOF = [
+  "Mais de 60 aprovações no ENARE (Exame Nacional de Residências) em 2025",
   "Maior índice de aprovação nas residências do RJ",
   "Preparando nutricionistas desde 2005",
   "Mais de 20 mil alunos formados",
@@ -161,11 +162,11 @@ export const preparatorioResidenciasPresencial: Course = {
   stats: [
     { value: "3 em 1", label: "presencial, ao vivo e gravado" },
     { value: "1.000+", label: "questões nas apostilas" },
-    { value: "2005", label: "aprovando nas residências" },
+    { value: "60+", label: "aprovações no ENARE em 2025" },
     S.STAT_ALUNOS,
   ],
   topics: [...PROOF, "Simulados corrigidos pelos professores", "Vale-bolsa 100% para 1º nos simulados"],
-  audience: { ...audience, bullets: [...audience.bullets, "Estudar em turma, na sede da NutMed, com acesso ao EAD para rever as aulas"] },
+  audience: { ...audience, bullets: [...audience.bullets, "Estudar na sede da NutMed, com transmissão ao vivo e acesso ao EAD para rever as aulas"] },
   hook: {
     icon: "star",
     kicker: "Desde 2005",
@@ -189,7 +190,7 @@ export const preparatorioResidenciasPresencial: Course = {
       label: "Vale-bolsa",
       big: "100%",
       title: "para 1º nos simulados, em um curso à escolha, inclusive pós",
-      text: "Para quem ficar em 1º nos simulados",
+      text: "Para todos os alunos matriculados",  // NutMED 08/12: os bônus valem para todos; só o vale-bolsa é para o 1º nos simulados
       items: [
         "Acesso ao mesmo curso em EAD para rever as aulas",
         "Provas de residências anteriores com gabarito",
