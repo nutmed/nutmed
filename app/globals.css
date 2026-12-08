@@ -5106,3 +5106,158 @@ a {
     aspect-ratio: 2 / 1;
   }
 }
+
+/* ---------- Simpósio: teaser em vídeo (logo depois do topo) ---------- */
+.ev-teaser {
+  position: relative;
+  padding: 24px 0 64px;
+  background:
+    radial-gradient(40% 60% at 50% 55%, rgba(106, 48, 194, 0.35) 0%, rgba(106, 48, 194, 0) 70%),
+    var(--ev-night);
+}
+.ev-teaser .ev-title__eyebrow {
+  color: #fff;
+}
+.ev-teaser .ev-title {
+  margin-bottom: 28px;
+}
+/* Moldura de ingresso: brilho de palco e recortes semicirculares nas laterais */
+.ev-teaser__frame {
+  position: relative;
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 10px;
+  border-radius: 24px;
+  background: linear-gradient(135deg, var(--ev-blue), var(--ev-violet) 50%, var(--ev-lilac));
+  box-shadow: 0 0 60px rgba(164, 68, 229, 0.35), 0 30px 70px rgba(0, 0, 0, 0.5);
+  -webkit-mask:
+    radial-gradient(circle 14px at 0 50%, #0000 97%, #000) left / 51% 100% no-repeat,
+    radial-gradient(circle 14px at 100% 50%, #0000 97%, #000) right / 51% 100% no-repeat;
+  mask:
+    radial-gradient(circle 14px at 0 50%, #0000 97%, #000) left / 51% 100% no-repeat,
+    radial-gradient(circle 14px at 100% 50%, #0000 97%, #000) right / 51% 100% no-repeat;
+}
+.ev-teaser__frame video {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  aspect-ratio: 16 / 9;
+  border-radius: 16px;
+  background: var(--ev-night-2);
+  object-fit: cover;
+}
+.ev-teaser__play {
+  position: absolute;
+  inset: 10px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: flex-start;
+  padding: 22px;
+  border: 0;
+  border-radius: 16px;
+  background: linear-gradient(0deg, rgba(7, 11, 31, 0.55) 0%, rgba(7, 11, 31, 0) 45%);
+  cursor: pointer;
+}
+.ev-teaser__play:focus-visible {
+  outline: 3px solid var(--ev-glow);
+  outline-offset: -6px;
+}
+/* Botão próprio no canto, para não cobrir o título do poster */
+.ev-teaser__pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  padding: 8px 22px 8px 8px;
+  border-radius: 99px;
+  background: rgba(7, 11, 31, 0.6);
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  backdrop-filter: blur(6px);
+  font-family: var(--font-title), sans-serif;
+  font-weight: 700;
+  font-size: 15px;
+  letter-spacing: 0.04em;
+  color: #fff;
+  transition: transform 0.2s ease, background 0.2s ease;
+}
+.ev-teaser__pill small {
+  font-size: 12px;
+  font-weight: 600;
+  opacity: 0.75;
+}
+.ev-teaser__icon {
+  position: relative;
+  flex: none;
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--ev-violet), var(--ev-purple) 60%, var(--ev-lilac));
+  box-shadow: 0 0 0 6px rgba(255, 255, 255, 0.16);
+}
+.ev-teaser__icon::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  margin: -10px 0 0 -6px;
+  border-style: solid;
+  border-width: 10px 0 10px 17px;
+  border-color: transparent transparent transparent #fff;
+}
+.ev-teaser__play:hover .ev-teaser__pill {
+  transform: scale(1.04);
+  background: rgba(7, 11, 31, 0.75);
+}
+.ev-teaser__frame.is-playing .ev-teaser__play {
+  display: none;
+}
+/* O degradê da faixa de destaques passa a sair do teaser, sem respiro extra em cima */
+.ev-teaser + script + .ev-facts {
+  padding-top: 40px;
+}
+@media (max-width: 767px) {
+  .ev-teaser {
+    padding: 8px 0 40px;
+  }
+  .ev-teaser .container {
+    padding-left: 0;
+    padding-right: 0;
+  }
+  .ev-teaser .ev-title {
+    padding: 0 16px;
+  }
+  .ev-teaser__frame {
+    max-width: none;
+    padding: 6px 0;
+    border-radius: 0;
+    -webkit-mask: none;
+    mask: none;
+  }
+  .ev-teaser__frame video {
+    border-radius: 0;
+  }
+  .ev-teaser__play {
+    inset: 6px 0;
+    border-radius: 0;
+  }
+  .ev-teaser__play {
+    padding: 12px;
+  }
+  .ev-teaser__pill {
+    gap: 10px;
+    padding: 6px 16px 6px 6px;
+    font-size: 13px;
+  }
+  .ev-teaser__icon {
+    width: 40px;
+    height: 40px;
+  }
+  .ev-teaser__icon::after {
+    margin: -8px 0 0 -5px;
+    border-width: 8px 0 8px 14px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ev-teaser__pill {
+    transition: none;
+  }
+}

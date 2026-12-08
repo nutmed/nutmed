@@ -84,6 +84,13 @@ export const simposioMaternoInfantil: EventPage = {
     itemName: "Simpósio Materno-Infantil",
     utm: { utm_source: "lp", utm_medium: "materiais", utm_campaign: "simposio-materno-infantil-2027" },
   },
+  // Teaser oficial (30 s), comprimido para 1280x720 H.264 com faststart (~4,5 MB). Poster: quadro do título.
+  teaser: {
+    src: "/video/simposio/teaser-simposio-720.mp4",
+    poster: "/video/simposio/teaser-simposio-poster.jpg",
+    title: "Veja como é o Simpósio",
+    label: "Assistir ao teaser do Simpósio NutMed de Nutrição Materno-Infantil",
+  },
   map: {
     title: "Mapa: Centro de Convenções Hotel Vila Galé, Rua do Riachuelo, 124, Centro, Rio de Janeiro",
     embed: "https://www.google.com/maps?q=Hotel+Vila+Gal%C3%A9+Rio+de+Janeiro,+Rua+do+Riachuelo+124,+Centro,+Rio+de+Janeiro&output=embed",

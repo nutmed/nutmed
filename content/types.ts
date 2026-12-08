@@ -266,6 +266,8 @@ export type EventPage = {
    * substituídas pelas UTMs que vierem na URL da LP. O clique dispara begin_checkout no dataLayer.
    */
   checkout: { url: string; itemId: string; itemName: string; utm: Record<string, string> };
+  /** Teaser em vídeo logo depois do topo (MP4 720p com faststart e o poster em /public/video). */
+  teaser?: { src: string; poster: string; title: string; label: string };
   /** Mapa do local (embed do Google Maps) junto do ingresso final. */
   map: { embed: string; link: string; title: string };
   /** Perguntas frequentes no fim da página (no lugar do formulário, pedido da Juliana em 02/12/2026). */

@@ -158,6 +158,36 @@ export default function EventLanding({ event }: { event: EventPage }) {
           </div>
         </section>
 
+        {/* TEASER EM VÍDEO: logo depois do topo, no mesmo marinho, emendando com a faixa de destaques.
+            Sem autoplay: a pessoa clica no play e o vídeo toca com som. */}
+        {event.teaser && (
+          <section className="ev-teaser grain" id="teaser">
+            <div className="container position-relative">
+              <div className="ev-title text-center" data-reveal>
+                <span className="ev-title__eyebrow ev-title__eyebrow--rules">Teaser</span>
+                <h2>{event.teaser.title}</h2>
+              </div>
+              <div className="ev-teaser__frame" data-teaser>
+                <video
+                  src={event.teaser.src}
+                  poster={event.teaser.poster}
+                  preload="none"
+                  playsInline
+                  controls
+                  aria-label={event.teaser.label}
+                />
+                <button type="button" className="ev-teaser__play" data-teaser-play aria-label={event.teaser.label}>
+                  <span className="ev-teaser__pill" aria-hidden="true">
+                    <span className="ev-teaser__icon" />
+                    Assistir ao teaser <small>0:30</small>
+                  </span>
+                </button>
+              </div>
+            </div>
+          </section>
+        )}
+        <script data-inline-keep dangerouslySetInnerHTML={{ __html: TEASER_JS }} />
+
         {/* NÚMEROS DO EVENTO */}
         <section className="ev-facts grain">
           <div className="container">
@@ -453,6 +483,17 @@ links.forEach(function(a){
 });
 })();`;
 }
+
+// Teaser: o botão de play próprio toca o vídeo com som (gesto da pessoa) e some; volta quando o vídeo termina.
+// Registra video_start no dataLayer na primeira vez que o vídeo toca.
+const TEASER_JS = `(function(){
+var f=document.querySelector("[data-teaser]");if(!f)return;
+var v=f.querySelector("video"),b=f.querySelector("[data-teaser-play]"),started=false;
+v.controls=false;
+b.addEventListener("click",function(){v.muted=false;var p=v.play();if(p&&p.catch)p.catch(function(){});});
+v.addEventListener("play",function(){f.classList.add("is-playing");v.controls=true;if(!started){started=true;window.dataLayer=window.dataLayer||[];window.dataLayer.push({event:"video_start",video_title:"Teaser Simpósio Materno-Infantil 2027",video_provider:"html5"});}});
+v.addEventListener("ended",function(){f.classList.remove("is-playing");});
+})();`;
 
 // Programação: revelação dos itens, item ativo (relógio e foto no painel fixo), linha que se preenche
 // e brilhos de palco com leve parallax. Sem animação com prefers-reduced-motion; não trava a rolagem.
