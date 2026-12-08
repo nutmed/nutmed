@@ -30,7 +30,7 @@ export const atualizacaoDiabetes360: Course = {
     photo: "/img/coord/ana-carolina-almeida.jpg", // foto enviada pela NutMED (Drive, 08/12/2026)
   },
   featuresGrid: true,
-  purchase: { price: "R$ 300", value: 300, note: "Presencial ou ao vivo · aula gravada por 30 dias" }, // checkoutUrl: a NutMED vai criar o produto no site; puxar o link para cá
+  purchase: { price: "R$ 300", value: 300, note: "Presencial ou ao vivo · aula gravada por 30 dias", checkoutUrl: "https://nutmed.com.br/cursos/nutricao-em-diabetes-360o-estrategias-nutricionais-na-pratica-clinica/" }, // página do produto no site (link enviado pela Juliana 08/12); a compra é feita lá
   seo: {
     title: "Nutrição em Diabetes 360° | Curso de atualização | NutMed",
     description:
